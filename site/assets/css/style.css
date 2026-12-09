@@ -692,6 +692,69 @@ p {
   margin-left: 4px;
 }
 
+/* 比べの中の数字の並び（走る：時間と回数） */
+.compare__stats {
+  margin: 18px 0 0;
+  display: grid;
+  gap: 14px;
+}
+
+.compare__stats dt {
+  font-size: .9375rem;
+  font-weight: 700;
+  color: var(--grey);
+}
+
+.compare__stats dd {
+  margin: 0;
+}
+
+.compare__stats .compare__value {
+  margin-top: 2px;
+}
+
+/* 同じ重さで並べるもの（記録する：2つの道具） */
+.cards {
+  display: grid;
+  gap: 16px;
+  margin-top: 36px;
+}
+
+@media (min-width: 840px) {
+  .cards {
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+  }
+}
+
+.cards > * {
+  padding: 28px 24px;
+  border-radius: 20px;
+  background: var(--pale);
+}
+
+.band .cards > * {
+  background: var(--white);
+}
+
+.cards h3 {
+  font-size: 1.375rem;
+  font-weight: 900;
+}
+
+.cards p {
+  margin-top: 12px;
+}
+
+/* 頭の線の図（走る・記録する） */
+.page-hero__visual svg {
+  display: block;
+  width: 100%;
+  max-width: 520px;
+  height: auto;
+  margin-inline: auto;
+}
+
 /* ===== 手順（順番があるものだけ） ===== */
 .steps {
   list-style: none;

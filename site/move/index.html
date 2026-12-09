@@ -7,129 +7,174 @@
   <meta name="description" content="カメラを載せた機体を、保管場所から試験場の盤の前まで移動させるしくみ。">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=Barlow+Condensed:wght@500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;800&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../assets/css/style.css">
 </head>
 <body>
+  <a class="skip-link" href="#main">本文へ</a>
   <header class="site-header">
-    <div class="container header-row">
-      <a class="logo" href="../">高見舎 <span lang="en">TAKA-MEER</span></a>
+    <div class="header-row">
+      <a class="logo" href="../"><img src="../assets/img/logo.png" alt="高見舎 TAKA-MEER トップページへ" width="760" height="332"></a>
       <p class="depth" aria-label="このページの詳しさ：3段階のうち2（しくみ）"><span class="lamps" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i></span>しくみ</p>
+      <button class="menu-button" type="button" aria-expanded="false" aria-controls="site-menu"><span class="menu-button__bars" aria-hidden="true"></span><span class="menu-button__label">メニュー</span></button>
     </div>
   </header>
+  <nav class="site-menu" id="site-menu" aria-label="サイト内のページ">
+    <ul>
+      <li><a href="../">概要</a></li>
+      <li><a href="../day/">お立会試験の1日</a></li>
+      <li class="is-function"><a href="../lift/">見る<span class="nav-sub">盤の上を見る</span></a></li>
+      <li class="is-function"><a href="../move/" aria-current="page">走る<span class="nav-sub">盤の前まで運ぶ</span></a></li>
+      <li class="is-function"><a href="../measure/">測る<span class="nav-sub">盤の天面を測る</span></a></li>
+      <li class="is-function"><a href="../records/">記録する<span class="nav-sub">試験を記録する</span></a></li>
+      <li><a href="../project/">プロジェクトについて</a></li>
+      <li><a href="../glossary/">用語集</a></li>
+    </ul>
+  </nav>
 
-  <main>
-    <div class="page-head">
+  <main id="main">
+    <section class="page-hero page-hero--split">
       <div class="container">
-        <nav class="crumbs" aria-label="現在地"><ol><li><a href="../">概要</a></li><li aria-current="page">盤の前まで運ぶ</li></ol></nav>
-        <h1>盤の前まで運ぶ</h1>
-          <p class="code-name" lang="en">th-system</p>
-        <p class="lead">カメラを載せた機体を、保管場所から試験場の盤の前まで移動させます。運用する人が1人でも扱えることを目指しています。</p>
-      </div>
-    </div>
-
-    <section class="section" id="days">
-      <div class="container prose">
-        <h2>前日に覚えて、当日は選ぶだけ</h2>
-        <p>
-          試験の前日に、ロボットに会場を案内して地図をつくり、盤の位置を1つずつ登録します。
-          当日は、確認したい盤を画面で選ぶだけで、ロボットが自分で移動して盤の前に止まります。
-        </p>
-        <p>
-          ブースを盤に見立てた試験では、5か所の登録を4分弱で終え、5か所すべてを途中で止まらずに回りきりました。
-        </p>
+        <div>
+          <nav class="crumbs" aria-label="現在地"><ol><li><a href="../">概要</a></li><li aria-current="page">走る</li></ol></nav>
+          <p class="page-hero__system" lang="en">th-system</p>
+          <h1><span class="page-hero__word">走る</span><span class="page-hero__title">盤の前まで運ぶ</span></h1>
+          <p class="page-hero__lead">カメラを載せた機体を、保管場所から試験場の盤の前まで移動させます。運用する人が1人でも扱えることを目指しています。</p>
+        </div>
+        <div class="page-hero__visual">
+          <svg viewBox="0 0 360 300" role="img" aria-labelledby="route-title" data-draw>
+            <title id="route-title">上から見た図。保管場所を出たロボットが、覚えた道をたどって試験場の盤の前まで移動し、盤の前で止まる</title>
+            <text x="246" y="14" text-anchor="middle" fill="#111111" font-size="15" font-weight="700">試験場の盤</text>
+            <rect x="152" y="24" width="44" height="56" rx="3" fill="#D9EAF5" stroke="#91BDE8" stroke-width="2"/><rect x="200" y="24" width="44" height="56" rx="3" fill="#D9EAF5" stroke="#91BDE8" stroke-width="2"/><rect x="248" y="24" width="44" height="56" rx="3" fill="#D9EAF5" stroke="#0785D5" stroke-width="3"/><rect x="296" y="24" width="44" height="56" rx="3" fill="#D9EAF5" stroke="#91BDE8" stroke-width="2"/>
+            <rect x="12" y="196" width="108" height="96" rx="12" fill="none" stroke="#91BDE8" stroke-width="2" stroke-dasharray="6 6"/>
+            <text x="66" y="282" text-anchor="middle" fill="#111111" font-size="15" font-weight="700">保管場所</text>
+            <rect x="52" y="226" width="28" height="28" rx="6" fill="#FFFFFF" stroke="#0785D5" stroke-width="2.5"/>
+            <path class="draw" data-dur="2.2" d="M66 226 V150 Q66 130 86 130 H250 Q270 130 270 110 V112" fill="none" stroke="#0785D5" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+            <g class="after-draw" style="--after: 2.2s">
+              <rect x="256" y="98" width="28" height="28" rx="6" fill="#0785D5"/>
+              <text x="240" y="117" text-anchor="end" fill="#0785D5" font-size="15" font-weight="700">盤の前で止まる</text>
+            </g>
+          </svg>
+        </div>
       </div>
     </section>
 
-    <section class="section" id="route">
-      <div class="container prose">
-        <h2>人について行くより、覚えた道をたどる</h2>
-        <p>
-          保管場所から試験場までの移動で、最初に試したのは、LiDAR（レーザーで周囲の距離を測るセンサー）で人の脚を見分け、後をついていく「追従走行」でした。
-          校舎の廊下約170mを完走できたものの、壁際で止まってしまうことが5回あり、そのたびに人の手で復帰させる必要がありました。
-        </p>
-        <p>
-          そこで、人が一度操作して走らせた経路を記録し、ロボットがひとりで同じ経路をなぞる「教示再生走行」を開発しました。
-          同じコースを、人の手を借りずに完走できました。
-        </p>
+    <section class="section" id="days" aria-labelledby="days-title">
+      <div class="container">
+        <h2 class="section-title" id="days-title">前日に覚えて、<br>当日は選ぶだけ</h2>
+        <ol class="steps">
+          <li>
+            <h3>前日：会場を覚える</h3>
+            <p>試験の前日に、ロボットに会場を案内して地図をつくり、盤の位置を1つずつ登録します。</p>
+          </li>
+          <li>
+            <h3>当日：盤を選ぶ</h3>
+            <p>当日は、確認したい盤を画面で選ぶだけで、ロボットが自分で移動して盤の前に止まります。</p>
+          </li>
+        </ol>
+        <p class="note block">ブースを盤に見立てた試験では、5か所の登録を4分弱で終え、5か所すべてを途中で止まらずに回りきりました。</p>
+      </div>
+    </section>
+
+    <section class="section band" id="route" aria-labelledby="route-heading">
+      <div class="container">
+        <h2 class="section-title" id="route-heading">人について行くより、<br>覚えた道をたどる</h2>
+        <div class="prose block">
+          <p>保管場所から試験場までの移動で、最初に試したのは、LiDAR（レーザーで周囲の距離を測るセンサー）で人の脚を見分け、後をついていく「追従走行」でした。校舎の廊下約170mを完走できたものの、壁際で止まってしまうことが5回あり、そのたびに人の手で復帰させる必要がありました。</p>
+          <p>そこで、人が一度操作して走らせた経路を記録し、ロボットがひとりで同じ経路をなぞる「教示再生走行」を開発しました。同じコースを、人の手を借りずに完走できました。</p>
+        </div>
         <div class="compare">
-          <div>
+          <div class="compare__side compare__before">
+            <span class="compare__tag">最初に試した</span>
             <h3>追従走行</h3>
-            <dl>
-              <dt>所要時間</dt><dd>10分50秒</dd>
-              <dt>人の手で復帰</dt><dd>5回</dd>
+            <dl class="compare__stats">
+              <div><dt>かかった時間</dt><dd class="compare__value"><span data-odo>10</span><small>分</small><span data-odo>50</span><small>秒</small></dd></div>
+              <div><dt>人の手で復帰</dt><dd class="compare__value"><span data-odo>5</span><small>回</small></dd></div>
             </dl>
           </div>
-          <div class="better">
+          <div class="compare__arrow" aria-hidden="true"></div>
+          <div class="compare__side compare__after">
+            <span class="compare__tag">いまの走り方</span>
             <h3>教示再生走行</h3>
-            <dl>
-              <dt>所要時間</dt><dd>6分13秒</dd>
-              <dt>人の手で復帰</dt><dd>0回</dd>
+            <dl class="compare__stats">
+              <div><dt>かかった時間</dt><dd class="compare__value"><span data-odo>6</span><small>分</small><span data-odo>13</span><small>秒</small></dd></div>
+              <div><dt>人の手で復帰</dt><dd class="compare__value"><span data-odo>0</span><small>回</small></dd></div>
             </dl>
           </div>
         </div>
-        <p class="note">校舎3階 約170mを1周した結果。どちらも1回の試験での値です。</p>
+        <p class="note block">校舎3階 約170mを1周した結果。どちらも1回の試験での値です。</p>
       </div>
     </section>
 
-    <section class="section" id="obstacle">
-      <div class="container prose">
-        <h2>人や物が前に来たら止まる</h2>
-        <p>
-          進路に人が飛び出したり物が置かれたりすると、ロボットは約30cm手前で止まります。
-          よけて進むことはしません。障害物がなくなると、約1.5秒で自分から走り出します。
-        </p>
-      </div>
-    </section>
-
-    <section class="section" id="ui">
-      <div class="container prose">
-        <h2>操作はタブレットの画面だけ</h2>
-        <p>
-          走り方の選択も、開始・停止も、タブレットやPCのブラウザで行います。
-          専用アプリやコマンド入力は使いません。画面の非常停止ボタンは、どの画面でもほかの表示に隠れない位置に出ています。
-        </p>
-        <p>
-          操作画面は <a href="https://taka-meer.github.io/th-system/">モックアップ</a> で見られます。
-          見た目と操作の流れを確かめるための見本で、実際のロボットにはつながっていません。
-        </p>
-      </div>
-    </section>
-
-    <section class="section" id="deeper">
+    <section class="section" id="obstacle" aria-labelledby="obstacle-title">
       <div class="container">
+        <h2 class="section-title" id="obstacle-title">人や物が前に来たら止まる</h2>
+        <p class="section-lead">進路に人が飛び出したり物が置かれたりすると、ロボットは約30cm手前で止まります。よけて進むことはしません。障害物がなくなると、約1.5秒で自分から走り出します。</p>
+        <div class="figures block">
+          <div class="figure-num">
+            <p class="figure-num__label">止まる位置</p>
+            <p class="figure-num__value"><span class="pre">約</span><span data-odo>30</span><small>cm 手前</small></p>
+          </div>
+          <div class="figure-num">
+            <p class="figure-num__label">障害物がなくなってから走り出すまで</p>
+            <p class="figure-num__value"><span class="pre">約</span><span data-odo>1.5</span><small>秒</small></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="ui" aria-labelledby="ui-title">
+      <div class="container prose">
+        <h2 class="section-title" id="ui-title">操作はタブレットの画面だけ</h2>
+        <p>走り方の選択も、開始・停止も、タブレットやPCのブラウザで行います。専用アプリやコマンド入力は使いません。画面の非常停止ボタンは、どの画面でもほかの表示に隠れない位置に出ています。</p>
+        <p>操作画面は <a href="https://taka-meer.github.io/th-system/">モックアップ</a> で見られます。見た目と操作の流れを確かめるための見本で、実際のロボットにはつながっていません。</p>
+      </div>
+    </section>
+
+    <section class="section" id="deeper" aria-labelledby="deeper-title">
+      <div class="container">
+        <h2 class="section-title" id="deeper-title">もっと詳しく</h2>
         <a class="deeper" href="tech.html">
-          <span class="lamps" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i></span>
-          <span><strong>走行部の技術詳細へ</strong><span>ハードウェアとソフトウェアの構成、7つの走行方式、安全設計、PoC の数値</span></span>
+          <span class="depth"><span class="lamps" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i></span>技術詳細</span>
+          <strong>走行部の技術詳細へ</strong>
+          <span>ハードウェアとソフトウェアの構成、7つの走行方式、安全設計、PoC の数値</span>
         </a>
       </div>
     </section>
 
-    <section class="section" id="others">
-      <div class="container prose">
-        <h2>ほかのページ</h2>
-        <ul class="siblings"><li><a href="../lift/">盤の上を見る</a></li><li><a href="../measure/">盤の天面を測る</a></li><li><a href="../records/">試験を記録する</a></li><li><a href="../project/">プロジェクトについて</a></li></ul>
+    <section class="section" id="others" aria-labelledby="others-title">
+      <div class="container">
+        <h2 class="section-title" id="others-title">ほかのはたらき</h2>
+        <ul class="siblings">
+          <li><a href="../lift/"><b>見る</b>盤の上を見る</a></li>
+          <li><a href="../measure/"><b>測る</b>盤の天面を測る</a></li>
+          <li><a href="../records/"><b>記録する</b>試験を記録する</a></li>
+        </ul>
       </div>
     </section>
   </main>
 
   <footer class="site-footer">
     <div class="container">
-      <nav aria-label="サイト内">
-        <ul class="siblings">
+      <a class="logo" href="../"><img src="../assets/img/logo.png" alt="高見舎 TAKA-MEER トップページへ" width="760" height="332" loading="lazy"></a>
+      <nav class="footer-nav" aria-label="サイト内のページ（フッター）">
+        <ul>
           <li><a href="../">概要</a></li>
           <li><a href="../day/">お立会試験の1日</a></li>
-          <li><a href="../move/">盤の前まで運ぶ</a></li>
-          <li><a href="../lift/">盤の上を見る</a></li>
-          <li><a href="../measure/">盤の天面を測る</a></li>
-          <li><a href="../records/">試験を記録する</a></li>
+          <li><a href="../lift/">見る<span class="nav-sub">盤の上を見る</span></a></li>
+          <li><a href="../move/">走る<span class="nav-sub">盤の前まで運ぶ</span></a></li>
+          <li><a href="../measure/">測る<span class="nav-sub">盤の天面を測る</span></a></li>
+          <li><a href="../records/">記録する<span class="nav-sub">試験を記録する</span></a></li>
           <li><a href="../project/">プロジェクトについて</a></li>
           <li><a href="../glossary/">用語集</a></li>
         </ul>
       </nav>
-      <p><a href="https://github.com/TAKA-MEER">TAKA-MEER on GitHub</a></p>
-      <small>&copy; 2026 高見舎（MIRS2602）</small>
+      <div class="footer-meta">
+        <a href="https://github.com/TAKA-MEER">TAKA-MEER on GitHub</a>
+        <small>&copy; 2026 高見舎（MIRS2602）</small>
+      </div>
     </div>
   </footer>
+  <script src="../assets/js/site.js" defer></script>
 </body>
 </html>
