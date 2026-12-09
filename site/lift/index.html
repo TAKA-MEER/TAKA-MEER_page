@@ -7,32 +7,92 @@
   <meta name="description" content="昇降機でカメラを盤の上まで持ち上げ、手元の画面で盤の上面を確認するしくみ。">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=Barlow+Condensed:wght@500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;800&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../assets/css/style.css">
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "../assets/js/vendor/three/three.module.min.js",
+        "three/addons/": "../assets/js/vendor/three/addons/"
+      }
+    }
+  </script>
 </head>
 <body>
+  <a class="skip-link" href="#main">本文へ</a>
   <header class="site-header">
-    <div class="container header-row">
-      <a class="logo" href="../">高見舎 <span lang="en">TAKA-MEER</span></a>
+    <div class="header-row">
+      <a class="logo" href="../"><img src="../assets/img/logo.png" alt="高見舎 TAKA-MEER トップページへ" width="760" height="332"></a>
       <p class="depth" aria-label="このページの詳しさ：3段階のうち2（しくみ）"><span class="lamps" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i></span>しくみ</p>
+      <button class="menu-button" type="button" aria-expanded="false" aria-controls="site-menu"><span class="menu-button__bars" aria-hidden="true"></span><span class="menu-button__label">メニュー</span></button>
     </div>
   </header>
+  <nav class="site-menu" id="site-menu" aria-label="サイト内のページ">
+    <ul>
+      <li><a href="../">概要</a></li>
+      <li><a href="../day/">お立会試験の1日</a></li>
+      <li class="is-function"><a href="../lift/" aria-current="page">見る<span class="nav-sub">盤の上を見る</span></a></li>
+      <li class="is-function"><a href="../move/">走る<span class="nav-sub">盤の前まで運ぶ</span></a></li>
+      <li class="is-function"><a href="../measure/">測る<span class="nav-sub">盤の天面を測る</span></a></li>
+      <li class="is-function"><a href="../records/">記録する<span class="nav-sub">試験を記録する</span></a></li>
+      <li><a href="../project/">プロジェクトについて</a></li>
+      <li><a href="../glossary/">用語集</a></li>
+    </ul>
+  </nav>
 
-  <main>
-    <div class="page-head">
+  <main id="main">
+    <section class="page-hero page-hero--split">
       <div class="container">
-        <nav class="crumbs" aria-label="現在地"><ol><li><a href="../">概要</a></li><li aria-current="page">盤の上を見る</li></ol></nav>
-        <h1>盤の上を見る</h1>
-          <p class="code-name" lang="en">hve-system</p>
-        <p class="lead">盤の前に止まった機体の上で、昇降機がカメラを持ち上げます。確認する人は床に立ったまま、手元の画面で盤の上面を見られます。</p>
-      </div>
-    </div>
-
-    <section class="section" id="flow">
-      <div class="container">
-        <div class="prose">
-          <h2>盤の前での操作</h2>
+        <div>
+          <nav class="crumbs" aria-label="現在地"><ol><li><a href="../">概要</a></li><li aria-current="page">見る</li></ol></nav>
+          <p class="page-hero__system" lang="en">hve-system</p>
+          <h1><span class="page-hero__word">見る</span><span class="page-hero__title">盤の上を見る</span></h1>
+          <p class="page-hero__lead">盤の前に止まった機体の上で、昇降機がカメラを持ち上げます。確認する人は床に立ったまま、手元の画面で盤の上面を見られます。</p>
         </div>
+        <div class="page-hero__visual">
+          <div class="robot-stage" data-head-robot="lift" style="--zoom: 1.3">
+            <img src="../assets/img/robot-still.png" alt="高見舎の機体の3Dモデル" width="640" height="1280">
+            <canvas aria-hidden="true"></canvas>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section band" aria-labelledby="change-title">
+      <div class="container">
+        <h2 class="section-title" id="change-title">脚立に登らず、<br>床から画面で見る。</h2>
+        <div class="compare">
+          <div class="compare__side compare__before">
+            <span class="compare__tag">今まで</span>
+            <h3>脚立に登って、目で見る</h3>
+            <p>高さ約2.3〜3.3mの盤の横に脚立を立てて登り、盤の上の機器や配線を目で確かめていました。</p>
+          </div>
+          <div class="compare__arrow" aria-hidden="true"></div>
+          <div class="compare__side compare__after">
+            <span class="compare__tag">高見舎なら</span>
+            <h3>床に立ったまま、画面で見る</h3>
+            <p>昇降機がカメラを盤の上まで持ち上げます。確認する人は床に立ったまま、手元の画面で見られます。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="height-num-title">
+      <div class="container">
+        <h2 class="section-title" id="height-num-title">盤の上まで、カメラが届く。</h2>
+        <div class="figures block">
+          <div class="figure-num">
+            <p class="figure-num__label">カメラの高さ</p>
+            <p class="figure-num__value"><span class="pre">最大 約</span><span data-odo>3.5</span><small>m</small></p>
+            <p class="figure-num__note">カメラは床から約2.5mの高さから、さらに1m余り上がります。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="flow" aria-labelledby="flow-title">
+      <div class="container">
+        <h2 class="section-title" id="flow-title">盤の前での操作</h2>
         <ol class="steps">
           <li>
             <h3>盤の前に止まる</h3>
@@ -58,12 +118,10 @@
       </div>
     </section>
 
-    <section class="section" id="model">
+    <section class="section" id="model" aria-labelledby="model-title">
       <div class="container">
-        <div class="prose">
-          <h2>機体を動かしてみる</h2>
-          <p>ドラッグで視点を回し、スライダーで「横を向く → 昇降機を上げる → 腕を起こす → 盤へ向き直る → 測定器を押し当てる」の流れを動かせます。盤に向いたまま腕を起こすと盤に当たるので、横を向いてから起こします。</p>
-        </div>
+        <h2 class="section-title" id="model-title">機体を動かしてみる</h2>
+        <p class="section-lead">ドラッグで視点を回し、スライダーで「横を向く → 昇降機を上げる → 腕を起こす → 盤へ向き直る → 測定器を押し当てる」の流れを動かせます。盤に向いたまま腕を起こすと盤に当たるので、横を向いてから起こします。</p>
         <figure class="viewer" data-lift-viewer>
           <div class="viewer-stage">
             <canvas aria-label="機体の3Dモデル。ドラッグで視点を回転、ピンチで拡大縮小できます"></canvas>
@@ -81,24 +139,17 @@
       </div>
     </section>
 
-    <section class="section" id="height">
+    <section class="section" id="height" aria-labelledby="decide-title">
       <div class="container prose">
-        <h2>高さは、映像を見て人が決める</h2>
-        <p>
-          盤ごとの高さを前もって測ったり登録したりする必要はありません。
-          カメラの映像を見ながら上げていき、見たいものが映ったところで止めます。
-          左右と上下に向きを変えられるので、止まった位置が少しずれていても、カメラの向きで補えます。
-        </p>
-        <p>
-          カメラ部の操作画面（映像・昇降・向きの操作）は <a href="https://taka-meer.github.io/hve-system/">モックアップ</a> で見られます。
-          見た目と操作の流れを確かめるための見本で、実際のロボットにはつながっていません。
-        </p>
+        <h2 class="section-title" id="decide-title">高さは、映像を見て人が決める</h2>
+        <p>盤ごとの高さを前もって測ったり登録したりする必要はありません。カメラの映像を見ながら上げていき、見たいものが映ったところで止めます。左右と上下に向きを変えられるので、止まった位置が少しずれていても、カメラの向きで補えます。</p>
+        <p>カメラ部の操作画面（映像・昇降・向きの操作）は <a href="https://taka-meer.github.io/hve-system/">モックアップ</a> で見られます。見た目と操作の流れを確かめるための見本で、実際のロボットにはつながっていません。</p>
       </div>
     </section>
 
-    <section class="section" id="limits">
-      <div class="container prose">
-        <h2>上がりすぎない、落ちない</h2>
+    <section class="section band" id="limits" aria-labelledby="limits-title">
+      <div class="container">
+        <h2 class="section-title" id="limits-title">上がりすぎない、落ちない</h2>
         <ul class="checks">
           <li>下端はスイッチ、天井は超音波の距離計で検知し、手前で上昇を止める。上端は、ロープの巻き取り量から求めた高さで止める</li>
           <li>センサーの値が届かないときは「安全とは言えない」とみなし、上昇させない</li>
@@ -108,65 +159,64 @@
       </div>
     </section>
 
-    <section class="section" id="independent">
+    <section class="section" id="independent" aria-labelledby="independent-title">
       <div class="container prose">
-        <h2>走行部とは別のシステムにした</h2>
-        <p>
-          昇降・カメラのシステムは、走行部の上に載って運ばれますが、走行部とは通信しません。
-          片方の仕様変更がもう片方に波及しないようにするためです。共有しているのは機体と無線のアクセスポイント、そして電源だけです。
-          開発中の<a href="../measure/">測定機能</a>は両方に指示を出しますが、そのときも昇降・カメラと走行部が直接つながることはありません。
-        </p>
+        <h2 class="section-title" id="independent-title">走行部とは別のシステムにした</h2>
+        <p>昇降・カメラのシステムは、走行部の上に載って運ばれますが、走行部とは通信しません。片方の仕様変更がもう片方に波及しないようにするためです。共有しているのは機体と無線のアクセスポイント、そして電源だけです。開発中の<a href="../measure/">測定機能</a>は両方に指示を出しますが、そのときも昇降・カメラと走行部が直接つながることはありません。</p>
       </div>
     </section>
 
-    <section class="section" id="deeper">
+    <section class="section" id="deeper" aria-labelledby="deeper-title">
       <div class="container">
+        <h2 class="section-title" id="deeper-title">もっと詳しく</h2>
         <a class="deeper" href="tech.html">
-          <span class="lamps" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i></span>
-          <span><strong>昇降・カメラの技術詳細へ</strong><span>ユニット構成、上下端と天井の安全仕様、非常停止、PoC の結果</span></span>
+          <span class="depth"><span class="lamps" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i></span>技術詳細</span>
+          <strong>昇降・カメラの技術詳細へ</strong>
+          <span>ユニット構成、上下端と天井の安全仕様、非常停止、PoC の結果</span>
         </a>
         <a class="deeper" href="strength.html">
-          <span class="lamps" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i></span>
-          <span><strong>プーリー固定具の強度検証へ</strong><span>3Dプリント部品が壊れないかを、強度計算で確かめた結果</span></span>
+          <span class="depth"><span class="lamps" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i></span>技術詳細</span>
+          <strong>プーリー固定具の強度検証へ</strong>
+          <span>3Dプリント部品が壊れないかを、強度計算で確かめた結果</span>
         </a>
       </div>
     </section>
 
-    <section class="section" id="others">
-      <div class="container prose">
-        <h2>ほかのページ</h2>
-        <ul class="siblings"><li><a href="../move/">盤の前まで運ぶ</a></li><li><a href="../measure/">盤の天面を測る</a></li><li><a href="../records/">試験を記録する</a></li><li><a href="../project/">プロジェクトについて</a></li></ul>
+    <section class="section" id="others" aria-labelledby="others-title">
+      <div class="container">
+        <h2 class="section-title" id="others-title">ほかのはたらき</h2>
+        <ul class="siblings">
+          <li><a href="../move/"><b>走る</b>盤の前まで運ぶ</a></li>
+          <li><a href="../measure/"><b>測る</b>盤の天面を測る</a></li>
+          <li><a href="../records/"><b>記録する</b>試験を記録する</a></li>
+        </ul>
       </div>
     </section>
   </main>
 
   <footer class="site-footer">
     <div class="container">
-      <nav aria-label="サイト内">
-        <ul class="siblings">
+      <a class="logo" href="../"><img src="../assets/img/logo.png" alt="高見舎 TAKA-MEER トップページへ" width="760" height="332" loading="lazy"></a>
+      <nav class="footer-nav" aria-label="サイト内のページ（フッター）">
+        <ul>
           <li><a href="../">概要</a></li>
           <li><a href="../day/">お立会試験の1日</a></li>
-          <li><a href="../move/">盤の前まで運ぶ</a></li>
-          <li><a href="../lift/">盤の上を見る</a></li>
-          <li><a href="../measure/">盤の天面を測る</a></li>
-          <li><a href="../records/">試験を記録する</a></li>
+          <li><a href="../lift/">見る<span class="nav-sub">盤の上を見る</span></a></li>
+          <li><a href="../move/">走る<span class="nav-sub">盤の前まで運ぶ</span></a></li>
+          <li><a href="../measure/">測る<span class="nav-sub">盤の天面を測る</span></a></li>
+          <li><a href="../records/">記録する<span class="nav-sub">試験を記録する</span></a></li>
           <li><a href="../project/">プロジェクトについて</a></li>
           <li><a href="../glossary/">用語集</a></li>
         </ul>
       </nav>
-      <p><a href="https://github.com/TAKA-MEER">TAKA-MEER on GitHub</a></p>
-      <small>&copy; 2026 高見舎（MIRS2602）</small>
+      <div class="footer-meta">
+        <a href="https://github.com/TAKA-MEER">TAKA-MEER on GitHub</a>
+        <small>&copy; 2026 高見舎（MIRS2602）</small>
+      </div>
     </div>
   </footer>
-
-  <script type="importmap">
-    {
-      "imports": {
-        "three": "../assets/js/vendor/three/three.module.min.js",
-        "three/addons/": "../assets/js/vendor/three/addons/"
-      }
-    }
-  </script>
+  <script src="../assets/js/site.js" defer></script>
+  <script type="module" src="../assets/js/head-robot.js"></script>
   <script type="module" src="../assets/js/lift-viewer.js"></script>
 </body>
 </html>

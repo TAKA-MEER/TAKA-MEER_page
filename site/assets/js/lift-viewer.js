@@ -67,17 +67,16 @@ function init(root) {
   const env = buildEnvironment();
   scene.add(env.group);
 
-  // 色はサイトの CSS 変数に合わせ、ダークモードの切り替えにも追従する（ロボットはモデルの色のまま）
+  // 色はサイトの CSS 変数（白い地に青）に合わせる（ロボットはモデルの色のまま）
   const applyTheme = () => {
     const css = getComputedStyle(document.documentElement);
     const c = (name) => new THREE.Color(css.getPropertyValue(name).trim());
-    env.mat.floor.color = c('--panel-soft');
-    env.mat.grid.color = c('--line');
-    env.mat.board.color = c('--panel');
-    env.mat.boardEdge.color = c('--muted');
+    env.mat.floor.color = c('--white');
+    env.mat.grid.color = c('--pale');
+    env.mat.board.color = c('--pale');
+    env.mat.boardEdge.color = c('--sky');
     requestRender();
   };
-  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', applyTheme);
 
   let robot = null;
   let u = 0;

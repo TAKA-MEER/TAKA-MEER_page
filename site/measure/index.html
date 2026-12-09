@@ -7,66 +7,122 @@
   <meta name="description" content="人の代わりに、測定器を配電盤の天面へ押し当てる機能。開発中のしくみを紹介します。">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=Barlow+Condensed:wght@500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;800&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../assets/css/style.css">
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "../assets/js/vendor/three/three.module.min.js",
+        "three/addons/": "../assets/js/vendor/three/addons/"
+      }
+    }
+  </script>
 </head>
 <body>
+  <a class="skip-link" href="#main">本文へ</a>
   <header class="site-header">
-    <div class="container header-row">
-      <a class="logo" href="../">高見舎 <span lang="en">TAKA-MEER</span></a>
+    <div class="header-row">
+      <a class="logo" href="../"><img src="../assets/img/logo.png" alt="高見舎 TAKA-MEER トップページへ" width="760" height="332"></a>
       <p class="depth" aria-label="このページの詳しさ：3段階のうち2（しくみ）"><span class="lamps" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i></span>しくみ</p>
+      <button class="menu-button" type="button" aria-expanded="false" aria-controls="site-menu"><span class="menu-button__bars" aria-hidden="true"></span><span class="menu-button__label">メニュー</span></button>
     </div>
   </header>
+  <nav class="site-menu" id="site-menu" aria-label="サイト内のページ">
+    <ul>
+      <li><a href="../">概要</a></li>
+      <li><a href="../day/">お立会試験の1日</a></li>
+      <li class="is-function"><a href="../lift/">見る<span class="nav-sub">盤の上を見る</span></a></li>
+      <li class="is-function"><a href="../move/">走る<span class="nav-sub">盤の前まで運ぶ</span></a></li>
+      <li class="is-function"><a href="../measure/" aria-current="page">測る<span class="nav-sub">盤の天面を測る</span></a></li>
+      <li class="is-function"><a href="../records/">記録する<span class="nav-sub">試験を記録する</span></a></li>
+      <li><a href="../project/">プロジェクトについて</a></li>
+      <li><a href="../glossary/">用語集</a></li>
+    </ul>
+  </nav>
 
-  <main>
-    <div class="page-head">
+  <main id="main">
+    <section class="page-hero page-hero--split">
       <div class="container">
-        <nav class="crumbs" aria-label="現在地"><ol><li><a href="../">概要</a></li><li aria-current="page">盤の天面を測る</li></ol></nav>
-        <h1>盤の天面を測る</h1>
-          <p class="code-name" lang="en">fk-system / ss-system</p>
-        <p class="lead">昇降機に取り付けた腕で、測定器を配電盤の天面に押し当てます。脚立に登って行う測定を、ロボットが代わりに行うための機能です。</p>
-      </div>
-    </div>
-
-    <section class="section" id="status">
-      <div class="container prose">
-        <h2>いま開発している機能です</h2>
-        <p>
-          このページに書いたのは、目指している動きです（2026年12月時点）。
-          腕の形は仮の構成で、機体全体の設計モデル（下の3Dモデル）にまとめたところです。腕は部品ごとに組み上げながら、制御のソフトウェアを先回りして作っています。
-          盤の位置を見つける画像認識はソフトウェアの実装が進み、ロボットのカメラにつなぐ前の段階です。
-        </p>
+        <div>
+          <nav class="crumbs" aria-label="現在地"><ol><li><a href="../">概要</a></li><li aria-current="page">測る</li></ol></nav>
+          <p class="page-hero__system" lang="en">fk-system / ss-system</p>
+          <h1><span class="page-hero__word">測る<span class="tag-dev">開発中</span></span><span class="page-hero__title">盤の天面を測る</span></h1>
+          <p class="page-hero__lead">昇降機に取り付けた腕で、測定器を配電盤の天面に押し当てます。脚立に登って行う測定を、ロボットが代わりに行うための機能です。</p>
+        </div>
+        <div class="page-hero__visual">
+          <div class="robot-stage" data-head-robot="arm" style="--zoom: 1.3">
+            <img src="../assets/img/robot-still.png" alt="高見舎の機体の3Dモデル" width="640" height="1280">
+            <canvas aria-hidden="true"></canvas>
+          </div>
+        </div>
       </div>
     </section>
 
-    <section class="section" id="why">
-      <div class="container prose">
-        <h2>見るだけでは、脚立を無くしきれない</h2>
-        <p>
-          カメラを持ち上げれば、盤の上面は床から確かめられます。
-          しかし話し合いの中で、見るだけでは危険な脚立での作業を無くしきれない、という声をいただきました。
-        </p>
-        <p>
-          そこで、膜厚と板厚（膜や板の厚さ）の測定を人の代わりに行うため、人が使う測定器をそのまま取り付けて押し当てる機能を開発しています。
-          測定器は、測る面に垂直に押し当てて使います。まず天面の測定を目指します。
-        </p>
-        <h3>示すのは「押し当てられること」</h3>
-        <p>
-          測定器は高価で購入できないため、形と接触の検知だけを再現したモックアップ（模型）を使います。
-          測定値は扱わず、押し当て終わると「値を保存しました」と表示するだけです。
-        </p>
+    <section class="section" aria-label="このページの目次">
+      <div class="container">
+        <nav class="toc" aria-labelledby="toc-title">
+          <p id="toc-title">このページの内容</p>
+          <ol>
+            <li><a href="#status">いま開発している機能です</a></li>
+            <li><a href="#why">見るだけでは、脚立を無くしきれない</a></li>
+            <li><a href="#model">腕の動き</a></li>
+            <li><a href="#modes">2つの使い方</a></li>
+            <li><a href="#flow">お立会試験中の測定の流れ</a></li>
+            <li><a href="#demo">12月の発表で見せる動き</a></li>
+            <li><a href="#autonomous">自律測定の流れ</a></li>
+            <li><a href="#recognition">盤の位置は、吊り金具から求める</a></li>
+            <li><a href="#safety">製品に触れるのは測定器だけ</a></li>
+          </ol>
+        </nav>
       </div>
     </section>
 
-    <section class="section" id="model">
+    <section class="section" id="status" aria-labelledby="status-title">
+      <div class="container prose">
+        <h2 class="section-title" id="status-title">いま開発している機能です</h2>
+        <p>このページに書いたのは、目指している動きです（2026年12月時点）。腕の形は仮の構成で、機体全体の設計モデル（下の3Dモデル）にまとめたところです。腕は部品ごとに組み上げながら、制御のソフトウェアを先回りして作っています。盤の位置を見つける画像認識はソフトウェアの実装が進み、ロボットのカメラにつなぐ前の段階です。</p>
+      </div>
+    </section>
+
+    <section class="section band" id="why" aria-labelledby="why-title">
       <div class="container">
-        <div class="prose">
-          <h2>腕の動き</h2>
-          <p>
-            腕は昇降機のいちばん上を支点に回ります。ふだんは斜め下に垂れた形でしまわれていて、昇降機の上にあるドラムでロープを巻き取ると、水平まで起き上がります。
-            腕は伸び縮みせず、起こしたときの測定器の位置は、機体の中心から約1.76m先で決まっています。
-            測定器は腕の先で上下し、天面へまっすぐ下ろして当てます。
-          </p>
+        <h2 class="section-title" id="why-title">見るだけでは、<br>脚立を無くしきれない</h2>
+        <div class="prose block">
+          <p>カメラを持ち上げれば、盤の上面は床から確かめられます。しかし話し合いの中で、見るだけでは危険な脚立での作業を無くしきれない、という声をいただきました。</p>
+          <p>そこで、膜厚と板厚（膜や板の厚さ）の測定を人の代わりに行うため、人が使う測定器をそのまま取り付けて押し当てる機能を開発しています。測定器は、測る面に垂直に押し当てて使います。まず天面の測定を目指します。</p>
+        </div>
+        <div class="compare">
+          <div class="compare__side compare__before">
+            <span class="compare__tag">今まで</span>
+            <h3>脚立に登って、測る</h3>
+            <p>人が脚立に登り、測定器を盤の天面に押し当てて測ります。</p>
+          </div>
+          <div class="compare__arrow" aria-hidden="true"></div>
+          <div class="compare__side compare__after">
+            <span class="compare__tag">高見舎なら</span>
+            <h3>腕で、測定器を当てる</h3>
+            <p>昇降機に取り付けた腕で、同じ測定器を天面に押し当てます。</p>
+          </div>
+        </div>
+        <div class="prose block">
+          <h3>示すのは「押し当てられること」</h3>
+          <p>測定器は高価で購入できないため、形と接触の検知だけを再現したモックアップ（模型）を使います。測定値は扱わず、押し当て終わると「値を保存しました」と表示するだけです。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="model" aria-labelledby="model-title">
+      <div class="container">
+        <h2 class="section-title" id="model-title">腕の動き</h2>
+        <div class="figures block">
+          <div class="figure-num">
+            <p class="figure-num__label">腕を起こしたときの測定器の位置</p>
+            <p class="figure-num__value"><span class="pre">約</span><span data-odo>1.76</span><small>m 先</small></p>
+            <p class="figure-num__note">機体の中心からの距離です。腕は伸び縮みしないので、この位置で決まっています。</p>
+          </div>
+        </div>
+        <div class="prose block">
+          <p>腕は昇降機のいちばん上を支点に回ります。ふだんは斜め下に垂れた形でしまわれていて、昇降機の上にあるドラムでロープを巻き取ると、水平まで起き上がります。腕は伸び縮みせず、起こしたときの測定器の位置は、機体の中心から約1.76m先で決まっています。測定器は腕の先で上下し、天面へまっすぐ下ろして当てます。</p>
           <p>盤に向いたまま腕を起こすと盤に当たるので、いったん横を向いてから起こし、盤へ向き直ります。ドラッグで視点を回し、スライダーで動きを確かめられます。</p>
         </div>
         <figure class="viewer" data-lift-viewer>
@@ -86,9 +142,9 @@
       </div>
     </section>
 
-    <section class="section" id="modes">
-      <div class="container prose">
-        <h2>2つの使い方</h2>
+    <section class="section" id="modes" aria-labelledby="modes-title">
+      <div class="container">
+        <h2 class="section-title" id="modes-title">2つの使い方</h2>
         <div class="table-wrap">
           <table>
             <thead><tr><th scope="col"></th><th scope="col">お立会試験中の測定</th><th scope="col">自律測定</th></tr></thead>
@@ -101,46 +157,22 @@
             </tbody>
           </table>
         </div>
-        <figure class="system-figure">
-          <svg class="drawing" viewBox="0 0 560 240" role="img" aria-labelledby="points-title">
+        <figure class="figure">
+          <svg viewBox="0 0 560 240" role="img" aria-labelledby="points-title">
             <title id="points-title">配電盤を上から見た図。左は天面の中央の1点を測る様子、右は同じ立ち位置から向きを変えて四隅と中央の5点を測る様子</title>
-            <g>
-              <g class="panel"><rect x="60" y="20" width="160" height="110"/></g>
-              <g class="dim"><line class="dim-ext" x1="140" y1="165" x2="140" y2="75"/></g>
-              <circle class="lamp-green" cx="140" cy="75" r="7"/>
-              <g class="safe"><rect class="body" x="118" y="165" width="44" height="30" rx="3"/></g>
-              <text class="dim-label" x="140" y="228" text-anchor="middle">中央の1点</text>
-            </g>
-            <g transform="translate(300 0)">
-              <g class="panel"><rect x="60" y="20" width="160" height="110"/></g>
-              <g class="dim">
-                <line class="dim-ext" x1="140" y1="165" x2="140" y2="75"/>
-                <line class="dim-ext" x1="140" y1="165" x2="80" y2="38"/>
-                <line class="dim-ext" x1="140" y1="165" x2="200" y2="38"/>
-                <line class="dim-ext" x1="140" y1="165" x2="80" y2="112"/>
-                <line class="dim-ext" x1="140" y1="165" x2="200" y2="112"/>
-              </g>
-              <circle class="lamp-green" cx="140" cy="75" r="7"/>
-              <circle class="lamp-green" cx="80" cy="38" r="7"/>
-              <circle class="lamp-green" cx="200" cy="38" r="7"/>
-              <circle class="lamp-green" cx="80" cy="112" r="7"/>
-              <circle class="lamp-green" cx="200" cy="112" r="7"/>
-              <g class="safe"><rect class="body" x="118" y="165" width="44" height="30" rx="3"/></g>
-              <text class="dim-label" x="140" y="228" text-anchor="middle">四隅と中央の5点</text>
-            </g>
+            <rect x="60" y="20" width="160" height="110" rx="4" fill="#FFFFFF" stroke="#91BDE8" stroke-width="2"/><line x1="140" y1="165" x2="140" y2="75" stroke="#91BDE8" stroke-width="2" stroke-dasharray="5 5"/><circle cx="140" cy="75" r="7" fill="#0785D5"/><rect x="118" y="165" width="44" height="30" rx="4" fill="#0785D5"/><text x="140" y="228" text-anchor="middle" fill="#111111" font-size="24" font-weight="700">中央の1点</text>
+            <rect x="360" y="20" width="160" height="110" rx="4" fill="#FFFFFF" stroke="#91BDE8" stroke-width="2"/><line x1="440" y1="165" x2="440" y2="75" stroke="#91BDE8" stroke-width="2" stroke-dasharray="5 5"/><line x1="440" y1="165" x2="380" y2="38" stroke="#91BDE8" stroke-width="2" stroke-dasharray="5 5"/><line x1="440" y1="165" x2="500" y2="38" stroke="#91BDE8" stroke-width="2" stroke-dasharray="5 5"/><line x1="440" y1="165" x2="380" y2="112" stroke="#91BDE8" stroke-width="2" stroke-dasharray="5 5"/><line x1="440" y1="165" x2="500" y2="112" stroke="#91BDE8" stroke-width="2" stroke-dasharray="5 5"/><circle cx="440" cy="75" r="7" fill="#0785D5"/><circle cx="380" cy="38" r="7" fill="#0785D5"/><circle cx="500" cy="38" r="7" fill="#0785D5"/><circle cx="380" cy="112" r="7" fill="#0785D5"/><circle cx="500" cy="112" r="7" fill="#0785D5"/><rect x="418" y="165" width="44" height="30" rx="4" fill="#0785D5"/><text x="440" y="228" text-anchor="middle" fill="#111111" font-size="24" font-weight="700">四隅と中央の5点</text>
           </svg>
           <figcaption>盤を上から見た図。腕は伸び縮みしないので、前後は機体ごと進んだり下がったりして、左右はクローラーのその場旋回で合わせます</figcaption>
         </figure>
       </div>
     </section>
 
-    <section class="section" id="flow">
+    <section class="section" id="flow" aria-labelledby="flow-title">
       <div class="container">
-        <div class="prose">
-          <h2>お立会試験中の測定の流れ</h2>
-          <p>人が押すのは「測定」ボタンだけです。あとの動きは、途中で人の判断を待たずに進みます。</p>
-        </div>
-        <ol class="steps stack">
+        <h2 class="section-title" id="flow-title">お立会試験中の測定の流れ</h2>
+        <p class="section-lead">人が押すのは「測定」ボタンだけです。あとの動きは、途中で人の判断を待たずに進みます。</p>
+        <ol class="steps">
           <li>
             <h3>「測定」を押す</h3>
             <p>走行部が盤の前に止まったあと、画面の「測定」ボタンを押します。</p>
@@ -169,12 +201,10 @@
       </div>
     </section>
 
-    <section class="section" id="demo">
+    <section class="section band" id="demo" aria-labelledby="demo-title">
       <div class="container prose">
-        <h2>12月の発表で見せる動き</h2>
-        <p>
-          発表までに測定の終わりまで動くところを見せるため、期限を区切って、一部を省いた流れで動かします。
-        </p>
+        <h2 class="section-title" id="demo-title">12月の発表で見せる動き</h2>
+        <p>発表までに測定の終わりまで動くところを見せるため、期限を区切って、一部を省いた流れで動かします。</p>
         <ul>
           <li>画像認識はまだロボットにつないでいないので、盤の位置は確かめず、着いたときの向きのまま腕の先が来た所を測ります</li>
           <li>先端の上下の機構を省き、測定器は天面に当てません。距離計で天面の18cm上まで下げたところで止め、「値を保存しました」と示してから戻ります</li>
@@ -184,43 +214,33 @@
       </div>
     </section>
 
-    <section class="section" id="autonomous">
-      <div class="container prose">
-        <h2>自律測定の流れ</h2>
-        <p>盤の前まで人が運ばなくても、選んだ盤を順に回って測る、挑戦的な機能です。</p>
-        <ol class="flow">
-          <li><strong>周りの盤の配置図をつくる</strong><span>カメラを上げて周囲を撮り、盤の位置と向きを図にまとめます。起動のたびに作り直します。</span></li>
-          <li><strong>測る盤を選ぶ</strong><span>配置図から選びます。複数のときは、盤の正面に向かって右から順に回ります。</span></li>
-          <li><strong>昇降機を下げて、盤の前へ移動する</strong><span>SLAM（走りながら地図をつくり自分の位置を求める技術）で地図をつくりながら進み、必要なら経路を引き直します。</span></li>
-          <li><strong>5点を測る</strong><span>盤の前で認識し直し、機体を盤の中心線の上に置きます。中央 → 手前の左右 → 奥の左右の順に、前後に動いたりその場で向きを変えたりして測ります。奥まで届かない点は、盤の反対側へ回り込んで測ります。</span></li>
-          <li><strong>全部回ったら結果を出す</strong><span>測れなかった盤は飛ばして理由を残し、あとから一覧で選び直せます。</span></li>
+    <section class="section" id="autonomous" aria-labelledby="autonomous-title">
+      <div class="container">
+        <h2 class="section-title" id="autonomous-title">自律測定の流れ</h2>
+        <p class="section-lead">盤の前まで人が運ばなくても、選んだ盤を順に回って測る、挑戦的な機能です。</p>
+        <ol class="steps">
+          <li><h3>周りの盤の配置図をつくる</h3><p>カメラを上げて周囲を撮り、盤の位置と向きを図にまとめます。起動のたびに作り直します。</p></li>
+          <li><h3>測る盤を選ぶ</h3><p>配置図から選びます。複数のときは、盤の正面に向かって右から順に回ります。</p></li>
+          <li><h3>昇降機を下げて、盤の前へ移動する</h3><p>SLAM（走りながら地図をつくり自分の位置を求める技術）で地図をつくりながら進み、必要なら経路を引き直します。</p></li>
+          <li><h3>5点を測る</h3><p>盤の前で認識し直し、機体を盤の中心線の上に置きます。中央 → 手前の左右 → 奥の左右の順に、前後に動いたりその場で向きを変えたりして測ります。奥まで届かない点は、盤の反対側へ回り込んで測ります。</p></li>
+          <li><h3>全部回ったら結果を出す</h3><p>測れなかった盤は飛ばして理由を残し、あとから一覧で選び直せます。</p></li>
         </ol>
       </div>
     </section>
 
-    <section class="section" id="recognition">
+    <section class="section" id="recognition" aria-labelledby="recognition-title">
       <div class="container prose">
-        <h2>盤の位置は、吊り金具から求める</h2>
-        <p>
-          配電盤の天板には、吊り上げるための金具（吊り金具）が付いています。
-          カメラの画像から金具を1個ずつ見つけ、金具の位置と向きから、幾何の計算で盤の位置・向き・大きさを求めます。
-        </p>
-        <p>
-          金具を見つける AI は、CG でつくった画像（合成データ）で学習させています。
-          CG の画像で確かめた精度は、金具が4個見える盤で、95.5% が位置の誤差15cm以内でした。
-          実物の画像での精度は、まだ確かめられていません。
-        </p>
-        <p>
-          USB カメラの映像から金具をリアルタイムで見つけて表示するデモでは、金具を検出できることを確認しました（2026年11月）。
-          ただしこのデモでは盤の位置までは求めておらず、精度を示すものではありません。
-        </p>
+        <h2 class="section-title" id="recognition-title">盤の位置は、吊り金具から求める</h2>
+        <p>配電盤の天板には、吊り上げるための金具（吊り金具）が付いています。カメラの画像から金具を1個ずつ見つけ、金具の位置と向きから、幾何の計算で盤の位置・向き・大きさを求めます。</p>
+        <p>金具を見つける AI は、CG でつくった画像（合成データ）で学習させています。CG の画像で確かめた精度は、金具が4個見える盤で、95.5% が位置の誤差15cm以内でした。実物の画像での精度は、まだ確かめられていません。</p>
+        <p>USB カメラの映像から金具をリアルタイムで見つけて表示するデモでは、金具を検出できることを確認しました（2026年11月）。ただしこのデモでは盤の位置までは求めておらず、精度を示すものではありません。</p>
       </div>
     </section>
 
-    <section class="section" id="safety">
-      <div class="container prose">
-        <h2>製品に触れるのは測定器だけ</h2>
-        <p>ここまでの機能と違い、この機能だけは製品に触れます。そのため、次のことを決めて設計しています。</p>
+    <section class="section band" id="safety" aria-labelledby="safety-title">
+      <div class="container">
+        <h2 class="section-title" id="safety-title">製品に触れるのは測定器だけ</h2>
+        <p class="section-lead">ここまでの機能と違い、この機能だけは製品に触れます。そのため、次のことを決めて設計しています。</p>
         <ul class="checks">
           <li>製品に触れてよいのは測定器だけ。腕・機体・昇降機は触れさせない</li>
           <li>自律測定でも、動き出すのは人が許可して盤を選んでから。走行部の非常停止は、測定の画面でも押せる</li>
@@ -230,53 +250,56 @@
           <li>通信が切れたり途中で止まったりしたら、ロボットは自分から再開せず、人の判断を待つ</li>
           <li>腕を起こすドラムは、非常停止ボタンで電源が切れてもその場で止まり、腕は落ちない</li>
         </ul>
-        <p class="note">押し当てる力の上限や、測定器以外が当たらないことをどう保証するかは、まだ検討中です。</p>
+        <p class="note block">押し当てる力の上限や、測定器以外が当たらないことをどう保証するかは、まだ検討中です。</p>
       </div>
     </section>
 
-    <section class="section" id="deeper">
+    <section class="section" id="deeper" aria-labelledby="deeper-title">
       <div class="container">
+        <h2 class="section-title" id="deeper-title">もっと詳しく</h2>
         <a class="deeper" href="tech.html">
-          <span class="lamps" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i></span>
-          <span><strong>測定・画像認識の技術詳細へ</strong><span>システムの分担、腕の制御、自律測定の決まり、画像認識の方法と結果</span></span>
+          <span class="depth"><span class="lamps" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i></span>技術詳細</span>
+          <strong>測定・画像認識の技術詳細へ</strong>
+          <span>システムの分担、腕の制御、自律測定の決まり、画像認識の方法と結果</span>
         </a>
       </div>
     </section>
 
-    <section class="section" id="others">
-      <div class="container prose">
-        <h2>ほかのページ</h2>
-        <ul class="siblings"><li><a href="../move/">盤の前まで運ぶ</a></li><li><a href="../lift/">盤の上を見る</a></li><li><a href="../records/">試験を記録する</a></li><li><a href="../project/">プロジェクトについて</a></li></ul>
+    <section class="section" id="others" aria-labelledby="others-title">
+      <div class="container">
+        <h2 class="section-title" id="others-title">ほかのはたらき</h2>
+        <ul class="siblings">
+          <li><a href="../lift/"><b>見る</b>盤の上を見る</a></li>
+          <li><a href="../move/"><b>走る</b>盤の前まで運ぶ</a></li>
+          <li><a href="../records/"><b>記録する</b>試験を記録する</a></li>
+        </ul>
       </div>
     </section>
   </main>
 
   <footer class="site-footer">
     <div class="container">
-      <nav aria-label="サイト内">
-        <ul class="siblings">
+      <a class="logo" href="../"><img src="../assets/img/logo.png" alt="高見舎 TAKA-MEER トップページへ" width="760" height="332" loading="lazy"></a>
+      <nav class="footer-nav" aria-label="サイト内のページ（フッター）">
+        <ul>
           <li><a href="../">概要</a></li>
           <li><a href="../day/">お立会試験の1日</a></li>
-          <li><a href="../move/">盤の前まで運ぶ</a></li>
-          <li><a href="../lift/">盤の上を見る</a></li>
-          <li><a href="../measure/">盤の天面を測る</a></li>
-          <li><a href="../records/">試験を記録する</a></li>
+          <li><a href="../lift/">見る<span class="nav-sub">盤の上を見る</span></a></li>
+          <li><a href="../move/">走る<span class="nav-sub">盤の前まで運ぶ</span></a></li>
+          <li><a href="../measure/">測る<span class="nav-sub">盤の天面を測る</span></a></li>
+          <li><a href="../records/">記録する<span class="nav-sub">試験を記録する</span></a></li>
           <li><a href="../project/">プロジェクトについて</a></li>
           <li><a href="../glossary/">用語集</a></li>
         </ul>
       </nav>
-      <p><a href="https://github.com/TAKA-MEER">TAKA-MEER on GitHub</a></p>
-      <small>&copy; 2026 高見舎（MIRS2602）</small>
+      <div class="footer-meta">
+        <a href="https://github.com/TAKA-MEER">TAKA-MEER on GitHub</a>
+        <small>&copy; 2026 高見舎（MIRS2602）</small>
+      </div>
     </div>
   </footer>
-  <script type="importmap">
-    {
-      "imports": {
-        "three": "../assets/js/vendor/three/three.module.min.js",
-        "three/addons/": "../assets/js/vendor/three/addons/"
-      }
-    }
-  </script>
+  <script src="../assets/js/site.js" defer></script>
+  <script type="module" src="../assets/js/head-robot.js"></script>
   <script type="module" src="../assets/js/lift-viewer.js"></script>
 </body>
 </html>

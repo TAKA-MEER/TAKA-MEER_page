@@ -18,11 +18,6 @@
   --grey: rgba(17, 17, 17, .62);
   --line: rgba(17, 17, 17, .14);
 
-  /* lift-viewer.js が読む名前（新しい色の別名） */
-  --panel-soft: #FFFFFF;
-  --panel: #D9EAF5;
-  --muted: #91BDE8;
-
   --jp: "Noto Sans JP", "Hiragino Sans", "Yu Gothic UI", sans-serif;
   --num: "Inter Tight", "Noto Sans JP", sans-serif;
   --ease: cubic-bezier(.2, .7, .1, 1);
@@ -392,11 +387,20 @@ p {
   color: var(--grey);
 }
 
+.page-hero__word,
+.page-hero__title {
+  display: block;
+}
+
 .page-hero__word {
   margin-top: 10px;
   font-size: clamp(3.5rem, 16vw, 7.5rem);
   line-height: 1.1;
   color: var(--blue);
+}
+
+.page-hero__word .tag-dev {
+  margin-left: 16px;
 }
 
 .page-hero__title {
@@ -428,6 +432,11 @@ p {
     gap: 48px;
     align-items: center;
   }
+}
+
+/* 頭のすぐ下の白いセクション（目次など）は、頭の下の余白に続ける */
+.page-hero + .section:not(.band) {
+  padding-top: 0;
 }
 
 .page-hero__visual {
@@ -1088,6 +1097,10 @@ a:hover .more::after,
   transition: background .3s ease;
 }
 
+.deeper + .deeper {
+  margin-top: 16px;
+}
+
 .deeper:hover {
   background: var(--pale);
 }
@@ -1304,23 +1317,36 @@ a:hover .more::after,
   cursor: default;
 }
 
-/* ===== 頭の3D（robot-scene.js） ===== */
+/* ===== 頭の3D（head-robot.js） =====
+   静止画と canvas は同じ構図（高さいっぱい・機体が中央）。--zoom で同じだけ大きくして、枠で切る */
 .robot-stage {
+  --zoom: 1;
   position: relative;
   aspect-ratio: 4 / 5;
   max-height: 78vh;
+  margin-inline: auto;
+  overflow: hidden;
 }
 
 .robot-stage img,
 .robot-stage canvas {
   position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
+  top: 43%; /* 床の輪が枠の下で切れないよう、少し上に寄せる */
+  height: calc(var(--zoom) * 100%);
+  max-width: none;
+}
+
+.robot-stage img {
+  left: 50%;
+  width: auto;
+  transform: translate(-50%, -50%);
 }
 
 .robot-stage canvas {
+  left: 0;
+  width: 100%;
+  transform: translateY(-50%);
+  display: block;
   opacity: 0;
   transition: opacity 1s ease;
 }
