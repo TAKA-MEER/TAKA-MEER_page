@@ -7,13 +7,16 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 
 const MODEL_URL = new URL('../models/robot.glb', import.meta.url);
-const BOARD_GAP = 0.12;          // 機体と盤のすき間（m）
-const ANIM_SECONDS = 6;          // 格納→測定中にかかる時間
+const STAND = 0.889;             // 盤面から機体の中心までの距離（m）。fk-system の立ち位置の下限（FK-V7）
+const ANIM_SECONDS = 9;          // 格納→測定中にかかる時間
 
-// スライダー（0〜1）の区切り：昇降機を上げる → 腕を起こす → 測定器を押し当てる
+// スライダー（0〜1）の区切り。盤に向いたまま腕を起こすと盤に当たるので、
+// 横を向く → 昇降機を上げる → 腕を起こす → 盤へ向き直る → 測定器を押し当てる（fk-system Spec-arm.md §2）
 const PHASES = [
+  { until: 0.15, label: '横を向く' },
   { until: 0.45, label: '昇降機を上げる' },
-  { until: 0.8, label: '腕を起こす' },
+  { until: 0.7, label: '腕を起こす' },
+  { until: 0.85, label: '盤へ向き直る' },
   { until: 1.0, label: '測定器を押し当てる' },
 ];
 
@@ -78,6 +81,8 @@ function init(root) {
 
   let robot = null;
   let u = 0;
+  const turn = new THREE.Group();  // その場旋回（機体の中心まわり）
+  scene.add(turn);
 
   // 姿勢を値で決める（m：昇降の伸び、deg：腕の角度、tip：測定器の押し出し）
   function pose({ mid, top, deg, tip }) {
@@ -118,9 +123,11 @@ function init(root) {
     u = THREE.MathUtils.clamp(value, 0, 1);
     const k = robot.spec;
     const seg = (a, b) => THREE.MathUtils.clamp((u - a) / (b - a), 0, 1);
-    const lift = seg(0, PHASES[0].until);
-    const arm = seg(PHASES[0].until, PHASES[1].until);
-    const tip = seg(PHASES[1].until, PHASES[2].until);
+    const yaw = seg(0, PHASES[0].until) - seg(PHASES[2].until, PHASES[3].until);
+    const lift = seg(PHASES[0].until, PHASES[1].until);
+    const arm = seg(PHASES[1].until, PHASES[2].until);
+    const tip = seg(PHASES[3].until, PHASES[4].until);
+    turn.rotation.y = yaw * Math.PI / 2;
     const deg = k.arm.stowed_deg + (k.arm.max_deg - k.arm.stowed_deg) * arm;
     pose({ mid: lift * k.lift.mid_max, top: lift * k.lift.top_max, deg, tip: tip * k.tip.max });
 
@@ -166,21 +173,25 @@ function init(root) {
       }
     });
 
-    // 床（最下端）を y=0、平面の中心を原点にそろえる
+    // 床（最下端）を y=0、走行部（固定部）の平面の中心を原点（旋回の中心）にそろえる
     gltf.scene.updateMatrixWorld(true);
     const box = new THREE.Box3().setFromObject(model);
-    model.position.x -= (box.min.x + box.max.x) / 2;
-    model.position.z -= (box.min.z + box.max.z) / 2;
+    const baseBox = new THREE.Box3().setFromObject(get('base_mesh') || model);
+    model.position.x -= (baseBox.min.x + baseBox.max.x) / 2;
+    model.position.z -= (baseBox.min.z + baseBox.max.z) / 2;
     model.position.y -= box.min.y;
-    scene.add(gltf.scene);
+    turn.add(gltf.scene);
 
-    // 配電盤の目安：測定器を押し当てたときの先端の下に天面が来るように置く（機体の前は -Z）
-    const front = -(box.max.z - box.min.z) / 2;
+    // 配電盤の目安：機体の中心から STAND 離れた所に盤面を置き、
+    // 測定器を押し当てたときの先端の下に天面が来るようにする（機体の前は -Z）
+    gltf.scene.updateMatrixWorld(true);
+    const stowed = new THREE.Box3().setFromObject(model);
+    const front = Math.min(-STAND, stowed.min.z - 0.05);
     setProgress(1);
     gltf.scene.updateMatrixWorld(true);
     const tipBox = new THREE.Box3().setFromObject(robot.tip);
     const tipZ = (tipBox.min.z + tipBox.max.z) / 2;
-    env.placeBoard(tipBox.min.y, front - BOARD_GAP, tipZ);
+    env.placeBoard(tipBox.min.y, front, tipZ);
 
     if (dateOut && spec.exported) {
       const [y, m] = spec.exported.split('-');
