@@ -34,7 +34,7 @@
 site/                  公開されるファイル（ここだけがWebに出る）
   index.html
   404.html
-  assets/css|js|img/
+  assets/css|js|img|models/
 reference/             参考資料（公開OKのもの）
   private/             公開NGの資料（gitignore、ローカルのみ）
 docs/                  運用ドキュメント
@@ -72,6 +72,27 @@ docs/                  運用ドキュメント
 
 大きな変更（デザイン刷新など）はブランチを切って作業し、確認後に `main` へマージする。
 
+## 共通の CSS・JS
+
+2026-12 に全ページを作り直したときの形。ヘッダー・フッターは各ページに直書き（CLAUDE.md の「ページ構成」）。
+
+| ファイル | 役目 | 使うページ |
+|---|---|---|
+| `assets/css/style.css` | 全ページの見た目。色・文字の大きさは先頭の `:root` の変数 | 全ページ |
+| `assets/js/site.js` | メニューの開閉、大見出しが1行ずつ出る、`data-odo` の数字が転がる、`data-draw` の線が引かれる | 全ページ（`defer`） |
+| `assets/js/robot-scene.js` | 頭の3D の共通部分。robot.glb を白い地に置き、昇降と腕の姿勢を 0〜1 で決める | 下の2つから読む |
+| `assets/js/home-hero.js` | トップの頭。下へ送るとカメラが上がり「カメラの高さ」の数字が転がる | `index.html` |
+| `assets/js/head-robot.js` | 機能ページの頭の3D（`data-head-robot="lift"` はカメラが伸びる、`"arm"` は伸びてから腕が起きる） | `lift/`、`measure/` |
+| `assets/js/lift-viewer.js` | 機体の3Dビューア（スライダーで動かせる） | `lift/`、`measure/` |
+
+- **JS が無くても全部読める**ように作る。隠す CSS は `<html>` に `.js` が付いたとき（site.js が付ける）だけ効かせる。動きを減らす設定（prefers-reduced-motion）では、動かさずに最後の状態を見せる
+- **数字が転がる**：`<span data-odo>3.5</span>` のように、要素の文字が最後の値。site.js がその場で桁を組み立てる
+- **線が引かれる**：SVG に `data-draw` を付け、引く線に `class="draw"`（`data-delay`・`data-dur` で秒数）。線のあとに出す文字は `class="after-draw"`（`style="--after: 2.2s"`）
+- **頭の3D**：3D を読む前と、読めない端末では静止画 `assets/img/robot-still.png` を出す。静止画と3D は同じ構図（カメラの向き・距離・ずらし）で重ねているので、`robot-scene.js` のカメラの値を変えたら静止画も書き出し直す
+- **ダークモードはやめた**（2026-12。PV・ポスターに合わせて白に統一）。`prefers-color-scheme` は使わない
+- 動きを足すときは docs/site-plan.md「デザインの決まり」の5つの動きの中で考える
+- 変更したら `tools/check/check_site.py` を実行し、`OK` になるのを確かめる（ページの共通部分・リンク・画像の alt などを調べる）
+
 ## 画像・動画のルール
 
 - **位置情報を消す**：スマホ写真は EXIF に GPS 情報が入っている。公開前に必ず除去する
@@ -100,7 +121,9 @@ docs/                  運用ドキュメント
 
 | ライブラリ | 用途 | 置き場所 | 導入 |
 |---|---|---|---|
-| three.js r160（MIT） | `lift/`・`measure/` の機体3Dビューア | `site/assets/js/vendor/three/` | 2026-10-17 承認 |
+| three.js r160（MIT） | トップ・`lift/`・`measure/` の頭の3D と、`lift/`・`measure/` の機体3Dビューア | `site/assets/js/vendor/three/` | 2026-10-17 承認 |
+
+- 文字は Google Fonts（Noto Sans JP・Inter Tight）を読み込む。読めないときは端末の日本語フォントで表示される
 
 - CDN ではなくリポジトリに同梱し（ビルド不要、importmap で読み込む）、外部サービスの停止に左右されないようにしている
 - 使っている addons は `controls/OrbitControls.js`、`loaders/GLTFLoader.js`、`utils/BufferGeometryUtils.js`（GLTFLoader が使う）
