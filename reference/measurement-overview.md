@@ -5,8 +5,8 @@
 
 | リポジトリ | 読んだ版 | 主な出典 |
 |---|---|---|
-| [fk-system](https://github.com/TAKA-MEER/fk-system)（測定機能） | `98da33c`（2026-11-09） | `docs/plan/spec/Spec.md`・`Spec-auto.md`・`Spec-arm.md`・`docs/plan/ImplementationPlan.md` |
-| [ss-system](https://github.com/TAKA-MEER/ss-system)（画像認識） | `9b0a7e1`（2026-11-08） | `docs/plan/spec/Spec.md`・`Spec-demo.md`・`docs/plan/source/lifting-lug-pose.md`・`docs/plan/ImplementationPlan.md` |
+| [fk-system](https://github.com/TAKA-MEER/fk-system)（測定機能） | `fd8f211`（2026-12-09） | `docs/plan/spec/Spec.md`・`Spec-auto.md`・`Spec-arm.md`・`docs/plan/arm.md`・`docs/plan/EXCEPTION-LEDGER.md`・`docs/plan/ImplementationPlan.md` |
+| [ss-system](https://github.com/TAKA-MEER/ss-system)（画像認識） | `bbe10b3`（2026-12-03） | `docs/plan/spec/Spec.md`・`Spec-demo.md`・`docs/plan/source/lifting-lug-pose.md`・`docs/plan/ImplementationPlan.md` |
 
 ## 目的
 
@@ -26,7 +26,22 @@
 | 測る点 | 天面の中央 1 点 | 四隅と中央の 5 点 |
 | 人の操作 | 「測定」ボタン | 自律動作の「許可する」と、盤の選択 |
 
-## 開発状況（2026-11-09 時点）
+## 測定機構（2026-12-09 時点。`arm.md`・`Spec-arm.md`）
+
+- 腕は昇降機の上端を支点に回る。**伸縮は 2026-11-14 に無くした**。起こしたとき機体の中心から測定器まで 1760 mm で固定。前後はクローラの前後の並進、左右はその場旋回で合わせる
+- 腕を起こすドラム（パワーウィンドウモータ、MD10C）は昇降機の上部に付き、アームの制御器（ESP32、腕の根元、無線と電池）が腕の角度（ロータリポテンショメータ）で制御する。24 V は機体の電源から取り、モータには最大 12 V。非常停止で止まり、その場で保つ
+- 先端の上下はボールねじ＋28BYJ-48（ULN2003）。接触は先端のリミットスイッチ、天面までの距離は GP2Y0E03
+- 盤前の手順：盤の位置を確かめる → 中心線上の測る距離へ合わせる → 空いている側へ 90° 旋回 → 昇降機を上げ腕を起こす → 90° 戻す → 距離計で天面から 180 mm まで下げ、先端で当てる → 格納（90° 旋回してから）
+- 腕を起こしたまま動くときは、腕の下端が盤＋排気口カバー（150 mm）＋余裕 200 mm（仮）より上。盤前の立ち位置は盤面から機体の中心まで 0.889 m 以上（`FK-V7`）
+- 中間発表（2026-12-12）までの特例 `W-2`〜`W-4`：ss なしの仮の流れ・先端の上下と接触検知を省き 180 mm で止める・格納／展開スイッチを省き格納は人が確かめる
+- 3D モデル：`測定期統合設計.blend`（SOLIDWORKS 2026-12-08 版から作成。ユーザー提供、リポジトリ外）。昇降 中段 557 mm＋上段 250 mm、先端のストローク 150 mm は仮
+
+## 開発状況（2026-12-09 時点）
+
+- fk-system：自律測定の移動（測定機構なしの道）を実装し、偽の th・昇降機・ss と sim の一式で確認。本物の th とは未接続。アームのファーム（`WP-ARM-01`〜`08`）は配線済み・実機未確認。お立会試験の仮の流れ（`WP-WIT`）を実装
+- ss-system：金具 3〜4 個で幅 1.5 m・奥行き 2.5 m までの盤を組む・背中合わせの 2 面は 1 つの盤・金具 2 個は間隔 500〜800 mm の組だけ・輪の向きは参考程度・ピッチも段に振って撮る（2026-11-18〜12-02）。実機との接続は未
+
+## 開発状況（2026-11-09 時点。旧）
 
 - fk-system：仕様と詳細設計の段階。実装は未着手（`WP-AUTO-01`〜`04` 未着手）。測定機構の設計は未定で、構成機器は変わりうる
 - ss-system：推定・依頼の流れ・ROS 2 のノードを実装済み。試験は偽の昇降機・カメラを相手にしたもの。実機との接続（`WP-HVE-01`）とカメラ校正（`WP-CAL-01`）は待ち

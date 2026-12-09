@@ -40,7 +40,7 @@
           </li>
           <li>
             <h3>映像を見ながら上げる</h3>
-            <p>手元の画面でカメラ映像を見ながら昇降機を上げます。速度はスライダーで変えられます。</p>
+            <p>手元の画面でカメラ映像を見ながら昇降機を上げます。カメラは床から約2.5mの高さから、さらに1m余り上がります。</p>
           </li>
           <li>
             <h3>よい高さで止める</h3>
@@ -61,21 +61,21 @@
     <section class="section" id="model">
       <div class="container">
         <div class="prose">
-          <h2>昇降機を動かしてみる</h2>
-          <p>昇降機は2段に分かれていて、それぞれ約1m伸びます。ドラッグで視点を回し、スライダーで昇降機を上下できます。</p>
+          <h2>機体を動かしてみる</h2>
+          <p>ドラッグで視点を回し、スライダーで「昇降機を上げる → 腕を起こす → 測定器を押し当てる」の流れを動かせます。</p>
         </div>
         <figure class="viewer" data-lift-viewer>
           <div class="viewer-stage">
-            <canvas aria-label="昇降機の3Dモデル。ドラッグで視点を回転、ピンチで拡大縮小できます"></canvas>
-            <p class="viewer-readout" aria-live="polite">高さ <b data-height>-</b> m<span>（伸び <span data-travel>0.0</span> m）</span></p>
+            <canvas aria-label="機体の3Dモデル。ドラッグで視点を回転、ピンチで拡大縮小できます"></canvas>
+            <p class="viewer-readout" aria-live="polite"><b data-phase>-</b><span>昇降 +<span data-travel>0.00</span> m・腕 <span data-arm>11</span>°</span></p>
             <p class="viewer-status">読み込み中…</p>
           </div>
           <div class="viewer-controls">
-            <label for="lift-range">昇降</label>
-            <input type="range" id="lift-range" min="0" max="100" value="0">
-            <button type="button">上げる</button>
+            <label for="lift-range">動き</label>
+            <input type="range" id="lift-range" min="0" max="1000" value="0">
+            <button type="button">測定する</button>
           </div>
-          <figcaption class="note">開発中の CAD モデル（<span data-model-date>2026年10月</span>時点）で、形は今後変わります。半透明の枠は高さ約3mの配電盤の目安です。</figcaption>
+          <figcaption class="note">開発中の設計モデル（<span data-model-date>2026年12月</span>時点）で、形は今後変わります。CAD にない配線やロープは写真から足したもので、機体の下の回路の中身は実物の配置ではありません。半透明の枠は配電盤の目安です。</figcaption>
           <p class="viewer-fallback note">お使いのブラウザでは3D表示ができませんでした。</p>
         </figure>
       </div>
@@ -100,9 +100,9 @@
       <div class="container prose">
         <h2>上がりすぎない、落ちない</h2>
         <ul class="checks">
-          <li>下端はスイッチ、天井は超音波の距離計で検知し、手前で上昇を止める。上端は、ロープの巻き取り量から求めた高さで止める（調整中）</li>
+          <li>下端はスイッチ、天井は超音波の距離計で検知し、手前で上昇を止める。上端は、ロープの巻き取り量から求めた高さで止める</li>
           <li>センサーの値が届かないときは「安全とは言えない」とみなし、上昇させない</li>
-          <li>昇降機は、画面のボタンを押している間だけ動く</li>
+          <li>手で動かすときは、画面のボタンを押している間だけ動く（決めた高さへ自動で動かすボタンもある）</li>
           <li>機体の非常停止ボタンで電源が切れても、ギアが自分を支えるので昇降機は落ちない</li>
         </ul>
       </div>

@@ -100,21 +100,26 @@ docs/                  運用ドキュメント
 
 | ライブラリ | 用途 | 置き場所 | 導入 |
 |---|---|---|---|
-| three.js r160（MIT） | `lift/` の昇降機3Dビューア | `site/assets/js/vendor/three/` | 2026-10-17 承認 |
+| three.js r160（MIT） | `lift/`・`measure/` の機体3Dビューア | `site/assets/js/vendor/three/` | 2026-10-17 承認 |
 
 - CDN ではなくリポジトリに同梱し（ビルド不要、importmap で読み込む）、外部サービスの停止に左右されないようにしている
 - 使っている addons は `controls/OrbitControls.js`、`loaders/GLTFLoader.js`、`utils/BufferGeometryUtils.js`（GLTFLoader が使う）
 
-## 3Dモデル（CAD からの書き出し）
+## 3Dモデル（Blender モデルからの書き出し）
 
-`lift/` の3Dビューアは `site/assets/models/robot.glb` を表示する。CAD を更新したら Windows で書き出し直す。
+`lift/` と `measure/` の3Dビューアは `site/assets/models/robot.glb` を表示する（同じ `lift-viewer.js`）。
+元は「測定期統合設計」の Blender モデル（`測定期統合設計.blend`。SOLIDWORKS の `統合設計.SLDASM` から作り、CAD に無い配線・ロープなどを写真から足したもの）。
+モデルが更新されたら、Blender（4.2 以降。Windows・Ubuntu どちらでも）で書き出し直す。
 
 ```
-python tools/cad/export_robot_glb.py "<CADdata>/統合設計/統合設計.SLDASM"
+blender -b "<どこか>/測定期統合設計3Dモデル/測定期統合設計.blend" --python tools/cad/export_measure_glb.py
 ```
 
-- SolidWorks でアセンブリを読み取り専用で開き、glb を書き出して軽量化する（約34MB → 約2.5MB）。頂点の多すぎる部品（市販品の STEP など）は `SIMPLIFY_ABOVE`・`SIMPLIFY_CELL` で間引く。CAD ファイルは変更しない
-- 昇降の可動部は `tools/cad/export_robot_glb.py` の `STAGES`（どの部品が1段目・2段目か）と `TRAVEL`（各段の伸び）で決まる。昇降機の部品構成を変えたらここを直す。当たらないパターンがあると注意が出る
+- .blend は変更しない（読み込んだ中で姿勢を変えて書き出すだけ）。.blend 自体はリポジトリに置かない
+- 可動部（昇降の中段・上段、腕、先端、カメラ、ドラム）はノードに分けて書き出し、動かし方（ドライバの式を直したもの）を `robot` ノードの extras に入れる。ロープ・ケーブルは姿勢ごとの形をモーフターゲットにする。.blend の可動部やドライバの式が変わったら、スクリプトの `MOVING`・`POSE`・`MORPHS` と extras を直す
+- 面数の多い部品は `FACE_KEEP`・`FACE_RATIO`・`FACE_MAX` で間引き、頂点を量子化する（約54万面 → 約11万面、約3MB）
+- 昇降の量（中段 557mm・上段 250mm）と先端の押し出し量（150mm、仮）はスクリプトの定数。モデルの「使い方.md」の値に合わせている
 - ページの「〇年〇月時点」は書き出した日付から自動で入る
-- 3Dモデルは画像より設計の情報量が多い。公開してよい範囲か（「公開してよい情報の基準」）を書き出しのたびに確認する
-- 必要なもの：Python 3、pywin32、numpy
+- 3Dモデルは画像より設計の情報量が多い。公開してよい範囲か（「公開してよい情報の基準」）を書き出しのたびに確認する。機体の下の回路の中身は乱数で敷き詰めた雰囲気の再現で、実物の配置ではない（ページの注記にも書いている）
+
+`tools/cad/export_robot_glb.py`（SolidWorks から直接書き出す旧方式。Windows・pywin32 が必要）は、2026-12 に Blender 経由へ切り替えたので使っていない。

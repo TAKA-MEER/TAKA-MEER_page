@@ -39,7 +39,7 @@
 | 所属・体制 | 沼津高専 電子制御工学科の PBL「MIRS」、2026年度チーム MIRS2602 |
 | MIRS ドキュメント | https://www2.denshi.numazu-ct.ac.jp/mirsdoc2/mirs2602/ |
 | ロボットの用途 | 配電盤上部の確認 |
-| ソースコード | 走行系 [th-system](https://github.com/TAKA-MEER/th-system)、昇降・カメラ [hve-system](https://github.com/TAKA-MEER/hve-system)、測定 [fk-system](https://github.com/TAKA-MEER/fk-system)、画像認識 [ss-system](https://github.com/TAKA-MEER/ss-system) |
+| ソースコード | 走行系 [th-system](https://github.com/TAKA-MEER/th-system)、昇降・カメラ [hve-system](https://github.com/TAKA-MEER/hve-system)、測定 [fk-system](https://github.com/TAKA-MEER/fk-system)、画像認識 [ss-system](https://github.com/TAKA-MEER/ss-system)、動作の表示 [dg-system](https://github.com/TAKA-MEER/dg-system) |
 
 ロボットの技術的な内容は [reference/robot-overview.md](../reference/robot-overview.md)、測定機能と画像認識は [reference/measurement-overview.md](../reference/measurement-overview.md) を参照。
 
