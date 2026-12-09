@@ -117,6 +117,15 @@ p {
   max-width: 36em;
 }
 
+/* container と併用したときは箱を全幅のまま左にそろえ、1行の長さは中身で抑える */
+.container.prose {
+  max-width: none;
+}
+
+.container.prose > * {
+  max-width: 38.25rem; /* 本文 17px × 36字 = .prose と同じ幅 */
+}
+
 .prose > * + * {
   margin-top: 1.1em;
 }
@@ -1166,8 +1175,23 @@ td.num {
   margin-top: 36px;
 }
 
-.figure-pair .figure {
-  margin-top: 0;
+.figure-pair .figure,
+.figure-pair > figure {
+  margin: 0;
+}
+
+.figure-pair img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+}
+
+.figure-pair figcaption {
+  margin-top: 12px;
+  font-size: .9375rem;
+  line-height: 1.8;
+  color: var(--grey);
 }
 
 @media (min-width: 720px) {

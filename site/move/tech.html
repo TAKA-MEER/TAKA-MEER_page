@@ -7,33 +7,58 @@
   <meta name="description" content="走行部 th-system のハードウェア・ソフトウェア構成、走行方式、安全設計、PoC の結果。">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=Barlow+Condensed:wght@500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;800&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../assets/css/style.css">
 </head>
 <body>
+  <a class="skip-link" href="#main">本文へ</a>
   <header class="site-header">
-    <div class="container header-row">
-      <a class="logo" href="../">高見舎 <span lang="en">TAKA-MEER</span></a>
+    <div class="header-row">
+      <a class="logo" href="../"><img src="../assets/img/logo.png" alt="高見舎 TAKA-MEER トップページへ" width="760" height="332"></a>
       <p class="depth" aria-label="このページの詳しさ：3段階のうち3（技術詳細）"><span class="lamps" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i></span>技術詳細</p>
+      <button class="menu-button" type="button" aria-expanded="false" aria-controls="site-menu"><span class="menu-button__bars" aria-hidden="true"></span><span class="menu-button__label">メニュー</span></button>
     </div>
   </header>
+  <nav class="site-menu" id="site-menu" aria-label="サイト内のページ">
+    <ul>
+      <li><a href="../">概要</a></li>
+      <li><a href="../day/">お立会試験の1日</a></li>
+      <li class="is-function"><a href="../lift/">見る<span class="nav-sub">盤の上を見る</span></a></li>
+      <li class="is-function"><a href="../move/">走る<span class="nav-sub">盤の前まで運ぶ</span></a></li>
+      <li class="is-function"><a href="../measure/">測る<span class="nav-sub">盤の天面を測る</span></a></li>
+      <li class="is-function"><a href="../records/">記録する<span class="nav-sub">試験を記録する</span></a></li>
+      <li><a href="../project/">プロジェクトについて</a></li>
+      <li><a href="../glossary/">用語集</a></li>
+    </ul>
+  </nav>
 
-  <main>
-    <div class="page-head">
+  <main id="main">
+    <section class="page-hero">
       <div class="container">
         <nav class="crumbs" aria-label="現在地"><ol><li><a href="../">概要</a></li><li><a href="./">盤の前まで運ぶ</a></li><li aria-current="page">技術詳細</li></ol></nav>
-        <h1>走行部の技術詳細</h1>
-          <p class="code-name" lang="en">th-system</p>
-        <p class="lead">クローラー車体、LiDAR、ROS 2 による走行部の構成と、PoC で得た数値をまとめます。</p>
+        <p class="page-hero__system" lang="en">th-system</p>
+        <h1 class="page-hero__heading">走行部の技術詳細</h1>
+        <p class="page-hero__lead">クローラー車体、LiDAR、ROS 2 による走行部の構成と、PoC で得た数値をまとめます。</p>
+
+        <nav class="toc" aria-labelledby="toc-title">
+          <p id="toc-title">このページの内容</p>
+          <ol>
+            <li><a href="#hardware">ハードウェア構成</a></li>
+            <li><a href="#software">ソフトウェア構成</a></li>
+            <li><a href="#modes">7つの走行方式</a></li>
+            <li><a href="#safety-design">安全設計</a></li>
+            <li><a href="#poc">PoC の結果</a></li>
+            <li><a href="#goals">目標</a></li>
+          </ol>
+        </nav>
       </div>
-    </div>
+    </section>
+
 
     <section class="section" id="hardware">
       <div class="container prose">
-        <h2>ハードウェア構成</h2>
-        <p>
-          処理の大部分はPCが担い、PCは機体に載せず無線でつなぎます。
-          機体側はモーター制御のESP32と、センサー中継のRaspberry Pi 4に役割を分けています。
+        <h2 class="section-title">ハードウェア構成</h2>
+        <p>処理の大部分はPCが担い、PCは機体に載せず無線でつなぎます。機体側はモーター制御のESP32と、センサー中継のRaspberry Pi 4に役割を分けています。
         </p>
         <div class="table-wrap">
           <table>
@@ -54,7 +79,7 @@
         <p>
           Raspberry Pi 4 のアクセスポイントには、昇降・カメラ系の機器もつながります。昇降・カメラ系とは通信せず、共有するのは機体・無線・電源だけです。
         </p>
-        <figure class="system-figure">
+        <figure class="figure">
           <a href="../assets/img/system.svg"><img src="../assets/img/system.svg" width="380" height="760" loading="lazy" alt="システム構成図。走行部はRaspberry Pi 4がWi-Fiのアクセスポイントと中継を担い、RPLIDAR S1をUSBで、ESP32をUSBシリアルでつなぐ。ESP32はIMUを読み、モータードライバMD10C 2台を通して左右のクローラーを動かし、エンコーダを読む。非常停止ボタンは駆動の電源を切る。PCと操作端末、昇降部のESP32、カメラ部のUnitV2はWi-Fiでアクセスポイントにつながる。"></a>
           <figcaption>システム全体の構成（図をタップすると拡大できます）。昇降・カメラ系の詳細は<a href="../lift/tech.html">昇降・カメラの技術詳細</a></figcaption>
         </figure>
@@ -63,7 +88,7 @@
 
     <section class="section" id="software">
       <div class="container prose">
-        <h2>ソフトウェア構成</h2>
+        <h2 class="section-title">ソフトウェア構成</h2>
         <p>ROS 2 のパッケージを役割ごとに分けています。</p>
         <div class="table-wrap">
           <table>
@@ -85,9 +110,8 @@
 
     <section class="section" id="modes">
       <div class="container prose">
-        <h2>7つの走行方式</h2>
-        <p>
-          保管場所と試験場の間の移動手段として、7つの方式を設計しています。
+        <h2 class="section-title">7つの走行方式</h2>
+        <p>保管場所と試験場の間の移動手段として、7つの方式を設計しています。
           PoC（概念実証）では方式を削らずに全部作って試験し、MVP で採用しなかったものを削る「引き算」で進めます。
         </p>
         <div class="table-wrap">
@@ -110,10 +134,8 @@
 
     <section class="section" id="safety-design">
       <div class="container prose">
-        <h2>安全設計</h2>
-        <p>
-          目標「人・物への接触0件、意図しない挙動0件」はほかのすべての目標に優先し、回数を数えるのではなく故障を注入して検証します。
-          設計上の主な決まりは次のとおりです。
+        <h2 class="section-title">安全設計</h2>
+        <p>目標「人・物への接触0件、意図しない挙動0件」はほかのすべての目標に優先し、回数を数えるのではなく故障を注入して検証します。設計上の主な決まりは次のとおりです。
         </p>
         <ul class="checks">
           <li>速度指令は必ず優先度つきの多重化（<code>twist_mux</code>）を通す。駆動系へ直接指令するノードを作らない</li>
@@ -121,7 +143,7 @@
           <li>LiDAR の途絶、ESP32 の通信途絶などのフォルトを検知すると、出力を即ゼロにして待機状態へ移る。最終的な保証は ESP32 のウォッチドッグ（600ms）</li>
           <li>設定値は機体が自分で走らない状態でだけ変更でき、誰が・いつ・何を根拠に決めたかが残る。走行中に安全の閾値が変わる経路を作らない</li>
         </ul>
-        <figure class="system-figure">
+        <figure class="figure">
           <a href="../assets/img/cmd-vel.svg"><img src="../assets/img/cmd-vel.svg" width="380" height="482" loading="lazy" alt="速度指令の流れの図。PC上のROS 2で、手動操作（jog_gate経由、優先30）、教示再生のreplay_runner（優先20）、Nav2（優先10）の指令がtwist_muxに入り、優先度の高いものだけが通る。safety_monitorは故障や非常停止を検知するとtwist_muxをロックして全指令を止める。twist_muxの出力はobstacle_limiterで障害物に応じて減速・停止され、/cmd_velとして20Hzでth_esp32_bridgeに渡り、Raspberry Pi 4経由でESP32へ送られてクローラーを動かす。RPLIDAR S1の距離データはsafety_monitorとobstacle_limiterに入る。"></a>
           <figcaption>速度指令の流れ（図をタップすると拡大できます）。駆動へ速度を送れるのは <code>obstacle_limiter</code> だけで、ほかのノードからモーターを直接動かす経路はありません</figcaption>
         </figure>
@@ -130,7 +152,7 @@
 
     <section class="section" id="poc">
       <div class="container prose">
-        <h2>PoC の結果</h2>
+        <h2 class="section-title">PoC の結果</h2>
 
         <h3>追従走行（2026年8月17日、校舎3階 約170m）</h3>
         <div class="table-wrap">
@@ -185,16 +207,14 @@
             </tbody>
           </table>
         </div>
-        <p>
-          登録方法による差より、自動移動そのものの誤差のほうが大きいことが分かりました。
-          カメラ昇降に必要な停止精度はまだ決まっていないため、ここでは相対比較にとどめています。
+        <p>登録方法による差より、自動移動そのものの誤差のほうが大きいことが分かりました。カメラ昇降に必要な停止精度はまだ決まっていないため、ここでは相対比較にとどめています。
         </p>
       </div>
     </section>
 
     <section class="section" id="goals">
       <div class="container prose">
-        <h2>目標</h2>
+        <h2 class="section-title">目標</h2>
         <div class="table-wrap">
           <table>
             <tbody>
@@ -206,18 +226,16 @@
             </tbody>
           </table>
         </div>
-        <p>
-          評価の回数が少ない（社内試験で1方式あたり10〜30回）ため、達成の基準は率ではなく「10回中10回」のような回数で書きます。
+        <p>評価の回数が少ない（社内試験で1方式あたり10〜30回）ため、達成の基準は率ではなく「10回中10回」のような回数で書きます。
         </p>
-        <p>
-          仕様・設計の全体は <a href="https://github.com/TAKA-MEER/th-system">th-system リポジトリ</a> の <code>docs/plan/spec/</code> にあります。
+        <p>仕様・設計の全体は <a href="https://github.com/TAKA-MEER/th-system">th-system リポジトリ</a> の <code>docs/plan/spec/</code> にあります。
         </p>
       </div>
     </section>
 
     <section class="section" id="others">
       <div class="container prose">
-        <h2>ほかの技術詳細</h2>
+        <h2 class="section-title">ほかの技術詳細</h2>
         <ul class="siblings"><li><a href="../lift/tech.html">昇降・カメラの技術詳細</a></li><li><a href="../measure/tech.html">測定・画像認識の技術詳細</a></li><li><a href="../records/tech.html">資料作成の技術詳細</a></li><li><a href="../lift/strength.html">プーリー固定具の強度検証</a></li><li><a href="../project/development.html">開発の進め方</a></li></ul>
       </div>
     </section>
@@ -225,21 +243,25 @@
 
   <footer class="site-footer">
     <div class="container">
-      <nav aria-label="サイト内">
-        <ul class="siblings">
+      <a class="logo" href="../"><img src="../assets/img/logo.png" alt="高見舎 TAKA-MEER トップページへ" width="760" height="332" loading="lazy"></a>
+      <nav class="footer-nav" aria-label="サイト内のページ（フッター）">
+        <ul>
           <li><a href="../">概要</a></li>
           <li><a href="../day/">お立会試験の1日</a></li>
-          <li><a href="../move/">盤の前まで運ぶ</a></li>
-          <li><a href="../lift/">盤の上を見る</a></li>
-          <li><a href="../measure/">盤の天面を測る</a></li>
-          <li><a href="../records/">試験を記録する</a></li>
+          <li><a href="../lift/">見る<span class="nav-sub">盤の上を見る</span></a></li>
+          <li><a href="../move/">走る<span class="nav-sub">盤の前まで運ぶ</span></a></li>
+          <li><a href="../measure/">測る<span class="nav-sub">盤の天面を測る</span></a></li>
+          <li><a href="../records/">記録する<span class="nav-sub">試験を記録する</span></a></li>
           <li><a href="../project/">プロジェクトについて</a></li>
           <li><a href="../glossary/">用語集</a></li>
         </ul>
       </nav>
-      <p><a href="https://github.com/TAKA-MEER">TAKA-MEER on GitHub</a></p>
-      <small>&copy; 2026 高見舎（MIRS2602）</small>
+      <div class="footer-meta">
+        <a href="https://github.com/TAKA-MEER">TAKA-MEER on GitHub</a>
+        <small>&copy; 2026 高見舎（MIRS2602）</small>
+      </div>
     </div>
   </footer>
+  <script src="../assets/js/site.js" defer></script>
 </body>
 </html>

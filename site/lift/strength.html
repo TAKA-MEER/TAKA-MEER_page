@@ -7,58 +7,80 @@
   <meta name="description" content="昇降機のロープの向きを変えるプーリーを支える3Dプリント部品が壊れないかを、SOLIDWORKS Simulation で確かめた結果。">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=Barlow+Condensed:wght@500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;800&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../assets/css/style.css">
 </head>
 <body>
+  <a class="skip-link" href="#main">本文へ</a>
   <header class="site-header">
-    <div class="container header-row">
-      <a class="logo" href="../">高見舎 <span lang="en">TAKA-MEER</span></a>
+    <div class="header-row">
+      <a class="logo" href="../"><img src="../assets/img/logo.png" alt="高見舎 TAKA-MEER トップページへ" width="760" height="332"></a>
       <p class="depth" aria-label="このページの詳しさ：3段階のうち3（技術詳細）"><span class="lamps" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i></span>技術詳細</p>
+      <button class="menu-button" type="button" aria-expanded="false" aria-controls="site-menu"><span class="menu-button__bars" aria-hidden="true"></span><span class="menu-button__label">メニュー</span></button>
     </div>
   </header>
+  <nav class="site-menu" id="site-menu" aria-label="サイト内のページ">
+    <ul>
+      <li><a href="../">概要</a></li>
+      <li><a href="../day/">お立会試験の1日</a></li>
+      <li class="is-function"><a href="../lift/">見る<span class="nav-sub">盤の上を見る</span></a></li>
+      <li class="is-function"><a href="../move/">走る<span class="nav-sub">盤の前まで運ぶ</span></a></li>
+      <li class="is-function"><a href="../measure/">測る<span class="nav-sub">盤の天面を測る</span></a></li>
+      <li class="is-function"><a href="../records/">記録する<span class="nav-sub">試験を記録する</span></a></li>
+      <li><a href="../project/">プロジェクトについて</a></li>
+      <li><a href="../glossary/">用語集</a></li>
+    </ul>
+  </nav>
 
-  <main>
-    <div class="page-head">
+  <main id="main">
+    <section class="page-hero">
       <div class="container">
         <nav class="crumbs" aria-label="現在地"><ol><li><a href="../">概要</a></li><li><a href="./">盤の上を見る</a></li><li aria-current="page">プーリー固定具の強度検証</li></ol></nav>
-        <h1>プーリー固定具の強度検証</h1>
-        <p class="lead">昇降機を引き上げるロープの向きを変える部品が、3Dプリンタで作っても壊れないかを、コンピュータ上の強度計算で確かめました。</p>
+        <h1 class="page-hero__heading">プーリー固定具の強度検証</h1>
+        <p class="page-hero__lead">昇降機を引き上げるロープの向きを変える部品が、3Dプリンタで作っても壊れないかを、コンピュータ上の強度計算で確かめました。</p>
+
+        <nav class="toc" aria-labelledby="toc-title">
+          <p id="toc-title">このページの内容</p>
+          <ol>
+            <li><a href="#summary">結論</a></li>
+            <li><a href="#load">部品の役割と、かかる力</a></li>
+            <li><a href="#shapes">比べた2つの形</a></li>
+            <li><a href="#method">計算の方法</a></li>
+            <li><a href="#results">計算結果</a></li>
+            <li><a href="#judgement">強度の判定</a></li>
+            <li><a href="#fillet">追加の検証：角に丸みを付けたら</a></li>
+            <li><a href="#measures">対策</a></li>
+            <li><a href="#adopted">実際の作り方</a></li>
+            <li><a href="#limits">この計算の前提と限界</a></li>
+          </ol>
+        </nav>
       </div>
-    </div>
+    </section>
+
 
     <section class="section" id="summary">
       <div class="container prose">
-        <h2>結論</h2>
-        <ul class="checks">
+        <h2 class="section-title">結論</h2>
+        <ul class="points">
           <li>材料を半分以下に減らした形（体積は元の約47%）でも、強さは元の形とほぼ同じ。応力の差は5〜15%程度</li>
           <li>ふつうに昇降させる程度の力なら、充填率15%の3Dプリントのままで足りる（安全率 約3.4〜4.4）</li>
           <li>ただし、巻き上げの端でモーターが止まらずに引き続ける（ストール）と、どちらの形でも壊れる計算になる。リミットスイッチや電流の制限でモーターを止める仕組みが要る</li>
         </ul>
-        <p>
-          構造の強度計算はチームの専門外です。そこで、AI の Claude Code に SOLIDWORKS Simulation を操作させて解析し、前提と限界も含めてレポートにまとめました
-          （進め方は<a href="../project/development.html#outside">開発の進め方</a>）。
-          このページはそのレポートの第4版（2026年10月17日、巻き取りドラムの位置変更に合わせて再計算したもの）の要約です。
+        <p>構造の強度計算はチームの専門外です。そこで、AI の Claude Code に SOLIDWORKS Simulation を操作させて解析し、前提と限界も含めてレポートにまとめました（進め方は<a href="../project/development.html#outside">開発の進め方</a>）。このページはそのレポートの第4版（2026年10月17日、巻き取りドラムの位置変更に合わせて再計算したもの）の要約です。
         </p>
-        <p>
-          この結果を受けて、検証用の形を採用し、モーターを止める仕組みを入れ、印刷の設定も変えました（<a href="#adopted">実際の作り方</a>）。
+        <p>この結果を受けて、検証用の形を採用し、モーターを止める仕組みを入れ、印刷の設定も変えました（<a href="#adopted">実際の作り方</a>）。
         </p>
       </div>
     </section>
 
     <section class="section" id="load">
       <div class="container prose">
-        <h2>部品の役割と、かかる力</h2>
-        <p>
-          昇降機を持ち上げるロープは、モーターで回す巻き取りドラム（塩ビ管）から出て、小さなプーリー（滑車）で向きを変え、レールに沿って真上へ向かいます。
-          このプーリーを機体のアルミフレームに取り付けているのが「プーリー固定具」で、PLA を3Dプリントして作ります（計算した時点では充填率15%の予定でした）。
+        <h2 class="section-title">部品の役割と、かかる力</h2>
+        <p>昇降機を持ち上げるロープは、モーターで回す巻き取りドラム（塩ビ管）から出て、小さなプーリー（滑車）で向きを変え、レールに沿って真上へ向かいます。このプーリーを機体のアルミフレームに取り付けているのが「プーリー固定具」で、PLA を3Dプリントして作ります（計算した時点では充填率15%の予定でした）。
         </p>
-        <p>
-          ロープはドラムの下側から出てほぼ水平にプーリーへ入り、真上へ曲がります。
-          そのためプーリーは、ロープの張力 T の約1.42倍の力で斜め上（ドラム側）へ引っぱられます。
-          この力がプーリーの軸（M5 ボルト）を通して、固定具の2枚の「耳」にかかります。
+        <p>ロープはドラムの下側から出てほぼ水平にプーリーへ入り、真上へ曲がります。そのためプーリーは、ロープの張力 T の約1.42倍の力で斜め上（ドラム側）へ引っぱられます。この力がプーリーの軸（M5 ボルト）を通して、固定具の2枚の「耳」にかかります。
         </p>
-        <figure class="system-figure">
+        <figure class="figure">
           <a href="../assets/img/pulley-rope-path.png"><img src="../assets/img/pulley-rope-path.png" width="960" height="744" loading="lazy" alt="横から見たロープの通り道の模式図。左に昇降機のレール、その根元のアルミフレームの上にプーリー固定具。右に136mm離れて巻き取りドラムがあり、中心はプーリーより26mm高い。ロープはドラムの下側から出てほぼ水平にプーリーへ入り、真上へ曲がって昇降機を持ち上げる。プーリーはロープ張力Tの約1.42倍の力で斜め上・ドラム側へ引かれる。点線は30mm上にあった旧位置のドラム。"></a>
           <figcaption>横から見たロープの通り道（寸法は CAD から。点線は変更前のドラムの位置）</figcaption>
         </figure>
@@ -80,9 +102,8 @@
 
     <section class="section" id="shapes">
       <div class="container prose">
-        <h2>比べた2つの形</h2>
-        <p>
-          プーリーをはさむ2枚の耳と、フレーム側面に当たる壁の形は同じで、違うのはフレームへの取り付け部分（底）だけです。
+        <h2 class="section-title">比べた2つの形</h2>
+        <p>プーリーをはさむ2枚の耳と、フレーム側面に当たる壁の形は同じで、違うのはフレームへの取り付け部分（底）だけです。
         </p>
         <div class="figure-pair">
           <figure>
@@ -99,7 +120,7 @@
 
     <section class="section" id="method">
       <div class="container prose">
-        <h2>計算の方法</h2>
+        <h2 class="section-title">計算の方法</h2>
         <div class="table-wrap">
           <table>
             <tbody>
@@ -111,28 +132,24 @@
             </tbody>
           </table>
         </div>
-        <p>
-          本当の支え方は「ボルトで締めてフレームに押し付ける」ですが、計算で正確に再現しにくいため、甘めと厳しめの2通りで計算し、本当の値はその間に入ると考えます。
+        <p>本当の支え方は「ボルトで締めてフレームに押し付ける」ですが、計算で正確に再現しにくいため、甘めと厳しめの2通りで計算し、本当の値はその間に入ると考えます。
         </p>
         <p>
-          3Dプリンタは薄い層を積み重ねて作るので、層と層の境目をはがす向き（上下方向の応力 σz）の力に弱くなります。
-          そのため、全体の危なさを見るミーゼス相当応力に加えて、σz を別に調べました。
+          3Dプリンタは薄い層を積み重ねて作るので、層と層の境目をはがす向き（上下方向の応力 σz）の力に弱くなります。そのため、全体の危なさを見るミーゼス相当応力に加えて、σz を別に調べました。
         </p>
       </div>
     </section>
 
     <section class="section" id="results">
       <div class="container prose">
-        <h2>計算結果</h2>
-        <figure class="figure-wide">
+        <h2 class="section-title">計算結果</h2>
+        <figure class="figure">
           <a href="../assets/img/pulley-light-mises.jpg"><img src="../assets/img/pulley-light-mises.jpg" width="1130" height="670" loading="lazy" alt="検証用の形・支え方Aのミーゼス相当応力の分布図。ほぼ全体が青で余裕があり、壁の根元とボルト穴のまわりにわずかに色が付いている。"></a>
           <figcaption>検証用の形・支え方 A のミーゼス相当応力。青いほど余裕があり、赤いほど力が集中している（目盛り 0〜15MPa）。最大は壁の根元、耳は約3MPa</figcaption>
         </figure>
-        <p>
-          どちらの形でも、一番弱いのはフレームに当たる壁の根元の角（スロットの端）でした。
-          ここで層をはがす向きの力が集中するため、最初に割れる可能性が最も高い場所です。
+        <p>どちらの形でも、一番弱いのはフレームに当たる壁の根元の角（スロットの端）でした。ここで層をはがす向きの力が集中するため、最初に割れる可能性が最も高い場所です。
         </p>
-        <figure class="figure-wide">
+        <figure class="figure">
           <a href="../assets/img/pulley-light-sz-closeup.jpg"><img src="../assets/img/pulley-light-sz-closeup.jpg" width="1280" height="667" loading="lazy" alt="検証用の形・支え方Aの、層をはがす向きの応力σzの拡大図。全体は緑（ほぼ0）で、赤丸で囲んだ壁の根元の角2か所に黄色の細い線が出ている。"></a>
           <figcaption>同じく、層をはがす向きの応力 σz の拡大。赤丸が一番弱い場所で、張力100N のとき約8MPa。角から2mm 離れると約3MPa まで下がる</figcaption>
         </figure>
@@ -150,18 +167,15 @@
           </table>
         </div>
         <p class="note">
-          A＝接触あり（甘め）、B＝ボルトのみ（厳しめ）。ドラムの位置を変える前の配置では、角の σz は2〜3割大きく出ていました（検証用 A 11.4、B 13.9）。
-          ロープがプーリーへほぼ水平に入るようになったためです。
+          A＝接触あり（甘め）、B＝ボルトのみ（厳しめ）。ドラムの位置を変える前の配置では、角の σz は2〜3割大きく出ていました（検証用 A 11.4、B 13.9）。ロープがプーリーへほぼ水平に入るようになったためです。
         </p>
       </div>
     </section>
 
     <section class="section" id="judgement">
       <div class="container prose">
-        <h2>強度の判定</h2>
-        <p>
-          一番弱い角の σz を、層をはがす向きの強さ 10MPa と比べました。
-          安全率は「壊れる力 ÷ 実際にかかる力」で、1未満なら壊れます。ばらつきを考えて2以上あれば安心、を目安にしています。
+        <h2 class="section-title">強度の判定</h2>
+        <p>一番弱い角の σz を、層をはがす向きの強さ 10MPa と比べました。安全率は「壊れる力 ÷ 実際にかかる力」で、1未満なら壊れます。ばらつきを考えて2以上あれば安心、を目安にしています。
         </p>
         <div class="table-wrap">
           <table>
@@ -179,10 +193,8 @@
 
     <section class="section" id="fillet">
       <div class="container prose">
-        <h2>追加の検証：角に丸みを付けたら</h2>
-        <p>
-          一番弱い角に丸み（フィレット）を付ければ力の集中がやわらぐのでは、と考え、検証用の形の内側の角に、丸みなし・半径1mm（R1）・半径2mm（R2）の3通りで計算しました。
-          アルミフレームの角が R1 なので、フレームにきちんと密着するのは R1 までです。
+        <h2 class="section-title">追加の検証：角に丸みを付けたら</h2>
+        <p>一番弱い角に丸み（フィレット）を付ければ力の集中がやわらぐのでは、と考え、検証用の形の内側の角に、丸みなし・半径1mm（R1）・半径2mm（R2）の3通りで計算しました。アルミフレームの角が R1 なので、フレームにきちんと密着するのは R1 までです。
         </p>
         <div class="table-wrap">
           <table>
@@ -194,7 +206,7 @@
           </table>
         </div>
         <p class="note">比べるため3つとも同じ細かさ（要素の大きさ1.0mm）で計算しています。上の「数値のまとめ」とは細かさが違うため、値が少し異なります。</p>
-        <ul class="checks">
+        <ul class="points">
           <li>R1 では、一番弱いスロットの端の応力はほとんど下がらない。角の中央部は約2割下がる</li>
           <li>R2 にするとスロットの端で1〜4割下がるが、フレームの角に当たって固定具が約0.4mm 浮くため、そのままでは使えない</li>
           <li>応力が高い本当の理由は、角がとがっていることより、耳から壁の根元へ流れ込む力がスロットの端に集まることだった</li>
@@ -204,8 +216,8 @@
 
     <section class="section" id="measures">
       <div class="container prose">
-        <h2>対策</h2>
-        <ol class="steps stack">
+        <h2 class="section-title">対策</h2>
+        <ol class="steps">
           <li><h3>検証用の形を採用してよい</h3><p>材料は半分以下で、強さはほぼ同じ。</p></li>
           <li><h3>モーターを止める仕組みを入れる</h3><p>上端・下端のリミットスイッチ、またはモーター電流の制限でストールを防ぐ。これが無いと、どちらの形でも壊れる計算になる。</p></li>
           <li><h3>印刷の向きを変える（一番効果が大きい）</h3><p>底板を下にして印刷すると、一番弱い場所に層をはがす向きの力がかかる。横向きに印刷すれば層に沿う向きになり、強さが約2倍（仮定で10→20MPa）になる見込み。サポート材が必要。</p></li>
@@ -217,7 +229,7 @@
 
     <section class="section" id="adopted">
       <div class="container prose">
-        <h2>実際の作り方</h2>
+        <h2 class="section-title">実際の作り方</h2>
         <p>上の対策を受けて、次のように決めました。</p>
         <div class="table-wrap">
           <table>
@@ -237,8 +249,8 @@
 
     <section class="section" id="limits">
       <div class="container prose">
-        <h2>この計算の前提と限界</h2>
-        <ul class="checks">
+        <h2 class="section-title">この計算の前提と限界</h2>
+        <ul class="points">
           <li>ロープがドラムの下側から出る巻き方で計算している。上側から出る巻き方にすると、プーリーを引く力は 1.42T から 1.69T になり、応力は約3割大きくなる</li>
           <li>ロープ張力は推定。モーターの最大トルクと、昇降機側の滑車による倍力の有無が分かれば、より正確にできる</li>
           <li>3Dプリント品の強さ（層に沿う向き 20MPa、はがす向き 10MPa）は、一般的な値をもとにした控えめな仮定。プリンタや設定で変わる</li>
@@ -251,7 +263,7 @@
 
     <section class="section" id="others">
       <div class="container prose">
-        <h2>ほかの技術詳細</h2>
+        <h2 class="section-title">ほかの技術詳細</h2>
         <ul class="siblings"><li><a href="tech.html">昇降・カメラの技術詳細</a></li><li><a href="../move/tech.html">走行部の技術詳細</a></li><li><a href="../records/tech.html">資料作成の技術詳細</a></li><li><a href="../project/development.html">開発の進め方</a></li></ul>
       </div>
     </section>
@@ -259,21 +271,25 @@
 
   <footer class="site-footer">
     <div class="container">
-      <nav aria-label="サイト内">
-        <ul class="siblings">
+      <a class="logo" href="../"><img src="../assets/img/logo.png" alt="高見舎 TAKA-MEER トップページへ" width="760" height="332" loading="lazy"></a>
+      <nav class="footer-nav" aria-label="サイト内のページ（フッター）">
+        <ul>
           <li><a href="../">概要</a></li>
           <li><a href="../day/">お立会試験の1日</a></li>
-          <li><a href="../move/">盤の前まで運ぶ</a></li>
-          <li><a href="../lift/">盤の上を見る</a></li>
-          <li><a href="../measure/">盤の天面を測る</a></li>
-          <li><a href="../records/">試験を記録する</a></li>
+          <li><a href="../lift/">見る<span class="nav-sub">盤の上を見る</span></a></li>
+          <li><a href="../move/">走る<span class="nav-sub">盤の前まで運ぶ</span></a></li>
+          <li><a href="../measure/">測る<span class="nav-sub">盤の天面を測る</span></a></li>
+          <li><a href="../records/">記録する<span class="nav-sub">試験を記録する</span></a></li>
           <li><a href="../project/">プロジェクトについて</a></li>
           <li><a href="../glossary/">用語集</a></li>
         </ul>
       </nav>
-      <p><a href="https://github.com/TAKA-MEER">TAKA-MEER on GitHub</a></p>
-      <small>&copy; 2026 高見舎（MIRS2602）</small>
+      <div class="footer-meta">
+        <a href="https://github.com/TAKA-MEER">TAKA-MEER on GitHub</a>
+        <small>&copy; 2026 高見舎（MIRS2602）</small>
+      </div>
     </div>
   </footer>
+  <script src="../assets/js/site.js" defer></script>
 </body>
 </html>

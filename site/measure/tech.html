@@ -7,30 +7,57 @@
   <meta name="description" content="測定機能 fk-system と画像認識 ss-system の分担、腕の制御、自律測定の決まり、吊り金具による盤の位置推定と結果。">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=Barlow+Condensed:wght@500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;800&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../assets/css/style.css">
 </head>
 <body>
+  <a class="skip-link" href="#main">本文へ</a>
   <header class="site-header">
-    <div class="container header-row">
-      <a class="logo" href="../">高見舎 <span lang="en">TAKA-MEER</span></a>
+    <div class="header-row">
+      <a class="logo" href="../"><img src="../assets/img/logo.png" alt="高見舎 TAKA-MEER トップページへ" width="760" height="332"></a>
       <p class="depth" aria-label="このページの詳しさ：3段階のうち3（技術詳細）"><span class="lamps" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i></span>技術詳細</p>
+      <button class="menu-button" type="button" aria-expanded="false" aria-controls="site-menu"><span class="menu-button__bars" aria-hidden="true"></span><span class="menu-button__label">メニュー</span></button>
     </div>
   </header>
+  <nav class="site-menu" id="site-menu" aria-label="サイト内のページ">
+    <ul>
+      <li><a href="../">概要</a></li>
+      <li><a href="../day/">お立会試験の1日</a></li>
+      <li class="is-function"><a href="../lift/">見る<span class="nav-sub">盤の上を見る</span></a></li>
+      <li class="is-function"><a href="../move/">走る<span class="nav-sub">盤の前まで運ぶ</span></a></li>
+      <li class="is-function"><a href="../measure/">測る<span class="nav-sub">盤の天面を測る</span></a></li>
+      <li class="is-function"><a href="../records/">記録する<span class="nav-sub">試験を記録する</span></a></li>
+      <li><a href="../project/">プロジェクトについて</a></li>
+      <li><a href="../glossary/">用語集</a></li>
+    </ul>
+  </nav>
 
-  <main>
-    <div class="page-head">
+  <main id="main">
+    <section class="page-hero">
       <div class="container">
         <nav class="crumbs" aria-label="現在地"><ol><li><a href="../">概要</a></li><li><a href="./">盤の天面を測る</a></li><li aria-current="page">技術詳細</li></ol></nav>
-        <h1>測定・画像認識の技術詳細</h1>
-          <p class="code-name" lang="en">fk-system / ss-system</p>
-        <p class="lead">既存の走行部と昇降機・カメラを組み合わせて測定する fk-system と、盤の位置を画像から求める ss-system の設計をまとめます。内容は2026年12月9日時点の仕様です。</p>
+        <p class="page-hero__system" lang="en">fk-system / ss-system</p>
+        <h1 class="page-hero__heading">測定・画像認識の技術詳細</h1>
+        <p class="page-hero__lead">既存の走行部と昇降機・カメラを組み合わせて測定する fk-system と、盤の位置を画像から求める ss-system の設計をまとめます。内容は2026年12月9日時点の仕様です。</p>
+
+        <nav class="toc" aria-labelledby="toc-title">
+          <p id="toc-title">このページの内容</p>
+          <ol>
+            <li><a href="#status">開発の状況</a></li>
+            <li><a href="#roles">システムの分担</a></li>
+            <li><a href="#arm">測定機構の制御</a></li>
+            <li><a href="#rules">安全の決まり</a></li>
+            <li><a href="#recognition">画像認識（ss-system）</a></li>
+            <li><a href="#open">まだ決まっていないこと</a></li>
+          </ol>
+        </nav>
       </div>
-    </div>
+    </section>
+
 
     <section class="section" id="status">
       <div class="container prose">
-        <h2>開発の状況</h2>
+        <h2 class="section-title">開発の状況</h2>
         <div class="table-wrap">
           <table>
             <thead><tr><th scope="col">範囲</th><th scope="col">状態</th></tr></thead>
@@ -48,7 +75,7 @@
 
     <section class="section" id="roles">
       <div class="container prose">
-        <h2>システムの分担</h2>
+        <h2 class="section-title">システムの分担</h2>
         <p>判断は測定機能が持ち、実行はそれぞれのシステムが受け持ちます。</p>
         <div class="table-wrap">
           <table>
@@ -62,9 +89,7 @@
           </table>
         </div>
         <p>
-          fk-system と ss-system は、走行部と同じノートパソコン（Ubuntu 22.04・GPU なし）で、それぞれ別の Docker コンテナとして動かします。
-          両者は ROS 2 でつなぎます。
-          画面は走行部の画面を主とし、走行部の盤前の「測定機能へ」やメインメニューの「自律測定」から移ります。
+          fk-system と ss-system は、走行部と同じノートパソコン（Ubuntu 22.04・GPU なし）で、それぞれ別の Docker コンテナとして動かします。両者は ROS 2 でつなぎます。画面は走行部の画面を主とし、走行部の盤前の「測定機能へ」やメインメニューの「自律測定」から移ります。
         </p>
         <h3>設計思想（抜粋）</h3>
         <div class="table-wrap">
@@ -80,18 +105,15 @@
             </tbody>
           </table>
         </div>
-        <p>
-          昇降・カメラと走行部を直接つなぐ設計は持ち込みません（hve-system の HD-1 はそのまま）。走行と昇降を組み合わせる判断は fk-system に置きます。
+        <p>昇降・カメラと走行部を直接つなぐ設計は持ち込みません（hve-system の HD-1 はそのまま）。走行と昇降を組み合わせる判断は fk-system に置きます。
         </p>
       </div>
     </section>
 
     <section class="section" id="arm">
       <div class="container prose">
-        <h2>測定機構の制御</h2>
-        <p>
-          測定機構は昇降機に取り付いて一緒に上下します。腕は昇降機の上端を支点に回り、伸び縮みしません。起こしたときの測定器は機体の中心から 1760mm 先です。
-          測定器は前後にも左右にも動かせないので、前後はクローラーの前後の並進、左右はその場旋回で合わせます（2026年11月14日に、腕を伸ばすボールねじをやめてこの形にしました）。
+        <h2 class="section-title">測定機構の制御</h2>
+        <p>測定機構は昇降機に取り付いて一緒に上下します。腕は昇降機の上端を支点に回り、伸び縮みしません。起こしたときの測定器は機体の中心から 1760mm 先です。測定器は前後にも左右にも動かせないので、前後はクローラーの前後の並進、左右はその場旋回で合わせます（2026年11月14日に、腕を伸ばすボールねじをやめてこの形にしました）。
         </p>
         <div class="table-wrap">
           <table>
@@ -103,29 +125,24 @@
           </table>
         </div>
         <h3>腕を起こすドラム</h3>
-        <p>
-          ドラムは昇降機の上部に付いて一緒に上下するので、昇降機が動いてもロープの長さは変わりません。
-          アームの制御器が腕の角度を見ながら、目標の角度（水平か格納位置）へ動かし、近づいたら減速して止めます。止めたあとはドラムがその場で腕を保ち、ずれたら目標へ戻します。
-          モーターはパワーウィンドウ用で、ドライバは Cytron MD10C。24V の機体の電源から取り、モーターには最大 12V までしか掛けません。機体の非常停止ボタンで電源が切れても、ドラムはその場で止まって腕を保ちます。
+        <p>ドラムは昇降機の上部に付いて一緒に上下するので、昇降機が動いてもロープの長さは変わりません。アームの制御器が腕の角度を見ながら、目標の角度（水平か格納位置）へ動かし、近づいたら減速して止めます。止めたあとはドラムがその場で腕を保ち、ずれたら目標へ戻します。モーターはパワーウィンドウ用で、ドライバは Cytron MD10C。24V の機体の電源から取り、モーターには最大 12V までしか掛けません。機体の非常停止ボタンで電源が切れても、ドラムはその場で止まって腕を保ちます。
         </p>
-        <p>
-          スイッチや角度が食い違う、回しているのに角度が変わらない、決めた時間内に動き終わらない、といったときはモーターを止めてその姿勢を保ち、自分からは動き直しません。
+        <p>スイッチや角度が食い違う、回しているのに角度が変わらない、決めた時間内に動き終わらない、といったときはモーターを止めてその姿勢を保ち、自分からは動き直しません。
         </p>
         <h3>1点を測る手順</h3>
-        <ol class="flow">
-          <li><strong>画像認識で盤の位置を確かめる</strong><span>盤の前までの移動は精度が出ないものとし、着いてから確かめ直す。</span></li>
-          <li><strong>機体を盤の中心線の上、天面の中央を測る距離に置く</strong><span>経路の計画を使わず、その場旋回と前後の並進を組み合わせて直接動かす。</span></li>
-          <li><strong>90°旋回 → 昇降機を上げる → 腕を起こす</strong><span>盤に向いたまま起こすと腕が盤に当たる。左右は腕が振れる範囲が空いている側を選ぶ。</span></li>
-          <li><strong>90°戻して盤に正対する</strong></li>
-          <li><strong>開始の指示をアームの制御器へ渡す</strong><span>ここから「先端を上げる」までをアームの制御器に任せる。</span></li>
-          <li><strong>距離計の値で昇降機を大まかに下げ、先端で当てる</strong><span>天面から 180mm まで下げ、先端のボールねじで測定器を下ろす。測定器はモックアップなので値は扱わず、「値を保存しました」と示す。測る点に排気口のカバー（高さ 150mm）があれば、機体を手前へ下げてカバーの無い所で測る。</span></li>
-          <li><strong>先端を上げる</strong><span>自律測定では、昇降機で腕を十分に上げてから、旋回と前後の並進で次の点へ移る。</span></li>
-          <li><strong>腕を十分に上げて 90°旋回し、格納する</strong><span>お立会試験では、着いたときの位置・向きと測定前の高さへ戻してから「測定を終えた」を返す。これが走行部の停止命令を解く合図。</span></li>
+        <ol class="steps">
+          <li><h3>画像認識で盤の位置を確かめる</h3><p>盤の前までの移動は精度が出ないものとし、着いてから確かめ直す。</p></li>
+          <li><h3>機体を盤の中心線の上、天面の中央を測る距離に置く</h3><p>経路の計画を使わず、その場旋回と前後の並進を組み合わせて直接動かす。</p></li>
+          <li><h3>90°旋回 → 昇降機を上げる → 腕を起こす</h3><p>盤に向いたまま起こすと腕が盤に当たる。左右は腕が振れる範囲が空いている側を選ぶ。</p></li>
+          <li><h3>90°戻して盤に正対する</strong></li>
+          <li><strong>開始の指示をアームの制御器へ渡す</h3><p>ここから「先端を上げる」までをアームの制御器に任せる。</p></li>
+          <li><h3>距離計の値で昇降機を大まかに下げ、先端で当てる</h3><p>天面から 180mm まで下げ、先端のボールねじで測定器を下ろす。測定器はモックアップなので値は扱わず、「値を保存しました」と示す。測る点に排気口のカバー（高さ 150mm）があれば、機体を手前へ下げてカバーの無い所で測る。</p></li>
+          <li><h3>先端を上げる</h3><p>自律測定では、昇降機で腕を十分に上げてから、旋回と前後の並進で次の点へ移る。</p></li>
+          <li><h3>腕を十分に上げて 90°旋回し、格納する</h3><p>お立会試験では、着いたときの位置・向きと測定前の高さへ戻してから「測定を終えた」を返す。これが走行部の停止命令を解く合図。</p></li>
         </ol>
         <p class="note">昇降機は自重で下がるので、昇降機を下げて押し当てるとロープがたるみます。そのため、昇降機は大まかに下げるだけにして、最後は腕の先端の上下で当てます。先端のストロークと押し当てる力はまだ決まっていません。</p>
         <h3>12月の発表までの特例</h3>
-        <p>
-          発表までに測定の完了まで動くところを見せるため、お立会試験の仮の流れに限って、期限つきで次を省いています。省いたことは例外の台帳に記録し、発表のあとで元に戻します。
+        <p>発表までに測定の完了まで動くところを見せるため、お立会試験の仮の流れに限って、期限つきで次を省いています。省いたことは例外の台帳に記録し、発表のあとで元に戻します。
         </p>
         <ul>
           <li>画像認識との接続（盤の位置を確かめず、着いたときの向きのまま腕の先が来た所を測る。位置も合わせない）</li>
@@ -137,7 +154,7 @@
 
     <section class="section" id="rules">
       <div class="container prose">
-        <h2>安全の決まり</h2>
+        <h2 class="section-title">安全の決まり</h2>
         <p>値はいずれも暫定で、実機で調整します。</p>
         <h3>走行と昇降の排他</h3>
         <div class="table-wrap">
@@ -164,8 +181,7 @@
             </tbody>
           </table>
         </div>
-        <p>
-          腕が振れる範囲は、fk-system が範囲を渡し、走行部が LiDAR で確かめて左右それぞれ「空いている／塞がっている／確かめられない」を返します。「確かめられない」は塞がっているのと同じに扱います。
+        <p>腕が振れる範囲は、fk-system が範囲を渡し、走行部が LiDAR で確かめて左右それぞれ「空いている／塞がっている／確かめられない」を返します。「確かめられない」は塞がっているのと同じに扱います。
           LiDAR が見るのは床から約32cmの水平な面だけなので、開いた盤の扉のように<strong>それより上にある物は当面確かめません</strong>。既知のリスクとして残し、試験で様子を見ます。
         </p>
         <p>人の操作は拒否せず、昇降機と腕は最後の操作が勝ちます。操作されたら自動の動きは止まり、人を待ちます。異常のときに人が行うジョグと腕のマニュアル操作は、人が責任を負います。</p>
@@ -174,7 +190,7 @@
 
     <section class="section" id="recognition">
       <div class="container prose">
-        <h2>画像認識（ss-system）</h2>
+        <h2 class="section-title">画像認識（ss-system）</h2>
         <h3>受け取るものと返すもの</h3>
         <div class="table-wrap">
           <table>
@@ -189,19 +205,16 @@
         </div>
         <h3>推定の方法</h3>
         <p>1280×720 の静止画を、必要なときだけ撮ります。カメラは天板より 0.6〜0.9m 上から見下ろし10°以上、盤まで5m以内を前提に、ヨーを少しずつ振り、ピッチも何段かに振って撮ります（近くの金具も写すため。見下ろしは60°まで）。</p>
-        <ol class="flow">
-          <li><strong>検出</strong><span>YOLO11s-pose で金具を1個ずつ検出する。キーポイントは根元・リング中心・リング面の両端の4点。</span></li>
-          <li><strong>持ち上げ</strong><span>根元の画素を天板の高さの水平面に投影し、両端の2点からリング面の向きを求める。</span></li>
-          <li><strong>統合</strong><span>複数の視点で見た同じ金具を1つにまとめる。</span></li>
-          <li><strong>組分け</strong><span>リング面は盤の中心を通るという取り付けの規則と、金具どうしの間隔を使い、金具を盤ごとに分ける。模擬天板で輪の向きが取り付けによってばらつくと分かったため、輪の向きは参考程度にしている。</span></li>
-          <li><strong>当てはめ</strong><span>金具は天板の四隅に必ずある。金具3〜4個から長方形を当てはめ、幅1.5m・奥行き2.5mまでの盤を組む。金具2個は、間隔が500〜800mmの組だけを盤の手前の2隅とみなす。奥行きを測れないときは既定値を使い、測っていないことを結果に示す。背中合わせの2面は1つの盤として返す。</span></li>
+        <ol class="steps">
+          <li><h3>検出</h3><p>YOLO11s-pose で金具を1個ずつ検出する。キーポイントは根元・リング中心・リング面の両端の4点。</p></li>
+          <li><h3>持ち上げ</h3><p>根元の画素を天板の高さの水平面に投影し、両端の2点からリング面の向きを求める。</p></li>
+          <li><h3>統合</h3><p>複数の視点で見た同じ金具を1つにまとめる。</p></li>
+          <li><h3>組分け</h3><p>リング面は盤の中心を通るという取り付けの規則と、金具どうしの間隔を使い、金具を盤ごとに分ける。模擬天板で輪の向きが取り付けによってばらつくと分かったため、輪の向きは参考程度にしている。</p></li>
+          <li><h3>当てはめ</h3><p>金具は天板の四隅に必ずある。金具3〜4個から長方形を当てはめ、幅1.5m・奥行き2.5mまでの盤を組む。金具2個は、間隔が500〜800mmの組だけを盤の手前の2隅とみなす。奥行きを測れないときは既定値を使い、測っていないことを結果に示す。背中合わせの2面は1つの盤として返す。</p></li>
         </ol>
-        <p>
-          はじめは盤1面を1つとして検出していましたが、実物の接写で盤を1面も検出できず、金具2個しかない背中合わせの盤も解けなかったため、金具を1個ずつ検出する方式に変えました。
+        <p>はじめは盤1面を1つとして検出していましたが、実物の接写で盤を1面も検出できず、金具2個しかない背中合わせの盤も解けなかったため、金具を1個ずつ検出する方式に変えました。
         </p>
-        <p>
-          カメラの位置には、昇降部が配信する高さと、サーボの目標角を使います（ピッチは、昇降機・カメラ側でカメラの傾きを測れるようになったら、その値に切り替えます）。盤の高さはカメラ1台では測れないため既定値を使い、測った値でないことを結果に示します。
-          推論は CPU で動かし、ノートパソコンで1枚約250msでした。学習はデスクトップPCの GPU で行います。推定には ultralytics（AGPL-3.0）を使っています。
+        <p>カメラの位置には、昇降部が配信する高さと、サーボの目標角を使います（ピッチは、昇降機・カメラ側でカメラの傾きを測れるようになったら、その値に切り替えます）。盤の高さはカメラ1台では測れないため既定値を使い、測った値でないことを結果に示します。推論は CPU で動かし、ノートパソコンで1枚約250msでした。学習はデスクトップPCの GPU で行います。推定には ultralytics（AGPL-3.0）を使っています。
         </p>
         <h3>合成データでの結果</h3>
         <p>Blender で作った合成データの評価用セット（100シーン×4か所）の結果です。<strong>実物の画像での定量評価はできていません。</strong></p>
@@ -227,8 +240,8 @@
 
     <section class="section" id="open">
       <div class="container prose">
-        <h2>まだ決まっていないこと</h2>
-        <ul class="checks">
+        <h2 class="section-title">まだ決まっていないこと</h2>
+        <ul class="points">
           <li>押し当てる力の上限と、測定器以外が製品に当たらないことの保証の方法</li>
           <li>先端のストローク（上下させる量）</li>
           <li>測る点の位置決めに要る精度と、画像によるフィードバック修正を入れるか</li>
@@ -236,15 +249,14 @@
           <li>カメラのヨーの向きを画像認識で使えるか（昇降機・カメラ側は、白線をセンサーで見つけてヨーの原点を取るようにした）</li>
           <li>実物の画像での検出と盤の位置の精度</li>
         </ul>
-        <p>
-          仕様・設計の全体は <a href="https://github.com/TAKA-MEER/fk-system">fk-system</a>、<a href="https://github.com/TAKA-MEER/ss-system">ss-system</a> のリポジトリの <code>docs/plan/spec/</code> にあります。
+        <p>仕様・設計の全体は <a href="https://github.com/TAKA-MEER/fk-system">fk-system</a>、<a href="https://github.com/TAKA-MEER/ss-system">ss-system</a> のリポジトリの <code>docs/plan/spec/</code> にあります。
         </p>
       </div>
     </section>
 
     <section class="section" id="others">
       <div class="container prose">
-        <h2>ほかの技術詳細</h2>
+        <h2 class="section-title">ほかの技術詳細</h2>
         <ul class="siblings"><li><a href="../move/tech.html">走行部の技術詳細</a></li><li><a href="../lift/tech.html">昇降・カメラの技術詳細</a></li><li><a href="../records/tech.html">資料作成の技術詳細</a></li><li><a href="../project/development.html">開発の進め方</a></li></ul>
       </div>
     </section>
@@ -252,21 +264,25 @@
 
   <footer class="site-footer">
     <div class="container">
-      <nav aria-label="サイト内">
-        <ul class="siblings">
+      <a class="logo" href="../"><img src="../assets/img/logo.png" alt="高見舎 TAKA-MEER トップページへ" width="760" height="332" loading="lazy"></a>
+      <nav class="footer-nav" aria-label="サイト内のページ（フッター）">
+        <ul>
           <li><a href="../">概要</a></li>
           <li><a href="../day/">お立会試験の1日</a></li>
-          <li><a href="../move/">盤の前まで運ぶ</a></li>
-          <li><a href="../lift/">盤の上を見る</a></li>
-          <li><a href="../measure/">盤の天面を測る</a></li>
-          <li><a href="../records/">試験を記録する</a></li>
+          <li><a href="../lift/">見る<span class="nav-sub">盤の上を見る</span></a></li>
+          <li><a href="../move/">走る<span class="nav-sub">盤の前まで運ぶ</span></a></li>
+          <li><a href="../measure/">測る<span class="nav-sub">盤の天面を測る</span></a></li>
+          <li><a href="../records/">記録する<span class="nav-sub">試験を記録する</span></a></li>
           <li><a href="../project/">プロジェクトについて</a></li>
           <li><a href="../glossary/">用語集</a></li>
         </ul>
       </nav>
-      <p><a href="https://github.com/TAKA-MEER">TAKA-MEER on GitHub</a></p>
-      <small>&copy; 2026 高見舎（MIRS2602）</small>
+      <div class="footer-meta">
+        <a href="https://github.com/TAKA-MEER">TAKA-MEER on GitHub</a>
+        <small>&copy; 2026 高見舎（MIRS2602）</small>
+      </div>
     </div>
   </footer>
+  <script src="../assets/js/site.js" defer></script>
 </body>
 </html>

@@ -7,33 +7,58 @@
   <meta name="description" content="昇降・カメラ系 hve-system の構成、設計思想、安全仕様、PoC の結果。">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=Barlow+Condensed:wght@500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;800&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../assets/css/style.css">
 </head>
 <body>
+  <a class="skip-link" href="#main">本文へ</a>
   <header class="site-header">
-    <div class="container header-row">
-      <a class="logo" href="../">高見舎 <span lang="en">TAKA-MEER</span></a>
+    <div class="header-row">
+      <a class="logo" href="../"><img src="../assets/img/logo.png" alt="高見舎 TAKA-MEER トップページへ" width="760" height="332"></a>
       <p class="depth" aria-label="このページの詳しさ：3段階のうち3（技術詳細）"><span class="lamps" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i></span>技術詳細</p>
+      <button class="menu-button" type="button" aria-expanded="false" aria-controls="site-menu"><span class="menu-button__bars" aria-hidden="true"></span><span class="menu-button__label">メニュー</span></button>
     </div>
   </header>
+  <nav class="site-menu" id="site-menu" aria-label="サイト内のページ">
+    <ul>
+      <li><a href="../">概要</a></li>
+      <li><a href="../day/">お立会試験の1日</a></li>
+      <li class="is-function"><a href="../lift/">見る<span class="nav-sub">盤の上を見る</span></a></li>
+      <li class="is-function"><a href="../move/">走る<span class="nav-sub">盤の前まで運ぶ</span></a></li>
+      <li class="is-function"><a href="../measure/">測る<span class="nav-sub">盤の天面を測る</span></a></li>
+      <li class="is-function"><a href="../records/">記録する<span class="nav-sub">試験を記録する</span></a></li>
+      <li><a href="../project/">プロジェクトについて</a></li>
+      <li><a href="../glossary/">用語集</a></li>
+    </ul>
+  </nav>
 
-  <main>
-    <div class="page-head">
+  <main id="main">
+    <section class="page-hero">
       <div class="container">
         <nav class="crumbs" aria-label="現在地"><ol><li><a href="../">概要</a></li><li><a href="./">盤の上を見る</a></li><li aria-current="page">技術詳細</li></ol></nav>
-        <h1>昇降・カメラの技術詳細</h1>
-          <p class="code-name" lang="en">hve-system</p>
-        <p class="lead">昇降部とカメラ部の構成、走行部から独立させた設計、上下端と天井を守る仕様をまとめます。</p>
+        <p class="page-hero__system" lang="en">hve-system</p>
+        <h1 class="page-hero__heading">昇降・カメラの技術詳細</h1>
+        <p class="page-hero__lead">昇降部とカメラ部の構成、走行部から独立させた設計、上下端と天井を守る仕様をまとめます。</p>
+
+        <nav class="toc" aria-labelledby="toc-title">
+          <p id="toc-title">このページの内容</p>
+          <ol>
+            <li><a href="#composition">構成</a></li>
+            <li><a href="#principles">設計思想</a></li>
+            <li><a href="#safety-spec">上下端と天井の安全仕様</a></li>
+            <li><a href="#estop">非常停止</a></li>
+            <li><a href="#poc">PoC の結果</a></li>
+            <li><a href="#open">まだ決まっていないこと</a></li>
+          </ol>
+        </nav>
       </div>
-    </div>
+    </section>
+
 
     <section class="section" id="composition">
       <div class="container prose">
-        <h2>構成</h2>
-        <p>
-          昇降部とカメラ部の2つのユニットで構成し、どちらも hve-system のソフトウェアで制御します（チーム内では昇降部を hf、カメラ部を ve と呼んで分担しています）。
-          カメラ部はバッテリーで動く無線ユニットです。
+        <h2 class="section-title">構成</h2>
+        <p>昇降部とカメラ部の2つのユニットで構成し、どちらも hve-system のソフトウェアで制御します（チーム内では昇降部を hf、カメラ部を ve と呼んで分担しています）。カメラ部はバッテリーで動く無線ユニットです。
         </p>
         <div class="table-wrap">
           <table>
@@ -57,25 +82,15 @@
             </tbody>
           </table>
         </div>
-        <p>
-          カメラ部では、UnitV2 が映像の配信と操作画面を受け持ち、Arduino UNO がモーターと距離計を動かします。
-          カメラ部は昇降部に昇降を命じ、そのとき天井までの距離を一緒に送ります。
+        <p>カメラ部では、UnitV2 が映像の配信と操作画面を受け持ち、Arduino UNO がモーターと距離計を動かします。カメラ部は昇降部に昇降を命じ、そのとき天井までの距離を一緒に送ります。
         </p>
-        <p>
-          ヨーの向きは、モーターを回した量で数えます。基準がずれないよう、取り付けた白線をセンサーで見つけて原点を取ります（2026年12月）。
-          ピッチは、画像認識が近くの金具まで写せるよう、見下ろし60°まで向けられるようにしました。
-          カメラ部のバッテリーの外し忘れに備えて、最後の操作から30分で省電力に入り、そのとき機体の無線が無ければ電源を切ります。
+        <p>ヨーの向きは、モーターを回した量で数えます。基準がずれないよう、取り付けた白線をセンサーで見つけて原点を取ります（2026年12月）。ピッチは、画像認識が近くの金具まで写せるよう、見下ろし60°まで向けられるようにしました。カメラ部のバッテリーの外し忘れに備えて、最後の操作から30分で省電力に入り、そのとき機体の無線が無ければ電源を切ります。
         </p>
-        <p>
-          昇降機には、測定の腕（<a href="../measure/tech.html">測定機能</a>の持ち物）が取り付き、カメラ部と一緒に上下します。測定の間は、腕の制御器が昇降部に昇降を命じます。
-          昇降部と腕の制御器のファームは、止まっているときに限って無線で更新できます。
+        <p>昇降機には、測定の腕（<a href="../measure/tech.html">測定機能</a>の持ち物）が取り付き、カメラ部と一緒に上下します。測定の間は、腕の制御器が昇降部に昇降を命じます。昇降部と腕の制御器のファームは、止まっているときに限って無線で更新できます。
         </p>
-        <p>
-          操作画面は2つあります。ふだんはカメラ部の画面で、映像を見ながら昇降・向き・ズームをすべて操作します。
-          昇降部の画面は、カメラ部が無くても昇降機を動かせるようにするためのものです。
-          昇降部のモーターは走行部の駆動系と同じ電源系統です。
+        <p>操作画面は2つあります。ふだんはカメラ部の画面で、映像を見ながら昇降・向き・ズームをすべて操作します。昇降部の画面は、カメラ部が無くても昇降機を動かせるようにするためのものです。昇降部のモーターは走行部の駆動系と同じ電源系統です。
         </p>
-        <figure class="system-figure">
+        <figure class="figure">
           <a href="../assets/img/system.svg"><img src="../assets/img/system.svg" width="380" height="760" loading="lazy" alt="システム構成図。走行部のRaspberry Pi 4が出すWi-Fiのアクセスポイントに、PC・操作端末・昇降部のESP32・カメラ部のUnitV2がつながる。昇降部はESP32がMD10Cを通して昇降モーターを動かし、下端スイッチとロープ巻き取り軸のエンコーダを読む。カメラ部はUnitV2がUARTでArduino UNOに指令し、UNOがヨーの28BYJ-48、ピッチのMG996R、天井までの距離を測るSRF02をつなぐ。"></a>
           <figcaption>システム全体の構成（図をタップすると拡大できます）</figcaption>
         </figure>
@@ -84,7 +99,7 @@
 
     <section class="section" id="principles">
       <div class="container prose">
-        <h2>設計思想</h2>
+        <h2 class="section-title">設計思想</h2>
         <div class="table-wrap">
           <table>
             <tbody>
@@ -106,7 +121,7 @@
 
     <section class="section" id="safety-spec">
       <div class="container prose">
-        <h2>上下端と天井の安全仕様</h2>
+        <h2 class="section-title">上下端と天井の安全仕様</h2>
         <div class="table-wrap">
           <table>
             <thead><tr><th scope="col">状況</th><th scope="col">振る舞い</th></tr></thead>
@@ -123,32 +138,21 @@
             </tbody>
           </table>
         </div>
-        <p>
-          天井の距離はカメラ部で測り、昇降機を動かすのは昇降部なので、判定は無線を挟みます。
-          値が届かないことを「近くない」と扱うと、通信が切れた瞬間に天井へ突っ込むため、届かない値は必ず「上昇しない」側に倒します。
-          天井の距離を使うかどうかは、命令がカメラ部から来たか昇降部の画面から来たかで、昇降部が決めます。
+        <p>天井の距離はカメラ部で測り、昇降機を動かすのは昇降部なので、判定は無線を挟みます。値が届かないことを「近くない」と扱うと、通信が切れた瞬間に天井へ突っ込むため、届かない値は必ず「上昇しない」側に倒します。天井の距離を使うかどうかは、命令がカメラ部から来たか昇降部の画面から来たかで、昇降部が決めます。
+        </p>
+        <p>昇降の高さは、昇降機を引き上げるロープの巻き取り軸に付けたロータリーエンコーダの回転から求めます。はじめは上向きの超音波距離計で測っていましたが、2026年10月にエンコーダへ切り替えました。昇降の速さもこのエンコーダで測って一定に保ちます。下端スイッチが押されるたびに高さを0に取り直し、電源を入れた直後は、一度下端まで下げるまで上昇させません。
         </p>
         <p>
-          昇降の高さは、昇降機を引き上げるロープの巻き取り軸に付けたロータリーエンコーダの回転から求めます。
-          はじめは上向きの超音波距離計で測っていましたが、2026年10月にエンコーダへ切り替えました。昇降の速さもこのエンコーダで測って一定に保ちます。
-          下端スイッチが押されるたびに高さを0に取り直し、電源を入れた直後は、一度下端まで下げるまで上昇させません。
+          2026年12月に、昇降機の下端を 655mm 上げました（機械の上端はそのまま）。下端のときのカメラの高さは床から約 2.46m で、そこから約 1.15m 上げられます。画像認識が撮る高さ（床から約 2.95〜3.25m）は、この範囲に入ります。画面には、下端からの位置ではなく、カメラの床からの高さを出します。「目標の高さへ」「下端へ」のボタンで、決めた高さへ自動で動かすこともできます。
         </p>
-        <p>
-          2026年12月に、昇降機の下端を 655mm 上げました（機械の上端はそのまま）。下端のときのカメラの高さは床から約 2.46m で、そこから約 1.15m 上げられます。
-          画像認識が撮る高さ（床から約 2.95〜3.25m）は、この範囲に入ります。
-          画面には、下端からの位置ではなく、カメラの床からの高さを出します。「目標の高さへ」「下端へ」のボタンで、決めた高さへ自動で動かすこともできます。
-        </p>
-        <p>
-          エンコーダが数えるのは巻き取りの回転で、昇降機そのものの位置ではありません。
-          下降中に昇降機が引っかかるとロープだけが繰り出され、表示と実際の位置がずれます。
-          このずれを検知する手段は無いため、連続駆動の上限と操作者の目で守ります。
+        <p>エンコーダが数えるのは巻き取りの回転で、昇降機そのものの位置ではありません。下降中に昇降機が引っかかるとロープだけが繰り出され、表示と実際の位置がずれます。このずれを検知する手段は無いため、連続駆動の上限と操作者の目で守ります。
         </p>
       </div>
     </section>
 
     <section class="section" id="estop">
       <div class="container prose">
-        <h2>非常停止</h2>
+        <h2 class="section-title">非常停止</h2>
         <div class="table-wrap">
           <table>
             <thead><tr><th scope="col">手段</th><th scope="col">昇降機</th><th scope="col">カメラの向き</th></tr></thead>
@@ -160,7 +164,7 @@
           </table>
         </div>
         <p>パワーウィンドウモーターはウォームギアで自己保持するため、電源が切れても昇降機はその場で止まり、落下しません。</p>
-        <figure class="system-figure">
+        <figure class="figure">
           <a href="../assets/img/power.svg"><img src="../assets/img/power.svg" width="380" height="524" loading="lazy" alt="電源構成図。機体の24V系統の電源とスイッチが電源基板につながる。電源基板から、DCDCコンバータを通して走行部のRaspberry Pi 4と昇降部のESP32へ給電する。もう一方は非常停止ボタンと分岐ケーブルを通り、モータードライバMD10C 3台（走行の左・右、昇降）とそれぞれのモーターへつながる。非常停止ボタンで電源が切れるのはこの3台とモーター。カメラ部はモバイルバッテリーで動き、この系統とは別。"></a>
           <figcaption>機体の電源の系統（図をタップすると拡大できます）。非常停止ボタンが切るのはモーターの電源で、Raspberry Pi 4 と昇降部の ESP32 は動き続けます</figcaption>
         </figure>
@@ -170,17 +174,13 @@
 
     <section class="section" id="poc">
       <div class="container prose">
-        <h2>PoC の結果</h2>
+        <h2 class="section-title">PoC の結果</h2>
 
         <h3>昇降機構（〜2026年9月）</h3>
         <p>
-          3mの自動昇降を目標に、アルミ角パイプを3段に組んだ伸縮構造を試作しました。
-          はじめに使った直径2mmのステンレスワイヤーは、曲げ半径が30mm必要で、満たすには設計の全面的な変更が要るため見送りました。
-          柔らかい4mmのパラコードに替えて摩擦を減らし、巻取り機構を取り付けて自動で昇降できることを確認しました。
+          3mの自動昇降を目標に、アルミ角パイプを3段に組んだ伸縮構造を試作しました。はじめに使った直径2mmのステンレスワイヤーは、曲げ半径が30mm必要で、満たすには設計の全面的な変更が要るため見送りました。柔らかい4mmのパラコードに替えて摩擦を減らし、巻取り機構を取り付けて自動で昇降できることを確認しました。
         </p>
-        <p>
-          課題として、3段目が摩擦に負けて下がり切らない問題が残っており、全体の再設計が必要です。
-          試験場所の天井に当たるため、最大の長さはまだ確かめられていません。
+        <p>課題として、3段目が摩擦に負けて下がり切らない問題が残っており、全体の再設計が必要です。試験場所の天井に当たるため、最大の長さはまだ確かめられていません。
         </p>
 
         <h3>カメラとモーターの制御（Raspberry Pi）</h3>
@@ -198,9 +198,7 @@
           </table>
         </div>
         <h3>カメラ部の見直し（2026年10月〜）</h3>
-        <p>
-          使える機器が増えたため、2026年10月に設計を見直しました。
-          カメラ部は Raspberry Pi 4 と Webカメラの組み合わせから、カメラを内蔵した小型コンピュータ M5Stack UnitV2 と、モーターを動かす Arduino UNO の組み合わせに変えています。
+        <p>使える機器が増えたため、2026年10月に設計を見直しました。カメラ部は Raspberry Pi 4 と Webカメラの組み合わせから、カメラを内蔵した小型コンピュータ M5Stack UnitV2 と、モーターを動かす Arduino UNO の組み合わせに変えています。
         </p>
         <div class="table-wrap">
           <table>
@@ -213,23 +211,18 @@
             </tbody>
           </table>
         </div>
-        <p>
-          この設計に沿って実装し、実機での確認を進めています（2026年12月時点）。
+        <p>この設計に沿って実装し、実機での確認を進めています（2026年12月時点）。
         </p>
         <h3>プーリー固定具の強度</h3>
-        <p>
-          ロープの向きを変えるプーリーを支える3Dプリント部品について、SOLIDWORKS Simulation で強度を計算しました。
-          ふつうの昇降なら安全率 約3.4〜4.4 で足りますが、モーターが巻き上げの端で止まらずに引き続けると壊れる計算になるため、モーターを止める仕組みが要ります。
-          この結果から、材料の少ない検証用の形を採用し、モーターを止める仕組みを入れ、印刷の向きを変えて外周4周・充填率100%で印刷することにしました。
-          詳しくは<a href="strength.html">プーリー固定具の強度検証</a>にまとめています。
+        <p>ロープの向きを変えるプーリーを支える3Dプリント部品について、SOLIDWORKS Simulation で強度を計算しました。ふつうの昇降なら安全率 約3.4〜4.4 で足りますが、モーターが巻き上げの端で止まらずに引き続けると壊れる計算になるため、モーターを止める仕組みが要ります。この結果から、材料の少ない検証用の形を採用し、モーターを止める仕組みを入れ、印刷の向きを変えて外周4周・充填率100%で印刷することにしました。詳しくは<a href="strength.html">プーリー固定具の強度検証</a>にまとめています。
         </p>
       </div>
     </section>
 
     <section class="section" id="open">
       <div class="container prose">
-        <h2>まだ決まっていないこと</h2>
-        <ul class="checks">
+        <h2 class="section-title">まだ決まっていないこと</h2>
+        <ul class="points">
           <li>本システム自体の目標（走行部と同じ「接触0件」の水準を課すか）</li>
           <li>盤の前での停止に求める許容差。カメラの向きで補えるぶん、走行部への要求を緩められる見込み</li>
           <li>撮影した画像の保存・一覧まで含めるか</li>
@@ -237,15 +230,14 @@
           <li>エンコーダの回転を高さに直す値（分解能・巻き取りの径）と、巻き太りによる高さのずれ</li>
           <li>カメラ部のモバイルバッテリー（ピッチのサーボの大きな電流をまかなえるもの）</li>
         </ul>
-        <p>
-          仕様・設計の全体は <a href="https://github.com/TAKA-MEER/hve-system">hve-system リポジトリ</a> の <code>docs/plan/spec/</code> にあります。
+        <p>仕様・設計の全体は <a href="https://github.com/TAKA-MEER/hve-system">hve-system リポジトリ</a> の <code>docs/plan/spec/</code> にあります。
         </p>
       </div>
     </section>
 
     <section class="section" id="others">
       <div class="container prose">
-        <h2>ほかの技術詳細</h2>
+        <h2 class="section-title">ほかの技術詳細</h2>
         <ul class="siblings"><li><a href="../move/tech.html">走行部の技術詳細</a></li><li><a href="../measure/tech.html">測定・画像認識の技術詳細</a></li><li><a href="../records/tech.html">資料作成の技術詳細</a></li><li><a href="strength.html">プーリー固定具の強度検証</a></li><li><a href="../project/development.html">開発の進め方</a></li></ul>
       </div>
     </section>
@@ -253,21 +245,25 @@
 
   <footer class="site-footer">
     <div class="container">
-      <nav aria-label="サイト内">
-        <ul class="siblings">
+      <a class="logo" href="../"><img src="../assets/img/logo.png" alt="高見舎 TAKA-MEER トップページへ" width="760" height="332" loading="lazy"></a>
+      <nav class="footer-nav" aria-label="サイト内のページ（フッター）">
+        <ul>
           <li><a href="../">概要</a></li>
           <li><a href="../day/">お立会試験の1日</a></li>
-          <li><a href="../move/">盤の前まで運ぶ</a></li>
-          <li><a href="../lift/">盤の上を見る</a></li>
-          <li><a href="../measure/">盤の天面を測る</a></li>
-          <li><a href="../records/">試験を記録する</a></li>
+          <li><a href="../lift/">見る<span class="nav-sub">盤の上を見る</span></a></li>
+          <li><a href="../move/">走る<span class="nav-sub">盤の前まで運ぶ</span></a></li>
+          <li><a href="../measure/">測る<span class="nav-sub">盤の天面を測る</span></a></li>
+          <li><a href="../records/">記録する<span class="nav-sub">試験を記録する</span></a></li>
           <li><a href="../project/">プロジェクトについて</a></li>
           <li><a href="../glossary/">用語集</a></li>
         </ul>
       </nav>
-      <p><a href="https://github.com/TAKA-MEER">TAKA-MEER on GitHub</a></p>
-      <small>&copy; 2026 高見舎（MIRS2602）</small>
+      <div class="footer-meta">
+        <a href="https://github.com/TAKA-MEER">TAKA-MEER on GitHub</a>
+        <small>&copy; 2026 高見舎（MIRS2602）</small>
+      </div>
     </div>
   </footer>
+  <script src="../assets/js/site.js" defer></script>
 </body>
 </html>

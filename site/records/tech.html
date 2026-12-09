@@ -7,33 +7,60 @@
   <meta name="description" content="議事録システム lr-system と成績表音声入力アプリの構成、処理の流れ、検証結果。">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=Barlow+Condensed:wght@500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;800&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../assets/css/style.css">
 </head>
 <body>
+  <a class="skip-link" href="#main">本文へ</a>
   <header class="site-header">
-    <div class="container header-row">
-      <a class="logo" href="../">高見舎 <span lang="en">TAKA-MEER</span></a>
+    <div class="header-row">
+      <a class="logo" href="../"><img src="../assets/img/logo.png" alt="高見舎 TAKA-MEER トップページへ" width="760" height="332"></a>
       <p class="depth" aria-label="このページの詳しさ：3段階のうち3（技術詳細）"><span class="lamps" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i></span>技術詳細</p>
+      <button class="menu-button" type="button" aria-expanded="false" aria-controls="site-menu"><span class="menu-button__bars" aria-hidden="true"></span><span class="menu-button__label">メニュー</span></button>
     </div>
   </header>
+  <nav class="site-menu" id="site-menu" aria-label="サイト内のページ">
+    <ul>
+      <li><a href="../">概要</a></li>
+      <li><a href="../day/">お立会試験の1日</a></li>
+      <li class="is-function"><a href="../lift/">見る<span class="nav-sub">盤の上を見る</span></a></li>
+      <li class="is-function"><a href="../move/">走る<span class="nav-sub">盤の前まで運ぶ</span></a></li>
+      <li class="is-function"><a href="../measure/">測る<span class="nav-sub">盤の天面を測る</span></a></li>
+      <li class="is-function"><a href="../records/">記録する<span class="nav-sub">試験を記録する</span></a></li>
+      <li><a href="../project/">プロジェクトについて</a></li>
+      <li><a href="../glossary/">用語集</a></li>
+    </ul>
+  </nav>
 
-  <main>
-    <div class="page-head">
+  <main id="main">
+    <section class="page-hero">
       <div class="container">
         <nav class="crumbs" aria-label="現在地"><ol><li><a href="../">概要</a></li><li><a href="./">試験を記録する</a></li><li aria-current="page">技術詳細</li></ol></nav>
-        <h1>資料作成の技術詳細</h1>
-          <p class="code-name" lang="en">lr-system</p>
-        <p class="lead">音声認識（faster-whisper）とローカル LLM（Ollama）で議事録をつくるシステムと、成績表の音声入力アプリの中身をまとめます。</p>
+        <p class="page-hero__system" lang="en">lr-system</p>
+        <h1 class="page-hero__heading">資料作成の技術詳細</h1>
+        <p class="page-hero__lead">音声認識（faster-whisper）とローカル LLM（Ollama）で議事録をつくるシステムと、成績表の音声入力アプリの中身をまとめます。</p>
+
+        <nav class="toc" aria-labelledby="toc-title">
+          <p id="toc-title">このページの内容</p>
+          <ol>
+            <li><a href="#architecture">議事録システムの構成</a></li>
+            <li><a href="#audio">音声処理の流れ</a></li>
+            <li><a href="#speaker">話者判定</a></li>
+            <li><a href="#llm">LLM による議事録生成</a></li>
+            <li><a href="#eval">検証</a></li>
+            <li><a href="#limits">分かっている制限</a></li>
+            <li><a href="#sheet">成績表の音声入力アプリ</a></li>
+          </ol>
+        </nav>
       </div>
-    </div>
+    </section>
+
 
     <section class="section" id="architecture">
       <div class="container prose">
-        <h2>議事録システムの構成</h2>
+        <h2 class="section-title">議事録システムの構成</h2>
         <p>
-          Windows PC 上の Docker で、Webサーバーと音声認識を担うコンテナと、LLM を担うコンテナの2つを動かします。
-          コンテナを分けたのは、音声認識モデルと LLM を同時に GPU メモリに載せられないため、片方を解放してからもう片方を読み込む逐次管理をするためです。
+          Windows PC 上の Docker で、Webサーバーと音声認識を担うコンテナと、LLM を担うコンテナの2つを動かします。コンテナを分けたのは、音声認識モデルと LLM を同時に GPU メモリに載せられないため、片方を解放してからもう片方を読み込む逐次管理をするためです。
         </p>
         <div class="table-wrap">
           <table>
@@ -47,10 +74,9 @@
             </tbody>
           </table>
         </div>
-        <p>
-          外部通信をしないことを検証中に確かめ、モデル取得ライブラリ（<code>huggingface_hub</code>）からの意図しない通信を検出して遮断しました（<code>HF_HUB_OFFLINE=1</code>）。
+        <p>外部通信をしないことを検証中に確かめ、モデル取得ライブラリ（<code>huggingface_hub</code>）からの意図しない通信を検出して遮断しました（<code>HF_HUB_OFFLINE=1</code>）。
         </p>
-        <figure class="system-figure">
+        <figure class="figure">
           <a href="../assets/img/minutes.svg"><img src="../assets/img/minutes.svg" width="380" height="490" loading="lazy" alt="議事録システムの構成図。試験場のPC（Windows、Docker）の中に、内蔵マイクで録音するブラウザ1と、自社側の人が付けるワイヤレスイヤホンで録音するブラウザ2がある。どちらもWebSocketでminutes-appと音声・文字起こしをやりとりする。minutes-appはminutes-ollama（Ollama、qwen3.5:9b）に議事録を生成させ、Wordの議事録を出力する。GPU（VRAM 8GB）はminutes-appとminutes-ollamaが交互に使う。インターネットには会話の内容を送らない。"></a>
           <figcaption>議事録システムの構成（図をタップすると拡大できます）</figcaption>
         </figure>
@@ -59,17 +85,16 @@
 
     <section class="section" id="audio">
       <div class="container prose">
-        <h2>音声処理の流れ</h2>
-        <ol class="flow">
-          <li><strong>ブラウザで録音</strong><span>MediaRecorder で WebM/Opus を5秒ごとのチャンクにする</span></li>
-          <li><strong>WebSocket で送信</strong><span>バイナリフレームでサーバーへ</span></li>
-          <li><strong>ffmpeg で変換</strong><span>16kHz モノラル WAV</span></li>
-          <li><strong>faster-whisper large-v3 で文字起こし</strong><span>時刻付きのセグメントに分かれる</span></li>
-          <li><strong>話者判定</strong><span>自社側／お客様側のラベルを付ける</span></li>
-          <li><strong>画面に表示</strong><span>JSON のテキストフレームで返す</span></li>
+        <h2 class="section-title">音声処理の流れ</h2>
+        <ol class="steps">
+          <li><h3>ブラウザで録音</h3><p>MediaRecorder で WebM/Opus を5秒ごとのチャンクにする</p></li>
+          <li><h3>WebSocket で送信</h3><p>バイナリフレームでサーバーへ</p></li>
+          <li><h3>ffmpeg で変換</h3><p>16kHz モノラル WAV</p></li>
+          <li><h3>faster-whisper large-v3 で文字起こし</h3><p>時刻付きのセグメントに分かれる</p></li>
+          <li><h3>話者判定</h3><p>自社側／お客様側のラベルを付ける</p></li>
+          <li><h3>画面に表示</h3><p>JSON のテキストフレームで返す</p></li>
         </ol>
-        <p>
-          チャンクを短くするとリアルタイム性は上がりますが、文字起こしの精度が下がります。
+        <p>チャンクを短くするとリアルタイム性は上がりますが、文字起こしの精度が下がります。
           5秒で機械的に区切ることによる文の断片化が、残っている誤りの主な要因です。
         </p>
       </div>
@@ -77,31 +102,28 @@
 
     <section class="section" id="speaker">
       <div class="container prose">
-        <h2>話者判定</h2>
-        <p>
-          自社側の人はワイヤレスイヤホンを付けます。イヤホンのマイクで装着者が話している時間帯の発言を自社側、それ以外をお客様側とします。
+        <h2 class="section-title">話者判定</h2>
+        <p>自社側の人はワイヤレスイヤホンを付けます。イヤホンのマイクで装着者が話している時間帯の発言を自社側、それ以外をお客様側とします。
         </p>
-        <ol class="flow">
-          <li><strong>音量を記録</strong><span>イヤホンの音声を50msのフレームに分け、各フレームの音量（dB）を記録</span></li>
-          <li><strong>閾値を自動で決める</strong><span>直近60秒の分布から、雑音の床（下位20%）＋6dB以上、かつ発話の大きさ（上位2%）から16dB以内</span></li>
-          <li><strong>セグメントごとに判定</strong><span>同じ時間帯のフレームのうち閾値を超えた割合が0.3を超えれば自社側</span></li>
+        <ol class="steps">
+          <li><h3>音量を記録</h3><p>イヤホンの音声を50msのフレームに分け、各フレームの音量（dB）を記録</p></li>
+          <li><h3>閾値を自動で決める</h3><p>直近60秒の分布から、雑音の床（下位20%）＋6dB以上、かつ発話の大きさ（上位2%）から16dB以内</p></li>
+          <li><h3>セグメントごとに判定</h3><p>同じ時間帯のフレームのうち閾値を超えた割合が0.3を超えれば自社側</p></li>
         </ol>
-        <p>
-          以前の方式（5秒チャンク全体の音量で判定）では、声が10dB小さいだけで全件がお客様側になるなど、声量とマイク感度に強く依存していました。
-          この方式で、イヤホン非装着者の発言を除いた正解率は 0.80〜0.92 から 0.88〜0.99 に改善しました。
+        <p>以前の方式（5秒チャンク全体の音量で判定）では、声が10dB小さいだけで全件がお客様側になるなど、声量とマイク感度に強く依存していました。この方式で、イヤホン非装着者の発言を除いた正解率は 0.80〜0.92 から 0.88〜0.99 に改善しました。
         </p>
       </div>
     </section>
 
     <section class="section" id="llm">
       <div class="container prose">
-        <h2>LLM による議事録生成</h2>
+        <h2 class="section-title">LLM による議事録生成</h2>
         <p>文字起こし全文を一度に渡すとコンテキスト長を超えるため、2段階で処理します。</p>
-        <ol class="flow">
-          <li><strong>Stage 1：要点の抽出</strong><span>全文を6000文字ごとに分割し、各チャンクから協議事項とアクションを JSON で抽出（順次実行）</span></li>
-          <li><strong>名寄せ（プログラム）</strong><span>話題名を正規化して同じ協議事項をまとめる。状態は時系列で後の記述を採用。A盤／B盤のように英数字で区別できるものは別扱い</span></li>
-          <li><strong>Stage 2：最終議事録</strong><span>JSON スキーマで出力を制約して生成。失敗したら1回やり直し、それでも失敗すれば Stage 1 の結果を統合して出力</span></li>
-          <li><strong>docx に整形</strong><span>協議事項（要望・回答・状態）とアクション（内容・担当・期限）</span></li>
+        <ol class="steps">
+          <li><h3>Stage 1：要点の抽出</h3><p>全文を6000文字ごとに分割し、各チャンクから協議事項とアクションを JSON で抽出（順次実行）</p></li>
+          <li><h3>名寄せ（プログラム）</h3><p>話題名を正規化して同じ協議事項をまとめる。状態は時系列で後の記述を採用。A盤／B盤のように英数字で区別できるものは別扱い</p></li>
+          <li><h3>Stage 2：最終議事録</h3><p>JSON スキーマで出力を制約して生成。失敗したら1回やり直し、それでも失敗すれば Stage 1 の結果を統合して出力</p></li>
+          <li><h3>docx に整形</h3><p>協議事項（要望・回答・状態）とアクション（内容・担当・期限）</p></li>
         </ol>
         <p>
           LLM は qwen2.5:7b、qwen3:8b、qwen3.5:9b を比較し、すべての指標で最もよかった qwen3.5:9b を採用しました。
@@ -112,10 +134,8 @@
 
     <section class="section" id="eval">
       <div class="container prose">
-        <h2>検証</h2>
-        <p>
-          実際の工場で試すことが難しいため、配電盤の出荷前のお立会試験を模した台本を VOICEVOX の合成音声で読み上げ、WebSocket に直接注入しました。
-          生成された議事録は、正解データと自動で比較して評価します。
+        <h2 class="section-title">検証</h2>
+        <p>実際の工場で試すことが難しいため、配電盤の出荷前のお立会試験を模した台本を VOICEVOX の合成音声で読み上げ、WebSocket に直接注入しました。生成された議事録は、正解データと自動で比較して評価します。
         </p>
         <div class="table-wrap">
           <table>
@@ -128,20 +148,17 @@
             </tbody>
           </table>
         </div>
-        <p>
-          初期版の CER は 0.316 で、WebM の切り出し処理を直して改善しました。
-          生成中の VRAM 使用量は 5732〜6309MiB（上限 8188MiB）で、長時間でも増え続けないことを確かめました。
+        <p>初期版の CER は 0.316 で、WebM の切り出し処理を直して改善しました。生成中の VRAM 使用量は 5732〜6309MiB（上限 8188MiB）で、長時間でも増え続けないことを確かめました。
         </p>
-        <p>
-          無音区間での文字起こしのハルシネーション、Stage 2 のコンテキスト超過、話題をまとめるロジックの誤りの3件は、短時間の試験では現れず、長時間の試験で初めて見つかりました。
+        <p>無音区間での文字起こしのハルシネーション、Stage 2 のコンテキスト超過、話題をまとめるロジックの誤りの3件は、短時間の試験では現れず、長時間の試験で初めて見つかりました。
         </p>
       </div>
     </section>
 
     <section class="section" id="limits">
       <div class="container prose">
-        <h2>分かっている制限</h2>
-        <ul class="checks">
+        <h2 class="section-title">分かっている制限</h2>
+        <ul class="points">
           <li>実音声・実際の工場では未検証。合成音声は人の声より明瞭なので、精度は下がる可能性が高い</li>
           <li>騒音と残響に弱い。CER は SNR 5dB で約0.24、残響1.5秒で約0.35、両方が重なると約0.5</li>
           <li>イヤホンを付けていない自社側の発言はお客様側と判定される。発言する自社側の人は全員装着する運用にする</li>
@@ -152,7 +169,7 @@
 
     <section class="section" id="sheet">
       <div class="container prose">
-        <h2>成績表の音声入力アプリ</h2>
+        <h2 class="section-title">成績表の音声入力アプリ</h2>
         <p>Windows で単独に動く、オフラインのデスクトップアプリです。</p>
         <div class="table-wrap">
           <table>
@@ -163,25 +180,22 @@
             </tbody>
           </table>
         </div>
-        <ol class="flow">
-          <li><strong>プッシュトゥトークで聞き取る</strong><span>ボタンを押している間だけ認識する</span></li>
-          <li><strong>キーワードと数値を解析</strong><span>項目名の別名、漢数字、電気の単位を含む数値を解釈</span></li>
-          <li><strong>行を探す</strong><span>シリアル番号か日付で ID 列を検索。なければ新しい行をつくる</span></li>
-          <li><strong>セルに記入して確かめる</strong><span>数値の範囲チェックで入力ミスを知らせ、画面のグリッドで直接直せる</span></li>
+        <ol class="steps">
+          <li><h3>プッシュトゥトークで聞き取る</h3><p>ボタンを押している間だけ認識する</p></li>
+          <li><h3>キーワードと数値を解析</h3><p>項目名の別名、漢数字、電気の単位を含む数値を解釈</p></li>
+          <li><h3>行を探す</h3><p>シリアル番号か日付で ID 列を検索。なければ新しい行をつくる</p></li>
+          <li><h3>セルに記入して確かめる</h3><p>数値の範囲チェックで入力ミスを知らせ、画面のグリッドで直接直せる</p></li>
         </ol>
-        <p>
-          現在は自作のテスト用ファイルでの検証にとどまっています。
-          「減極性」の中の「極性」を誤って検出する、言いよどみがそのまま保存されるなどの不具合を直してきました。実際の点検現場での確認はこれからです。
+        <p>現在は自作のテスト用ファイルでの検証にとどまっています。「減極性」の中の「極性」を誤って検出する、言いよどみがそのまま保存されるなどの不具合を直してきました。実際の点検現場での確認はこれからです。
         </p>
-        <p>
-          議事録システムのソースは <a href="https://github.com/TAKA-MEER/lr-system">lr-system リポジトリ</a> にあります。
+        <p>議事録システムのソースは <a href="https://github.com/TAKA-MEER/lr-system">lr-system リポジトリ</a> にあります。
         </p>
       </div>
     </section>
 
     <section class="section" id="others">
       <div class="container prose">
-        <h2>ほかの技術詳細</h2>
+        <h2 class="section-title">ほかの技術詳細</h2>
         <ul class="siblings"><li><a href="../move/tech.html">走行部の技術詳細</a></li><li><a href="../lift/tech.html">昇降・カメラの技術詳細</a></li><li><a href="../measure/tech.html">測定・画像認識の技術詳細</a></li><li><a href="../lift/strength.html">プーリー固定具の強度検証</a></li><li><a href="../project/development.html">開発の進め方</a></li></ul>
       </div>
     </section>
@@ -189,21 +203,25 @@
 
   <footer class="site-footer">
     <div class="container">
-      <nav aria-label="サイト内">
-        <ul class="siblings">
+      <a class="logo" href="../"><img src="../assets/img/logo.png" alt="高見舎 TAKA-MEER トップページへ" width="760" height="332" loading="lazy"></a>
+      <nav class="footer-nav" aria-label="サイト内のページ（フッター）">
+        <ul>
           <li><a href="../">概要</a></li>
           <li><a href="../day/">お立会試験の1日</a></li>
-          <li><a href="../move/">盤の前まで運ぶ</a></li>
-          <li><a href="../lift/">盤の上を見る</a></li>
-          <li><a href="../measure/">盤の天面を測る</a></li>
-          <li><a href="../records/">試験を記録する</a></li>
+          <li><a href="../lift/">見る<span class="nav-sub">盤の上を見る</span></a></li>
+          <li><a href="../move/">走る<span class="nav-sub">盤の前まで運ぶ</span></a></li>
+          <li><a href="../measure/">測る<span class="nav-sub">盤の天面を測る</span></a></li>
+          <li><a href="../records/">記録する<span class="nav-sub">試験を記録する</span></a></li>
           <li><a href="../project/">プロジェクトについて</a></li>
           <li><a href="../glossary/">用語集</a></li>
         </ul>
       </nav>
-      <p><a href="https://github.com/TAKA-MEER">TAKA-MEER on GitHub</a></p>
-      <small>&copy; 2026 高見舎（MIRS2602）</small>
+      <div class="footer-meta">
+        <a href="https://github.com/TAKA-MEER">TAKA-MEER on GitHub</a>
+        <small>&copy; 2026 高見舎（MIRS2602）</small>
+      </div>
     </div>
   </footer>
+  <script src="../assets/js/site.js" defer></script>
 </body>
 </html>
