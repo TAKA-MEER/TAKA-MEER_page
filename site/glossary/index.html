@@ -7,37 +7,56 @@
   <meta name="description" content="このサイトに出てくる用語の説明。">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=Barlow+Condensed:wght@500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;800&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../assets/css/style.css">
 </head>
 <body>
+  <a class="skip-link" href="#main">本文へ</a>
   <header class="site-header">
-    <div class="container header-row">
-      <a class="logo" href="../">高見舎 <span lang="en">TAKA-MEER</span></a>
+    <div class="header-row">
+      <a class="logo" href="../"><img src="../assets/img/logo.png" alt="高見舎 TAKA-MEER トップページへ" width="760" height="332"></a>
       <p class="depth" aria-label="このページの詳しさ：3段階のうち2（しくみ）"><span class="lamps" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i></span>しくみ</p>
+      <button class="menu-button" type="button" aria-expanded="false" aria-controls="site-menu"><span class="menu-button__bars" aria-hidden="true"></span><span class="menu-button__label">メニュー</span></button>
     </div>
   </header>
+  <nav class="site-menu" id="site-menu" aria-label="サイト内のページ">
+    <ul>
+      <li><a href="../">概要</a></li>
+      <li><a href="../day/">お立会試験の1日</a></li>
+      <li class="is-function"><a href="../lift/">見る<span class="nav-sub">盤の上を見る</span></a></li>
+      <li class="is-function"><a href="../move/">走る<span class="nav-sub">盤の前まで運ぶ</span></a></li>
+      <li class="is-function"><a href="../measure/">測る<span class="nav-sub">盤の天面を測る</span></a></li>
+      <li class="is-function"><a href="../records/">記録する<span class="nav-sub">試験を記録する</span></a></li>
+      <li><a href="../project/">プロジェクトについて</a></li>
+      <li><a href="../glossary/" aria-current="page">用語集</a></li>
+    </ul>
+  </nav>
 
-  <main>
-    <div class="page-head">
+  <main id="main">
+    <section class="page-hero">
       <div class="container">
         <nav class="crumbs" aria-label="現在地"><ol><li><a href="../">概要</a></li><li aria-current="page">用語集</li></ol></nav>
-        <h1>用語集</h1>
-        <p class="lead">このサイトに出てくる用語を、分野ごとにまとめました。それぞれの用語が出てくるページへのリンクも付けています。</p>
-        <ul class="siblings">
-          <li><a href="#general">全体</a></li>
-          <li><a href="#move">走行</a></li>
-          <li><a href="#lift">昇降・カメラ</a></li>
-          <li><a href="#measure">測定・画像認識</a></li>
-          <li><a href="#records">記録</a></li>
-          <li><a href="#dev">開発</a></li>
-        </ul>
+        <h1 class="page-hero__heading">用語集</h1>
+        <p class="page-hero__lead">このサイトに出てくる用語を、分野ごとにまとめました。それぞれの用語が出てくるページへのリンクも付けています。</p>
+
+        <nav class="toc" aria-labelledby="toc-title">
+          <p id="toc-title">このページの内容</p>
+          <ol>
+            <li><a href="#general">全体</a></li>
+            <li><a href="#move">走行</a></li>
+            <li><a href="#lift">昇降・カメラ</a></li>
+            <li><a href="#measure">測定・画像認識</a></li>
+            <li><a href="#records">記録</a></li>
+            <li><a href="#dev">開発</a></li>
+          </ol>
+        </nav>
       </div>
-    </div>
+    </section>
+
 
     <section class="section" id="general">
       <div class="container prose">
-        <h2>全体</h2>
+        <h2 class="section-title">全体</h2>
         <dl class="glossary">
           <dt id="switchboard">配電盤</dt>
           <dd>受け取った電気を、建物や設備の各所へ分けて送るための装置を収めた盤。工場で組み立て、出荷前に試験します。高見舎が対象にしている盤は高さ約3mです。<span class="where"><a href="../">概要</a></span></dd>
@@ -59,7 +78,7 @@
 
     <section class="section" id="move">
       <div class="container prose">
-        <h2>走行</h2>
+        <h2 class="section-title">走行</h2>
         <dl class="glossary">
           <dt id="crawler">クローラー</dt>
           <dd>車輪の代わりに、帯状のベルト（履帯）を回して進む足回り。その場で向きを変えるときに、床の上で滑ることがあります。<span class="where"><a href="../move/tech.html">走行部の技術詳細</a></span></dd>
@@ -99,7 +118,7 @@
 
     <section class="section" id="lift">
       <div class="container prose">
-        <h2>昇降・カメラ</h2>
+        <h2 class="section-title">昇降・カメラ</h2>
         <dl class="glossary">
           <dt id="lifter">昇降機</dt>
           <dd>カメラを盤の上まで持ち上げる、伸び縮みする柱。ロープを巻き取って伸ばします。<span class="where"><a href="../lift/">盤の上を見る</a></span></dd>
@@ -139,7 +158,7 @@
 
     <section class="section" id="measure">
       <div class="container prose">
-        <h2>測定・画像認識</h2>
+        <h2 class="section-title">測定・画像認識</h2>
         <dl class="glossary">
           <dt id="thickness">膜厚・板厚</dt>
           <dd>膜の厚さと、板の厚さ。どちらも測定器を面に垂直に押し当てて測ります。<span class="where"><a href="../measure/">盤の天面を測る</a></span></dd>
@@ -173,7 +192,7 @@
 
     <section class="section" id="records">
       <div class="container prose">
-        <h2>記録</h2>
+        <h2 class="section-title">記録</h2>
         <dl class="glossary">
           <dt id="transcription">文字起こし（音声認識）</dt>
           <dd>話した声を、コンピュータが文字に変えること。<span class="where"><a href="../records/">試験を記録する</a></span></dd>
@@ -198,7 +217,7 @@
 
     <section class="section" id="dev">
       <div class="container prose">
-        <h2>開発</h2>
+        <h2 class="section-title">開発</h2>
         <dl class="glossary">
           <dt id="poc">PoC（概念実証）</dt>
           <dd>考えた方式が本当に使えそうかを、試作して確かめる段階。高見舎では、考えられる方式を削らずに全部つくって試験します。<span class="where"><a href="../project/">プロジェクトについて</a></span></dd>
@@ -221,21 +240,25 @@
 
   <footer class="site-footer">
     <div class="container">
-      <nav aria-label="サイト内">
-        <ul class="siblings">
+      <a class="logo" href="../"><img src="../assets/img/logo.png" alt="高見舎 TAKA-MEER トップページへ" width="760" height="332" loading="lazy"></a>
+      <nav class="footer-nav" aria-label="サイト内のページ（フッター）">
+        <ul>
           <li><a href="../">概要</a></li>
           <li><a href="../day/">お立会試験の1日</a></li>
-          <li><a href="../move/">盤の前まで運ぶ</a></li>
-          <li><a href="../lift/">盤の上を見る</a></li>
-          <li><a href="../measure/">盤の天面を測る</a></li>
-          <li><a href="../records/">試験を記録する</a></li>
+          <li><a href="../lift/">見る<span class="nav-sub">盤の上を見る</span></a></li>
+          <li><a href="../move/">走る<span class="nav-sub">盤の前まで運ぶ</span></a></li>
+          <li><a href="../measure/">測る<span class="nav-sub">盤の天面を測る</span></a></li>
+          <li><a href="../records/">記録する<span class="nav-sub">試験を記録する</span></a></li>
           <li><a href="../project/">プロジェクトについて</a></li>
           <li><a href="../glossary/">用語集</a></li>
         </ul>
       </nav>
-      <p><a href="https://github.com/TAKA-MEER">TAKA-MEER on GitHub</a></p>
-      <small>&copy; 2026 高見舎（MIRS2602）</small>
+      <div class="footer-meta">
+        <a href="https://github.com/TAKA-MEER">TAKA-MEER on GitHub</a>
+        <small>&copy; 2026 高見舎（MIRS2602）</small>
+      </div>
     </div>
   </footer>
+  <script src="../assets/js/site.js" defer></script>
 </body>
 </html>

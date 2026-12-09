@@ -7,75 +7,96 @@
   <meta name="description" content="高見舎（MIRS2602）の背景、MIRS、これまでの歩み、開発の進め方、ソースコード。">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=Barlow+Condensed:wght@500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;800&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../assets/css/style.css">
 </head>
 <body>
+  <a class="skip-link" href="#main">本文へ</a>
   <header class="site-header">
-    <div class="container header-row">
-      <a class="logo" href="../">高見舎 <span lang="en">TAKA-MEER</span></a>
+    <div class="header-row">
+      <a class="logo" href="../"><img src="../assets/img/logo.png" alt="高見舎 TAKA-MEER トップページへ" width="760" height="332"></a>
       <p class="depth" aria-label="このページの詳しさ：3段階のうち2（しくみ）"><span class="lamps" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i></span>しくみ</p>
+      <button class="menu-button" type="button" aria-expanded="false" aria-controls="site-menu"><span class="menu-button__bars" aria-hidden="true"></span><span class="menu-button__label">メニュー</span></button>
     </div>
   </header>
+  <nav class="site-menu" id="site-menu" aria-label="サイト内のページ">
+    <ul>
+      <li><a href="../">概要</a></li>
+      <li><a href="../day/">お立会試験の1日</a></li>
+      <li class="is-function"><a href="../lift/">見る<span class="nav-sub">盤の上を見る</span></a></li>
+      <li class="is-function"><a href="../move/">走る<span class="nav-sub">盤の前まで運ぶ</span></a></li>
+      <li class="is-function"><a href="../measure/">測る<span class="nav-sub">盤の天面を測る</span></a></li>
+      <li class="is-function"><a href="../records/">記録する<span class="nav-sub">試験を記録する</span></a></li>
+      <li><a href="../project/" aria-current="page">プロジェクトについて</a></li>
+      <li><a href="../glossary/">用語集</a></li>
+    </ul>
+  </nav>
 
-  <main>
-    <div class="page-head">
+  <main id="main">
+    <section class="page-hero">
       <div class="container">
         <nav class="crumbs" aria-label="現在地"><ol><li><a href="../">概要</a></li><li aria-current="page">プロジェクトについて</li></ol></nav>
-        <h1>プロジェクトについて</h1>
-        <p class="lead">高見舎は、沼津高専 電子制御工学科の MIRS で、2026年度のチーム MIRS2602 が取り組んでいるプロジェクトです。</p>
+        <h1 class="page-hero__heading">プロジェクトについて</h1>
+        <p class="page-hero__lead">高見舎は、沼津高専 電子制御工学科の MIRS で、2026年度のチーム MIRS2602 が取り組んでいるプロジェクトです。</p>
+
+        <nav class="toc" aria-labelledby="toc-title">
+          <p id="toc-title">このページの内容</p>
+          <ol>
+            <li><a href="#background">工場見学で見つけた課題</a></li>
+            <li><a href="#mirs">MIRS について</a></li>
+            <li><a href="#history">これまでの歩み</a></li>
+            <li><a href="#process">開発の進め方</a></li>
+            <li><a href="#source">ソースコード</a></li>
+          </ol>
+        </nav>
       </div>
-    </div>
+    </section>
+
 
     <section class="section" id="background">
       <div class="container prose">
-        <h2>工場見学で見つけた課題</h2>
-        <p>
-          電機メーカーとの話し合いと工場見学を通して、配電盤のお立会試験に2つの課題があることを知りました。
+        <h2 class="section-title">工場見学で見つけた課題</h2>
+        <p>電機メーカーとの話し合いと工場見学を通して、配電盤のお立会試験に2つの課題があることを知りました。
         </p>
-        <ul class="checks">
+        <ul class="points">
           <li>盤の上面（高さ約3m）を確認するために脚立に登る必要があり、年配のお客様もいるため転落の危険が大きい</li>
           <li>試験結果を成績書に記録する間、お客様が待たされる</li>
         </ul>
-        <p>
-          試験をより安全で快適なものにすることを目指し、ロボットと資料作成の道具の開発を始めました。
+        <p>試験をより安全で快適なものにすることを目指し、ロボットと資料作成の道具の開発を始めました。
         </p>
-        <p>
-          その後の話し合いで、見るだけでは脚立での作業を無くしきれないことが分かり、人の代わりに測定を行う機能の開発を加えました。
+        <p>その後の話し合いで、見るだけでは脚立での作業を無くしきれないことが分かり、人の代わりに測定を行う機能の開発を加えました。
         </p>
       </div>
     </section>
 
     <section class="section" id="mirs">
       <div class="container prose">
-        <h2>MIRS について</h2>
+        <h2 class="section-title">MIRS について</h2>
         <p>
-          MIRS は、沼津工業高等専門学校 電子制御工学科で行っている、チームでのシステム開発教育プログラム（PBL）です。
-          毎年4月から翌年2月ごろまで、チームで1つのシステムの開発に取り組みます。
-          高見舎は、2026年度のチーム MIRS2602 のプロジェクトです。
+          MIRS は、沼津工業高等専門学校 電子制御工学科で行っている、チームでのシステム開発教育プログラム（PBL）です。毎年4月から翌年2月ごろまで、チームで1つのシステムの開発に取り組みます。高見舎は、2026年度のチーム MIRS2602 のプロジェクトです。
         </p>
       </div>
     </section>
 
     <section class="section" id="history">
       <div class="container prose">
-        <h2>これまでの歩み</h2>
+        <h2 class="section-title">これまでの歩み</h2>
         <ol class="timeline">
-          <li><span class="date">2026年4月</span>チーム結成、役割分担</li>
-          <li><span class="date">5月</span>工場見学を経て、お立会試験を支援するロボットに取り組むことを決める</li>
-          <li><span class="date">6月</span>プロジェクト名を「高見舎」に決定</li>
-          <li><span class="date">7月</span>テーマ発表。PoC（概念実証）の構想をまとめる</li>
-          <li><span class="date">8月17日</span>追従走行の試験。約170mを完走するが、人の手での復帰が5回必要</li>
-          <li><span class="date">9月7日</span>教示再生走行で、同じコースを人の介入なしで完走</li>
-          <li><span class="date">9月</span>約3時間の模擬のお立会試験で、議事録の自動生成を検証</li>
-          <li><span class="date">9月14日</span>試験場を模した会場で、5か所の盤の前への自動移動を検証</li>
-          <li><span class="date">9月22日</span>昇降機の自動昇降を確認</li>
-          <li><span class="date">10月</span>機体全体の設計</li>
-          <li><span class="date">10月末</span>測定機能と画像認識の開発を始める</li>
-          <li><span class="date">11月</span>盤の位置を求める画像認識のソフトウェアを実装。USB カメラの映像で金具の検出を確認</li>
-          <li><span class="date">11月14日</span>測定の腕を伸び縮みしない形に変更。前後の位置合わせは走行部が受け持つことに</li>
-          <li><span class="date">12月</span>測定の腕まで含めた機体全体の設計をまとめる。ロボットの動作を見ている人に伝える表示システムの開発を始める</li>
-          <li class="upcoming"><span class="date">12月12日</span>学内発表</li>
+          <li><span class="when">2026年4月</span>チーム結成、役割分担</li>
+          <li><span class="when">5月</span>工場見学を経て、お立会試験を支援するロボットに取り組むことを決める</li>
+          <li><span class="when">6月</span>プロジェクト名を「高見舎」に決定</li>
+          <li><span class="when">7月</span>テーマ発表。PoC（概念実証）の構想をまとめる</li>
+          <li><span class="when">8月17日</span>追従走行の試験。約170mを完走するが、人の手での復帰が5回必要</li>
+          <li><span class="when">9月7日</span>教示再生走行で、同じコースを人の介入なしで完走</li>
+          <li><span class="when">9月</span>約3時間の模擬のお立会試験で、議事録の自動生成を検証</li>
+          <li><span class="when">9月14日</span>試験場を模した会場で、5か所の盤の前への自動移動を検証</li>
+          <li><span class="when">9月22日</span>昇降機の自動昇降を確認</li>
+          <li><span class="when">10月</span>機体全体の設計</li>
+          <li><span class="when">10月末</span>測定機能と画像認識の開発を始める</li>
+          <li><span class="when">11月</span>盤の位置を求める画像認識のソフトウェアを実装。USB カメラの映像で金具の検出を確認</li>
+          <li><span class="when">11月14日</span>測定の腕を伸び縮みしない形に変更。前後の位置合わせは走行部が受け持つことに</li>
+          <li><span class="when">12月</span>測定の腕まで含めた機体全体の設計をまとめる。ロボットの動作を見ている人に伝える表示システムの開発を始める</li>
+          <li class="is-next"><span class="when">12月12日</span>学内発表</li>
         </ol>
         <p>うまくいかなかったことと、それを受けて変えたことは<a href="lessons.html">試行錯誤の記録</a>にまとめています。</p>
       </div>
@@ -83,27 +104,23 @@
 
     <section class="section" id="process">
       <div class="container prose">
-        <h2>開発の進め方</h2>
-        <p>
-          まず PoC（概念実証）で、考えられる方式を削らずに全部つくって試験します。
-          そのあと MVP（最小限の実用品）で、採用しなかった方式を削っていきます。
-          方式の比較は学内の試験で1方式あたり10〜30回、実際の施設での実証では1〜2回しか試せないため、比較と取捨選択は学内の試験で行います。
+        <h2 class="section-title">開発の進め方</h2>
+        <p>まず PoC（概念実証）で、考えられる方式を削らずに全部つくって試験します。そのあと MVP（最小限の実用品）で、採用しなかった方式を削っていきます。方式の比較は学内の試験で1方式あたり10〜30回、実際の施設での実証では1〜2回しか試せないため、比較と取捨選択は学内の試験で行います。
         </p>
-        <p>
-          ソフトウェアは、AI エージェントにコードを書かせ、人と AI で確かめる体制で作っています。
-          何が正しいかを仕様書の1か所に決めておき、方針を変えるときはコードより先に仕様を直します。
+        <p>ソフトウェアは、AI エージェントにコードを書かせ、人と AI で確かめる体制で作っています。何が正しいかを仕様書の1か所に決めておき、方針を変えるときはコードより先に仕様を直します。
           AI が書いたテストはそのまま信用せず、実装をわざと壊してテストが失敗するかを自分たちで確かめます。
         </p>
         <a class="deeper" href="development.html">
-          <span class="lamps" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i></span>
-          <span><strong>ソフトウェアの開発の進め方へ</strong><span>文書の役割分担、AI との分担、テストの確かめ方、専門外の解析</span></span>
+          <span class="depth"><span class="lamps" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i></span>技術詳細</span>
+          <strong>ソフトウェアの開発の進め方へ</strong>
+          <span>文書の役割分担、AI との分担、テストの確かめ方、専門外の解析</span>
         </a>
       </div>
     </section>
 
     <section class="section" id="source">
       <div class="container prose">
-        <h2>ソースコード</h2>
+        <h2 class="section-title">ソースコード</h2>
         <p>開発しているソフトウェアは GitHub で公開しています。</p>
         <div class="table-wrap">
           <table>
@@ -118,20 +135,16 @@
             </tbody>
           </table>
         </div>
-        <p>
-          操作画面のモックアップ（実機につながらない見本）も公開しています：
-          <a href="https://taka-meer.github.io/th-system/">走行部</a>、
-          <a href="https://taka-meer.github.io/hve-system/">昇降機とカメラ</a>
+        <p>操作画面のモックアップ（実機につながらない見本）も公開しています：<a href="https://taka-meer.github.io/th-system/">走行部</a>、<a href="https://taka-meer.github.io/hve-system/">昇降機とカメラ</a>
         </p>
-        <p class="note">
-          走行部の音声アナウンスの音声合成に <a href="https://voicevox.hiroshiba.jp/nemo/">VOICEVOX Nemo</a> を使用しています。
+        <p class="note">走行部の音声アナウンスの音声合成に <a href="https://voicevox.hiroshiba.jp/nemo/">VOICEVOX Nemo</a> を使用しています。
         </p>
       </div>
     </section>
 
     <section class="section" id="others">
       <div class="container prose">
-        <h2>ほかのページ</h2>
+        <h2 class="section-title">ほかのページ</h2>
         <ul class="siblings"><li><a href="../move/">盤の前まで運ぶ</a></li><li><a href="../lift/">盤の上を見る</a></li><li><a href="../measure/">盤の天面を測る</a></li><li><a href="../records/">試験を記録する</a></li><li><a href="lessons.html">試行錯誤の記録</a></li></ul>
       </div>
     </section>
@@ -139,21 +152,25 @@
 
   <footer class="site-footer">
     <div class="container">
-      <nav aria-label="サイト内">
-        <ul class="siblings">
+      <a class="logo" href="../"><img src="../assets/img/logo.png" alt="高見舎 TAKA-MEER トップページへ" width="760" height="332" loading="lazy"></a>
+      <nav class="footer-nav" aria-label="サイト内のページ（フッター）">
+        <ul>
           <li><a href="../">概要</a></li>
           <li><a href="../day/">お立会試験の1日</a></li>
-          <li><a href="../move/">盤の前まで運ぶ</a></li>
-          <li><a href="../lift/">盤の上を見る</a></li>
-          <li><a href="../measure/">盤の天面を測る</a></li>
-          <li><a href="../records/">試験を記録する</a></li>
+          <li><a href="../lift/">見る<span class="nav-sub">盤の上を見る</span></a></li>
+          <li><a href="../move/">走る<span class="nav-sub">盤の前まで運ぶ</span></a></li>
+          <li><a href="../measure/">測る<span class="nav-sub">盤の天面を測る</span></a></li>
+          <li><a href="../records/">記録する<span class="nav-sub">試験を記録する</span></a></li>
           <li><a href="../project/">プロジェクトについて</a></li>
           <li><a href="../glossary/">用語集</a></li>
         </ul>
       </nav>
-      <p><a href="https://github.com/TAKA-MEER">TAKA-MEER on GitHub</a></p>
-      <small>&copy; 2026 高見舎（MIRS2602）</small>
+      <div class="footer-meta">
+        <a href="https://github.com/TAKA-MEER">TAKA-MEER on GitHub</a>
+        <small>&copy; 2026 高見舎（MIRS2602）</small>
+      </div>
     </div>
   </footer>
+  <script src="../assets/js/site.js" defer></script>
 </body>
 </html>
