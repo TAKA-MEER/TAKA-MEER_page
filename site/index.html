@@ -10,170 +10,132 @@
   <meta property="og:type" content="website">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=Barlow+Condensed:wght@500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;800&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/style.css">
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "./assets/js/vendor/three/three.module.min.js",
+        "three/addons/": "./assets/js/vendor/three/addons/"
+      }
+    }
+  </script>
 </head>
 <body>
+  <a class="skip-link" href="#main">本文へ</a>
   <header class="site-header">
-    <div class="container header-row">
-      <a class="logo" href="./">高見舎 <span lang="en">TAKA-MEER</span></a>
+    <div class="header-row">
+      <a class="logo" href="./"><img src="assets/img/logo.png" alt="高見舎 TAKA-MEER トップページへ" width="760" height="332"></a>
       <p class="depth" aria-label="このページの詳しさ：3段階のうち1（概要）"><span class="lamps" aria-hidden="true"><i class="on"></i><i></i><i></i></span>概要</p>
+      <button class="menu-button" type="button" aria-expanded="false" aria-controls="site-menu"><span class="menu-button__bars" aria-hidden="true"></span><span class="menu-button__label">メニュー</span></button>
     </div>
   </header>
+  <nav class="site-menu" id="site-menu" aria-label="サイト内のページ">
+    <ul>
+      <li><a href="./" aria-current="page">概要</a></li>
+      <li><a href="day/">お立会試験の1日</a></li>
+      <li class="is-function"><a href="lift/">見る<span class="nav-sub">盤の上を見る</span></a></li>
+      <li class="is-function"><a href="move/">走る<span class="nav-sub">盤の前まで運ぶ</span></a></li>
+      <li class="is-function"><a href="measure/">測る<span class="nav-sub">盤の天面を測る</span></a></li>
+      <li class="is-function"><a href="records/">記録する<span class="nav-sub">試験を記録する</span></a></li>
+      <li><a href="project/">プロジェクトについて</a></li>
+      <li><a href="glossary/">用語集</a></li>
+    </ul>
+  </nav>
 
-  <main>
-    <section class="hero">
-      <div class="container hero-grid">
-        <div class="hero-text">
-          <h1><ruby>高見舎<rt>タカミヤ</rt></ruby></h1>
-          <p class="hero-en" lang="en">TAKA-MEER</p>
-          <p class="hero-lead">配電盤の上を、<br>脚立に登らずに確かめるロボット。</p>
-          <p class="hero-sub">沼津高専 電子制御工学科 MIRS2602 のプロジェクトです。</p>
+  <main id="main">
+    <!-- ① 3D の機体と大見出し → ② 下へ送るとカメラが上がる -->
+    <div class="home-pin" id="home-pin">
+      <div class="home-stage">
+        <img class="home-stage__still" src="assets/img/robot-still.png" alt="高見舎の機体の3Dモデル" width="500" height="1000">
+        <canvas class="home-stage__canvas" aria-hidden="true"></canvas>
+        <div class="home-stage__veil"></div>
+        <div class="home-readout">
+          <p class="kicker">カメラの高さ</p>
+          <p class="home-readout__num" aria-hidden="true"><span class="pre">約</span><span class="home-readout__odo">2.5</span><small>m</small></p>
+          <p class="home-readout__cap">床から最大 約3.5m まで<br>カメラを持ち上げます</p>
         </div>
-
-        <figure class="hero-figure">
-          <svg class="drawing" viewBox="0 -40 560 330" role="img" aria-labelledby="drawing-title">
-            <title id="drawing-title">高さ約3mの配電盤の横で、脚立に乗った人と、カメラを盤の上まで持ち上げたロボットを並べた図</title>
-
-            <!-- 寸法線 -->
-            <g class="dim">
-              <line x1="20" y1="40" x2="176" y2="40" class="dim-ext"/>
-              <line x1="34" y1="44" x2="34" y2="266"/>
-              <path d="M34 40 l-5 10 h10 z M34 270 l-5 -10 h10 z" class="dim-arrow"/>
-              <text x="44" y="162" class="dim-label">約3 m</text>
-            </g>
-
-            <!-- 脚立と人 -->
-            <g class="danger">
-              <g class="ladder">
-                <line x1="84" y1="270" x2="114" y2="190"/>
-                <line x1="166" y1="270" x2="140" y2="190"/>
-                <line x1="93" y1="246" x2="157" y2="246"/>
-                <line x1="102" y1="220" x2="150" y2="220"/>
-                <line x1="108" y1="190" x2="146" y2="190"/>
-              </g>
-              <circle cx="127" cy="46" r="11" class="fill-bg"/>
-              <line x1="127" y1="58" x2="127" y2="124"/>
-              <line x1="127" y1="124" x2="117" y2="187"/>
-              <line x1="127" y1="124" x2="137" y2="187"/>
-              <line x1="127" y1="74" x2="162" y2="60"/>
-              <line x1="127" y1="74" x2="104" y2="104"/>
-            </g>
-
-            <!-- 配電盤 -->
-            <g class="panel">
-              <rect x="180" y="40" width="80" height="230"/>
-              <rect x="260" y="40" width="80" height="230"/>
-              <rect x="192" y="52" width="40" height="12" class="plate"/>
-              <rect x="272" y="52" width="40" height="12" class="plate"/>
-              <circle cx="200" cy="80" r="4" class="lamp-red"/>
-              <circle cx="214" cy="80" r="4" class="lamp-green"/>
-              <circle cx="280" cy="80" r="4" class="lamp-red"/>
-              <circle cx="294" cy="80" r="4" class="lamp-green"/>
-              <rect x="248" y="140" width="5" height="26" class="handle"/>
-              <rect x="328" y="140" width="5" height="26" class="handle"/>
-              <path d="M192 236 h56 M192 244 h56 M192 252 h56 M272 236 h56 M272 244 h56 M272 252 h56" class="louver"/>
-            </g>
-
-            <!-- 盤の上面にある機器（確認したい場所） -->
-            <g class="top-equip">
-              <rect x="196" y="24" width="38" height="16"/>
-              <rect x="276" y="16" width="46" height="24"/>
-              <path d="M234 32 C 252 32, 258 26, 276 26"/>
-            </g>
-            <rect x="184" y="6" width="152" height="38" rx="4" class="target"/>
-
-            <!-- ロボット：マストの上段とカメラ（読み込み時に伸びる） -->
-            <g class="safe">
-              <g class="lift">
-                <rect x="416" y="-2" width="8" height="120" class="mast-upper"/>
-                <rect x="406" y="-16" width="30" height="16" rx="2" class="camera"/>
-                <circle cx="404" cy="-8" r="5" class="lens"/>
-                <polygon points="400,-6 190,12 330,46" class="cone"/>
-              </g>
-              <rect x="412" y="104" width="16" height="112" class="mast-lower"/>
-              <rect x="380" y="212" width="80" height="26" rx="3" class="body"/>
-              <rect x="370" y="236" width="100" height="34" rx="17" class="track"/>
-              <circle cx="387" cy="253" r="10" class="wheel"/>
-              <circle cx="453" cy="253" r="10" class="wheel"/>
-              <circle cx="420" cy="253" r="6" class="wheel"/>
-            </g>
-
-            <line x1="0" y1="270" x2="560" y2="270" class="floor"/>
-          </svg>
-          <figcaption>
-            <span class="key key-danger">今：脚立に登って目で見る</span>
-            <span class="key key-safe">これから：カメラを持ち上げて画面で見る</span>
-          </figcaption>
-        </figure>
       </div>
-    </section>
+      <section class="home-hero" aria-labelledby="home-title">
+        <div class="container home-hero__text">
+          <h1 class="home-hero__title" id="home-title" data-reveal><span class="ln"><span>配電盤の上を、</span></span><span class="ln"><span>床に立ったまま</span></span><span class="ln"><span>確かめる。</span></span></h1>
+          <p class="home-hero__sub" data-reveal-after>お立会試験を手伝うロボット<br>高見舎（たかみや）</p>
+        </div>
+        <p class="home-hero__cue" aria-hidden="true">下へ送ると、カメラが上がります</p>
+      </section>
+    </div>
 
-    <section class="section" id="problem">
-      <div class="container prose">
-        <h2>高さ約3mの盤の上を、脚立で確かめている</h2>
-        <p>
-          配電盤は、工場で組み立てたあと出荷前に、お客様が立ち会って確認する「お立会試験」を受けます。
-          盤の上面にある機器や配線を見るには、高さ約3mの盤の横に脚立を立てて登るしかありません。
-        </p>
-        <p>
-          立ち会うお客様には年配の方もいます。脚立からの転落は、大きなけがにつながります。
-        </p>
-      </div>
-    </section>
-
-    <section class="section" id="functions">
+    <!-- ③ これまで -->
+    <section class="section band" aria-labelledby="problem-title">
       <div class="container">
-        <div class="prose">
-          <h2>運んで、見て、測って、記録する</h2>
-          <p>
-            お立会試験の流れに沿って、4つの機能を開発しています。
-            それぞれのページは、読み進めるほど技術的に詳しくなります。右上の表示灯が、そのページの詳しさの目安です。
-          </p>
+        <p class="kicker">これまで</p>
+        <h2 class="section-title" id="problem-title">盤の上を見るたびに、<br>脚立に登っていました。</h2>
+        <div class="figures block">
+          <div class="figure-num">
+            <p class="figure-num__label">配電盤の高さ</p>
+            <p class="figure-num__value"><span class="pre">約</span><span data-odo>2.3</span><span class="pre">〜</span><span data-odo>3.3</span><small>m</small></p>
+          </div>
         </div>
+        <p class="section-lead">配電盤は出荷の前に、お客様が立ち会って確かめる「お立会試験」を受けます。盤の上にある機器や配線を見るには、盤の横に脚立を立てて登るしかありませんでした。立ち会うお客様には年配の方もいて、脚立からの転落は大きなけがにつながります。</p>
+      </div>
+    </section>
+
+    <!-- ④ 4つのはたらき -->
+    <section class="section" aria-labelledby="functions-title">
+      <div class="container">
+        <p class="kicker">高見舎のはたらき</p>
+        <h2 class="section-title" id="functions-title">お立会試験を、<br>4つのはたらきで手伝います。</h2>
+        <p class="section-lead">それぞれのページは、読み進めるほど詳しくなります。右上の表示灯が、そのページの詳しさの目安です。</p>
         <ol class="functions">
           <li>
-            <a href="move/">
-              <strong>盤の前まで運ぶ</strong>
-              <span class="desc">カメラを載せた機体が、保管場所から試験場へ移動し、盤の前で止まります。</span>
+            <a href="lift/">
+              <span class="no">1</span>
+              <span class="word">見る</span>
+              <span class="desc">カメラを床から最大 約3.5m まで持ち上げます。確かめる人は床に立ったまま、手元の画面で盤の上を見られます。</span>
               <span class="more">しくみを見る</span>
             </a>
           </li>
           <li>
-            <a href="lift/">
-              <strong>盤の上を見る</strong>
-              <span class="desc">昇降機でカメラを盤の上まで持ち上げ、確認する人は床に立ったまま手元の画面で見ます。</span>
+            <a href="move/">
+              <span class="no">2</span>
+              <span class="word">走る</span>
+              <span class="desc">一度教えた道をなぞって、保管場所から試験場の盤の前まで機体を運び、盤の前で止まります。</span>
               <span class="more">しくみを見る</span>
             </a>
           </li>
           <li>
             <a href="measure/">
-              <strong>盤の天面を測る</strong>
-              <span class="desc">測定器を腕で盤の天面に押し当て、脚立に登って行う測定をロボットが代わりに行います（開発中）。</span>
+              <span class="no">3</span>
+              <span class="word">測る<span class="tag-dev">開発中</span></span>
+              <span class="desc">腕で測定器を盤の天面に当て、脚立に登って行っていた測定をロボットが代わりに行います。</span>
               <span class="more">しくみを見る</span>
             </a>
           </li>
           <li>
             <a href="records/">
-              <strong>試験を記録する</strong>
+              <span class="no">4</span>
+              <span class="word">記録する</span>
               <span class="desc">試験中の会話から議事録をつくり、測定値を声で成績表に記入します。お客様の待ち時間を減らします。</span>
               <span class="more">しくみを見る</span>
             </a>
           </li>
         </ol>
-        <div class="prose">
-          <p><a href="day/">4つの機能を、お立会試験の1日の流れに沿って見る</a></p>
-        </div>
+
+        <!-- ⑤ お立会試験の1日へ -->
+        <a class="deeper" href="day/">
+          <span class="kicker">流れで見る</span>
+          <strong>4つのはたらきを、お立会試験の1日の流れに沿って見る</strong>
+          <span>前もっての準備から試験のあとまで、どの場面で何を手伝うかを順に見られます。</span>
+        </a>
       </div>
     </section>
 
-    <section class="section" id="safety">
-      <div class="container prose">
-        <h2>何よりも先に、ぶつからないこと</h2>
-        <p>
-          試験場には出荷前の製品が並んでいます。
-          そのため「人や物への接触0件、意図しない動き0件」を、ほかのどの目標よりも優先しています。
-        </p>
+    <!-- ⑥ 安全 -->
+    <section class="section band" aria-labelledby="safety-title">
+      <div class="container">
+        <p class="kicker">安全</p>
+        <h2 class="section-title" id="safety-title">何よりも先に、<br>ぶつからないこと。</h2>
+        <p class="section-lead">試験場には出荷前の製品が並んでいます。そのため「人や物への接触0件、意図しない動き0件」を、ほかのどの目標よりも優先しています。</p>
         <ul class="checks">
           <li>動作の切り替えはすべて人の操作で行い、誰も押していないのに動き出すことがないようにする</li>
           <li>進路に人や物が現れたら、手前で止まる</li>
@@ -183,35 +145,39 @@
       </div>
     </section>
 
-    <section class="section" id="about">
-      <div class="container prose">
-        <h2>沼津高専の学生チームがつくっています</h2>
-        <p>
-          高見舎は、沼津工業高等専門学校 電子制御工学科のシステム開発教育プログラム「MIRS」で、2026年度のチーム MIRS2602 が取り組んでいるプロジェクトです。
-          12月12日の学内発表に向けて開発を進めています。
-        </p>
-        <p><a href="project/">プロジェクトについて詳しく</a></p>
+    <!-- ⑦ チーム -->
+    <section class="section" aria-labelledby="team-title">
+      <div class="container">
+        <p class="kicker">つくっているチーム</p>
+        <h2 class="section-title" id="team-title">沼津高専の学生チームが<br>つくっています。</h2>
+        <p class="section-lead">高見舎は、沼津工業高等専門学校 電子制御工学科のシステム開発教育プログラム「MIRS」で、2026年度のチーム MIRS2602 が取り組んでいるプロジェクトです。12月12日の学内発表に向けて開発を進めています。</p>
+        <p class="block"><a class="more" href="project/">プロジェクトについて詳しく</a></p>
       </div>
     </section>
   </main>
 
   <footer class="site-footer">
     <div class="container">
-      <nav aria-label="サイト内">
-        <ul class="siblings">
+      <a class="logo" href="./"><img src="assets/img/logo.png" alt="高見舎 TAKA-MEER トップページへ" width="760" height="332" loading="lazy"></a>
+      <nav class="footer-nav" aria-label="サイト内のページ（フッター）">
+        <ul>
           <li><a href="./">概要</a></li>
           <li><a href="day/">お立会試験の1日</a></li>
-          <li><a href="move/">盤の前まで運ぶ</a></li>
-          <li><a href="lift/">盤の上を見る</a></li>
-          <li><a href="measure/">盤の天面を測る</a></li>
-          <li><a href="records/">試験を記録する</a></li>
+          <li><a href="lift/">見る<span class="nav-sub">盤の上を見る</span></a></li>
+          <li><a href="move/">走る<span class="nav-sub">盤の前まで運ぶ</span></a></li>
+          <li><a href="measure/">測る<span class="nav-sub">盤の天面を測る</span></a></li>
+          <li><a href="records/">記録する<span class="nav-sub">試験を記録する</span></a></li>
           <li><a href="project/">プロジェクトについて</a></li>
           <li><a href="glossary/">用語集</a></li>
         </ul>
       </nav>
-      <p><a href="https://github.com/TAKA-MEER">TAKA-MEER on GitHub</a></p>
-      <small>&copy; 2026 高見舎（MIRS2602）</small>
+      <div class="footer-meta">
+        <a href="https://github.com/TAKA-MEER">TAKA-MEER on GitHub</a>
+        <small>&copy; 2026 高見舎（MIRS2602）</small>
+      </div>
     </div>
   </footer>
+  <script src="assets/js/site.js" defer></script>
+  <script type="module" src="assets/js/home-hero.js"></script>
 </body>
 </html>

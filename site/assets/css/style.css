@@ -1334,9 +1334,232 @@ a:hover .more::after,
   transition: opacity .6s ease .4s;
 }
 
+/* ===== トップの頭：3D の機体と大見出し（home-hero.js） =====
+   機体は文字の後ろ。文字の側に白いスクリーン（左が濃く右へ薄くなる白）をかける。
+   3D が動くときだけ区間を長くして、下へ送るとカメラが上がる。
+   JS が無い・3D が読めない・動きを減らす設定のときは .is-static（区間は1画面、静止画） */
+.home-pin {
+  --shift: .24;
+  position: relative;
+  margin-top: calc(-1 * var(--header-h));
+}
+
+.js .home-pin {
+  /* 試作 v4 と同じく、カメラが伸びきるまでに 1920px 送る（画面の高さによらない） */
+  height: calc(100vh + 1920px);
+  height: calc(100svh + 1920px);
+}
+
+.js .home-pin.is-static {
+  height: auto;
+}
+
+.home-stage {
+  position: relative;
+  height: 100vh;
+  height: 100svh;
+  min-height: 560px;
+  overflow: hidden;
+}
+
+.js .home-stage {
+  position: sticky;
+  top: 0;
+}
+
+.js .is-static .home-stage {
+  position: relative;
+}
+
+/* 静止画は 3D と同じ構図（高さいっぱい・機体の中心が左から 50% + --shift）で書き出してある */
+.home-stage__still {
+  position: absolute;
+  top: 0;
+  left: calc(50% + var(--shift) * 100%);
+  width: auto;
+  max-width: none;
+  height: 100%;
+  transform: translateX(-50%);
+}
+
+.home-stage__canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  opacity: 0;
+  transition: opacity 1s ease;
+}
+
+.is-live .home-stage__canvas {
+  opacity: 1;
+}
+
+.is-live .home-stage__still {
+  opacity: 0;
+  transition: opacity .6s ease .4s;
+}
+
+.home-stage__veil {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(90deg, rgba(255, 255, 255, .95) 0%, rgba(255, 255, 255, .82) 44%, rgba(255, 255, 255, 0) 74%);
+}
+
+.home-hero {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 2;
+  height: 100vh;
+  height: 100svh;
+  min-height: 560px;
+  padding-top: calc(var(--header-h) + 20px);
+}
+
+.home-hero__title {
+  font-size: clamp(2rem, 9.2vw, 5rem);
+  line-height: 1.36;
+  letter-spacing: .01em;
+}
+
+.home-hero__sub {
+  margin-top: 18px;
+  font-size: 1rem;
+  line-height: 1.8;
+  color: var(--grey);
+}
+
+/* 幅の狭いスマホでは、添え書きが機体にかからないように短く折る */
+@media (max-width: 374px) {
+  .home-hero__sub {
+    max-width: 9.5em;
+  }
+}
+
+.home-hero__cue {
+  position: absolute;
+  left: max(var(--gutter), calc((100% - 1120px) / 2));
+  bottom: 28px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: .8125rem;
+  color: var(--grey);
+  transition: opacity .4s ease;
+}
+
+.home-hero__cue::before {
+  content: "";
+  width: 2px;
+  height: 40px;
+  background: linear-gradient(var(--blue) 0 40%, var(--line) 40%);
+}
+
+.is-scrolled .home-hero__cue,
+.is-static .home-hero__cue {
+  opacity: 0;
+}
+
+.home-readout {
+  display: none;
+}
+
+.js .home-readout {
+  display: block;
+  position: absolute;
+  z-index: 1;
+  left: max(var(--gutter), calc((100% - 1120px) / 2));
+  top: 170px;
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity .5s ease, transform .5s var(--ease);
+}
+
+.js .is-static .home-readout {
+  display: none;
+}
+
+.is-reading .home-readout {
+  opacity: 1;
+  transform: none;
+}
+
+.home-readout__num {
+  margin-top: 6px;
+  display: flex;
+  align-items: baseline;
+  font: 800 6rem/1 var(--num);
+  color: var(--blue);
+  font-variant-numeric: tabular-nums;
+}
+
+.home-readout__num .pre {
+  margin-right: 6px;
+  font: 900 1.5rem/1 var(--jp);
+}
+
+.home-readout__num small {
+  margin-left: 4px;
+  font-size: 2.25rem;
+}
+
+/* 高さの数字はロボットの動きに付いていく速さで転がす */
+.home-readout .odo-d > span {
+  transition-duration: .55s;
+}
+
+.home-readout__cap {
+  margin-top: 14px;
+  font-size: .9375rem;
+  line-height: 1.7;
+  color: var(--grey);
+}
+
+@media (min-width: 960px) {
+  .home-pin {
+    --shift: .2;
+  }
+
+  .home-stage__veil {
+    background: linear-gradient(90deg, rgba(255, 255, 255, .95) 0%, rgba(255, 255, 255, .85) 38%, rgba(255, 255, 255, 0) 60%);
+  }
+
+  .home-hero {
+    padding-top: calc(var(--header-h) + 14vh);
+  }
+
+  .home-hero__sub {
+    margin-top: 24px;
+    font-size: 1.25rem;
+  }
+
+  .js .home-readout {
+    top: 32vh;
+  }
+
+  .home-readout__num {
+    font-size: 9rem;
+  }
+
+  .home-readout__num .pre {
+    font-size: 2rem;
+  }
+
+  .home-readout__num small {
+    font-size: 3.25rem;
+  }
+
+  .home-readout__cap {
+    font-size: 1.0625rem;
+  }
+}
+
 /* ===== フッター ===== */
+/* 上の余白は最後のセクションの下の余白で取る（二重にしない） */
 .site-footer {
-  margin-top: var(--section-y);
+  margin-top: 0;
   padding: 64px 0 40px;
   background: var(--pale);
   font-size: .9375rem;
@@ -1394,7 +1617,7 @@ a:hover .more::after,
 
 /* ===== 404 ===== */
 .notfound {
-  padding: 80px 0 40px;
+  padding: 80px 0 var(--section-y);
 }
 
 .notfound .figure-num__value {
