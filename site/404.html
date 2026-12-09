@@ -4,17 +4,62 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>ページが見つかりません | 高見舎</title>
+  <meta name="robots" content="noindex">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;800&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/TAKA-MEER_page/assets/css/style.css">
 </head>
 <body>
-  <main>
-    <section class="hero">
-      <div class="container">
-        <h1>404</h1>
-        <p>お探しのページは見つかりませんでした。</p>
-        <p><a href="/TAKA-MEER_page/">トップページへ</a></p>
-      </div>
-    </section>
+  <a class="skip-link" href="#main">本文へ</a>
+  <header class="site-header">
+    <div class="header-row">
+      <a class="logo" href="/TAKA-MEER_page/"><img src="/TAKA-MEER_page/assets/img/logo.png" alt="高見舎 TAKA-MEER トップページへ" width="760" height="332"></a>
+      <button class="menu-button" type="button" aria-expanded="false" aria-controls="site-menu"><span class="menu-button__bars" aria-hidden="true"></span><span class="menu-button__label">メニュー</span></button>
+    </div>
+  </header>
+  <nav class="site-menu" id="site-menu" aria-label="サイト内のページ">
+    <ul>
+      <li><a href="/TAKA-MEER_page/">概要</a></li>
+      <li><a href="/TAKA-MEER_page/day/">お立会試験の1日</a></li>
+      <li class="is-function"><a href="/TAKA-MEER_page/lift/">見る<span class="nav-sub">盤の上を見る</span></a></li>
+      <li class="is-function"><a href="/TAKA-MEER_page/move/">走る<span class="nav-sub">盤の前まで運ぶ</span></a></li>
+      <li class="is-function"><a href="/TAKA-MEER_page/measure/">測る<span class="nav-sub">盤の天面を測る</span></a></li>
+      <li class="is-function"><a href="/TAKA-MEER_page/records/">記録する<span class="nav-sub">試験を記録する</span></a></li>
+      <li><a href="/TAKA-MEER_page/project/">プロジェクトについて</a></li>
+      <li><a href="/TAKA-MEER_page/glossary/">用語集</a></li>
+    </ul>
+  </nav>
+
+  <main id="main" class="notfound">
+    <div class="container">
+      <p class="figure-num__value" aria-hidden="true">404</p>
+      <h1 class="section-title">お探しのページは見つかりませんでした。</h1>
+      <p class="block"><a class="more" href="/TAKA-MEER_page/">トップページへ</a></p>
+    </div>
   </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <a class="logo" href="/TAKA-MEER_page/"><img src="/TAKA-MEER_page/assets/img/logo.png" alt="高見舎 TAKA-MEER トップページへ" width="760" height="332" loading="lazy"></a>
+      <nav class="footer-nav" aria-label="サイト内のページ（フッター）">
+        <ul>
+          <li><a href="/TAKA-MEER_page/">概要</a></li>
+          <li><a href="/TAKA-MEER_page/day/">お立会試験の1日</a></li>
+          <li><a href="/TAKA-MEER_page/lift/">見る<span class="nav-sub">盤の上を見る</span></a></li>
+          <li><a href="/TAKA-MEER_page/move/">走る<span class="nav-sub">盤の前まで運ぶ</span></a></li>
+          <li><a href="/TAKA-MEER_page/measure/">測る<span class="nav-sub">盤の天面を測る</span></a></li>
+          <li><a href="/TAKA-MEER_page/records/">記録する<span class="nav-sub">試験を記録する</span></a></li>
+          <li><a href="/TAKA-MEER_page/project/">プロジェクトについて</a></li>
+          <li><a href="/TAKA-MEER_page/glossary/">用語集</a></li>
+        </ul>
+      </nav>
+      <div class="footer-meta">
+        <a href="https://github.com/TAKA-MEER">TAKA-MEER on GitHub</a>
+        <small>&copy; 2026 高見舎（MIRS2602）</small>
+      </div>
+    </div>
+  </footer>
+  <script src="/TAKA-MEER_page/assets/js/site.js" defer></script>
 </body>
 </html>

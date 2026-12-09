@@ -45,6 +45,7 @@ class Page(HTMLParser):
         self._stack: list[str] = []      # 'menu' / 'footer' の中にいるか
         self._in_a = False
         self._a_text = ""
+        self._sub = 0                    # リンクの中の添え書き（.nav-sub）は数えない
 
     def handle_starttag(self, tag, attrs):
         a = dict(attrs)
@@ -66,8 +67,13 @@ class Page(HTMLParser):
             self._stack.append("other")
         if tag == "a" and self._stack and self._stack[-1] in ("menu", "footer"):
             self._in_a, self._a_text = True, ""
+        if self._in_a and ("nav-sub" in cls or self._sub):
+            self._sub += 1
 
     def handle_endtag(self, tag):
+        if self._sub and tag != "a":
+            self._sub -= 1
+            return
         if tag == "a" and self._in_a:
             text = " ".join(self._a_text.split())
             (self.menu if self._stack[-1] == "menu" else self.footer_nav).append(text)
@@ -76,7 +82,7 @@ class Page(HTMLParser):
             self._stack.pop()
 
     def handle_data(self, data):
-        if self._in_a:
+        if self._in_a and not self._sub:
             self._a_text += data
 
 
