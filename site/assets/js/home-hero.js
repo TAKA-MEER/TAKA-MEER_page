@@ -25,15 +25,22 @@ function start(pin) {
     return t * t * (3 - 2 * t);
   };
 
-  // 区間の進み（0〜1）。数字は 0.12 を過ぎ、しかも大見出しが流れきってから出す
+  // 区間の進み（0〜1）。数字は大見出しが流れきった所から、送った量に合わせて濃くなる（急に出さない）
   let progress = 0;
+  let liftFrom = 0.14;
   const measure = () => {
     const r = pin.getBoundingClientRect();
     const span = r.height - stage.offsetHeight;
     progress = span > 0 ? Math.min(Math.max(-r.top / span, 0), 1) : 0;
-    const textGone = text.getBoundingClientRect().bottom < readout.getBoundingClientRect().top - 16;
+    // 数字の位置は transform を含まない offsetTop で測る（濃さに合わせて動かしているため）
+    const readoutTop = stage.getBoundingClientRect().top + readout.offsetTop;
+    const gap = readoutTop - 16 - text.getBoundingClientRect().bottom;
+    const fade = Math.max(120, innerHeight * 0.18);
+    const appear = Math.min(Math.max(gap / fade, 0), 1);
+    readout.style.setProperty('--appear', appear.toFixed(3));
+    // カメラは「約2.5m」が濃くなりきってから伸び始める（PC は見出しが長く、数字の出が遅いため）
+    if (span > 0) liftFrom = Math.min(Math.max(0.14, (-r.top + fade - gap) / span), 0.6);
     pin.classList.toggle('is-scrolled', r.top < -30);
-    pin.classList.toggle('is-reading', progress > 0.12 && textGone);
   };
   addEventListener('scroll', measure, { passive: true });
   addEventListener('resize', measure);
@@ -55,8 +62,8 @@ function start(pin) {
         const t = (now - t0) / 1000;
         const dt = Math.min((now - (last || now)) / 1000, 0.1);
         last = now;
-        // カメラは進み 0.14〜0.94 で伸びる。フレームの速さによらず同じ時間で追いつく
-        const target = smooth(0.14, 0.94, progress);
+        // カメラは進み liftFrom（0.14 以降）〜0.94 で伸びる。フレームの速さによらず同じ時間で追いつく
+        const target = smooth(liftFrom, 0.94, progress);
         lift += (target - lift) * (1 - Math.exp(-dt * 7));
         if (Math.abs(target - lift) < 0.004) lift = target;
         robot.setLift(lift);

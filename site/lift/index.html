@@ -47,7 +47,7 @@
           <nav class="crumbs" aria-label="現在地"><ol><li><a href="../">概要</a></li><li aria-current="page">見る</li></ol></nav>
           <p class="page-hero__system" lang="en">hve-system</p>
           <h1><span class="page-hero__word">見る</span><span class="page-hero__title">盤の上を見る</span></h1>
-          <p class="page-hero__lead">盤の前に止まった機体の上で、昇降機がカメラを持ち上げます。確認する人は床に立ったまま、手元の画面で盤の上面を見られます。</p>
+          <p class="page-hero__lead">お立会試験では、盤の上にキズや汚れがないかも確かめます。高見舎なら、登るのはカメラだけ。確かめる人は床に立ったまま、手元の画面で盤の上を細かく見られます。</p>
         </div>
         <div class="page-hero__visual">
           <div class="robot-stage" data-head-robot="lift" style="--zoom: 1.3">
@@ -65,7 +65,7 @@
           <div class="compare__side compare__before">
             <span class="compare__tag">今まで</span>
             <h3>脚立に登って、目で見る</h3>
-            <p>高さ約2.3〜3.3mの盤の横に脚立を立てて登り、盤の上の機器や配線を目で確かめていました。</p>
+            <p>高さ約2.3〜3.3mの盤の横に脚立を立てて登り、盤の上にキズや汚れがないかを目で確かめていました。</p>
           </div>
           <div class="compare__arrow" aria-hidden="true"></div>
           <div class="compare__side compare__after">
@@ -121,17 +121,17 @@
     <section class="section" id="model" aria-labelledby="model-title">
       <div class="container">
         <h2 class="section-title" id="model-title">機体を動かしてみる</h2>
-        <p class="section-lead">ドラッグで視点を回し、スライダーで「横を向く → 昇降機を上げる → 腕を起こす → 盤へ向き直る → 測定器を押し当てる」の流れを動かせます。盤に向いたまま腕を起こすと盤に当たるので、横を向いてから起こします。</p>
-        <figure class="viewer" data-lift-viewer>
+        <p class="section-lead">ドラッグで視点を回し、スライダーで「昇降機を上げる → カメラを盤の上へ向ける → 左右を見回す」の流れを動かせます。うすい青の円すいは、カメラが映している所の目安です。</p>
+        <figure class="viewer" data-lift-viewer="look">
           <div class="viewer-stage">
             <canvas aria-label="機体の3Dモデル。ドラッグで視点を回転、ピンチで拡大縮小できます"></canvas>
-            <p class="viewer-readout" aria-live="polite"><b data-phase>-</b><span>昇降 +<span data-travel>0.00</span> m・腕 <span data-arm>11</span>°</span></p>
+            <p class="viewer-readout" aria-live="polite"><b data-phase>-</b><span>昇降 +<span data-travel>0.00</span> m</span></p>
             <p class="viewer-status">読み込み中…</p>
           </div>
           <div class="viewer-controls">
             <label for="lift-range">動き</label>
             <input type="range" id="lift-range" min="0" max="1000" value="0">
-            <button type="button">測定する</button>
+            <button type="button">盤の上を見る</button>
           </div>
           <figcaption class="note">開発中の設計モデル（<span data-model-date>2026年12月</span>時点）で、形は今後変わります。CAD にない配線やロープは写真から足したもので、機体の下の回路の中身は実物の配置ではありません。半透明の枠は配電盤の目安です。</figcaption>
           <p class="viewer-fallback note">お使いのブラウザでは3D表示ができませんでした。</p>
@@ -162,7 +162,7 @@
     <section class="section" id="independent" aria-labelledby="independent-title">
       <div class="container prose">
         <h2 class="section-title" id="independent-title">走行部とは別のシステムにした</h2>
-        <p>昇降・カメラのシステムは、走行部の上に載って運ばれますが、走行部とは通信しません。片方の仕様変更がもう片方に波及しないようにするためです。共有しているのは機体と無線のアクセスポイント、そして電源だけです。開発中の<a href="../measure/">測定機能</a>は両方に指示を出しますが、そのときも昇降・カメラと走行部が直接つながることはありません。</p>
+        <p>昇降・カメラのシステムは、走行部の上に載って運ばれますが、走行部とは通信しません。片方の仕様変更がもう片方に波及しないようにするためです。共有しているのは機体と無線のアクセスポイント、そして電源だけです。<a href="../measure/">測定機能</a>は両方に指示を出しますが、そのときも昇降・カメラと走行部が直接つながることはありません。</p>
       </div>
     </section>
 

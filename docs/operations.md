@@ -83,7 +83,7 @@ docs/                  運用ドキュメント
 | `assets/js/robot-scene.js` | 頭の3D の共通部分。robot.glb を白い地に置き、昇降と腕の姿勢を 0〜1 で決める | 下の2つから読む |
 | `assets/js/home-hero.js` | トップの頭。下へ送るとカメラが上がり「カメラの高さ」の数字が転がる | `index.html` |
 | `assets/js/head-robot.js` | 機能ページの頭の3D（`data-head-robot="lift"` はカメラが伸びる、`"arm"` は伸びてから腕が起きる） | `lift/`、`measure/` |
-| `assets/js/lift-viewer.js` | 機体の3Dビューア（スライダーで動かせる） | `lift/`、`measure/` |
+| `assets/js/lift-viewer.js` | 機体の3Dビューア（スライダーで動かせる。`data-lift-viewer="look"` は外観確認：カメラを上げて盤の上へ向け、見ている所を枠で示す。値なしは測定の流れ） | `lift/`（look）、`measure/` |
 
 - **JS が無くても全部読める**ように作る。隠す CSS は `<html>` に `.js` が付いたとき（site.js が付ける）だけ効かせる。動きを減らす設定（prefers-reduced-motion）では、動かさずに最後の状態を見せる
 - **数字が転がる**：`<span data-odo>3.5</span>` のように、要素の文字が最後の値。site.js がその場で桁を組み立てる

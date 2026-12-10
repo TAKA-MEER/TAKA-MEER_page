@@ -1723,18 +1723,13 @@ a:hover .more::after,
   z-index: 1;
   left: max(var(--gutter), calc((100% - 1120px) / 2));
   top: 170px;
-  opacity: 0;
-  transform: translateY(16px);
-  transition: opacity .5s ease, transform .5s var(--ease);
+  /* --appear（0〜1）は home-hero.js がスクロールに合わせて決める。送った量だけ濃くなる */
+  opacity: var(--appear, 0);
+  transform: translateY(calc((1 - var(--appear, 0)) * 16px));
 }
 
 .js .is-static .home-readout {
   display: none;
-}
-
-.is-reading .home-readout {
-  opacity: 1;
-  transform: none;
 }
 
 .home-readout__num {

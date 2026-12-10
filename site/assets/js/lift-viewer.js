@@ -1,4 +1,5 @@
 // 機体の3Dビューア（盤の上を見る・盤の天面を測る ページ）
+// <figure data-lift-viewer="look"> は外観確認（見る）、data-lift-viewer だけなら測定（測る）の流れを動かす。
 // モデルは tools/cad/export_measure_glb.py で Blender の測定期統合設計モデルから書き出した robot.glb。
 // 可動部は名前つきのノード（lift_mid・lift_top・arm・tip・ドラム類）、
 // 伸び縮みするロープ・ケーブルはモーフターゲット（morph_*）。動かし方は robot ノードの extras.taka にある。
@@ -8,22 +9,43 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 
 const MODEL_URL = new URL('../models/robot.glb', import.meta.url);
 const STAND = 0.889;             // 盤面から機体の中心までの距離（m）。fk-system の立ち位置の下限（FK-V7）
-const ANIM_SECONDS = 9;          // 格納→測定中にかかる時間
+const LOOK_YAW = THREE.MathUtils.degToRad(15); // 外観確認：左右へ見回す角度（映す枠が盤の幅 1.4m に収まる）
+const SPOT = { w: 0.5, d: 0.45 };              // 外観確認：映している所の目安の枠（m、幅×奥行き）
 
-// スライダー（0〜1）の区切り。盤に向いたまま腕を起こすと盤に当たるので、
-// 横を向く → 昇降機を上げる → 腕を起こす → 盤へ向き直る → 測定器を押し当てる（fk-system Spec-arm.md §2）
-const PHASES = [
-  { until: 0.15, label: '横を向く' },
-  { until: 0.45, label: '昇降機を上げる' },
-  { until: 0.7, label: '腕を起こす' },
-  { until: 0.85, label: '盤へ向き直る' },
-  { until: 1.0, label: '測定器を押し当てる' },
-];
+// スライダー（0〜1）の区切りと、ボタン・表示の言葉
+const MODES = {
+  // 盤に向いたまま腕を起こすと盤に当たるので、
+  // 横を向く → 昇降機を上げる → 腕を起こす → 盤へ向き直る → 測定器を押し当てる（fk-system Spec-arm.md §2）
+  measure: {
+    seconds: 9,
+    phases: [
+      { until: 0.15, label: '横を向く' },
+      { until: 0.45, label: '昇降機を上げる' },
+      { until: 0.7, label: '腕を起こす' },
+      { until: 0.85, label: '盤へ向き直る' },
+      { until: 1.0, label: '測定器を押し当てる' },
+    ],
+    rest: '格納', done: '測定中', go: '測定する', back: '格納する',
+  },
+  // 外観確認：映像を見ながら上げる → 盤の上へカメラを向ける → 左右を見回してキズや汚れを確かめる（lift/ の「盤の前での操作」）
+  look: {
+    seconds: 8,
+    phases: [
+      { until: 0.45, label: '昇降機を上げる' },
+      { until: 0.65, label: 'カメラを盤の上へ向ける' },
+      { until: 1.0, label: '左右を見回す' },
+    ],
+    rest: '格納', done: '盤の上を確認中', go: '盤の上を見る', back: '下げる',
+  },
+};
 
 const root = document.querySelector('[data-lift-viewer]');
 if (root) init(root);
 
 function init(root) {
+  const look = root.dataset.liftViewer === 'look';
+  const M = look ? MODES.look : MODES.measure;
+  const PHASES = M.phases;
   const canvas = root.querySelector('canvas');
   const range = root.querySelector('input[type="range"]');
   const button = root.querySelector('button');
@@ -45,10 +67,13 @@ function init(root) {
 
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(38, 1, 0.05, 50);
-  camera.position.set(4.9, 3.0, 2.3);
+  // 外観確認は盤の天面が見えるよう、少し上から見下ろす
+  if (look) camera.position.set(4.6, 4.3, 2.4);
+  else camera.position.set(4.9, 3.0, 2.3);
 
   const controls = new OrbitControls(camera, canvas);
-  controls.target.set(0, 1.75, -0.9);
+  // 外観確認はカメラの頭と盤の天面が主役なので、少し高い所を見る
+  controls.target.set(0, look ? 2.1 : 1.75, -0.9);
   controls.enableDamping = true;
   controls.enablePan = false;
   controls.minDistance = 0.8;
@@ -75,13 +100,36 @@ function init(root) {
     env.mat.grid.color = c('--pale');
     env.mat.board.color = c('--pale');
     env.mat.boardEdge.color = c('--sky');
+    view.fill.color = view.side.color = view.edge.color = c('--sky');
     requestRender();
   };
 
   let robot = null;
   let u = 0;
+  const board = { top: 0, far: 0, pitch: 0 }; // 盤の天面の高さ・奥の端の z、天面の中ほどを向くカメラの下向きの角度
   const turn = new THREE.Group();  // その場旋回（機体の中心まわり）
   scene.add(turn);
+
+  // 外観確認：カメラが映している所の目安。天面の上の枠と、カメラから枠へ広がるうすい青の四角すい
+  const view = (() => {
+    const glass = { transparent: true, opacity: 0, depthWrite: false, side: THREE.DoubleSide };
+    const fill = new THREE.MeshBasicMaterial(glass);
+    const side = new THREE.MeshBasicMaterial(glass);
+    const edge = new THREE.LineBasicMaterial({ transparent: true, opacity: 0 });
+    const spot = new THREE.BufferGeometry();     // 枠：4つの角
+    spot.setAttribute('position', new THREE.BufferAttribute(new Float32Array(12), 3));
+    spot.setIndex([0, 1, 2, 0, 2, 3]);
+    const cone = new THREE.BufferGeometry();     // 四角すい：カメラ（0）と4つの角（1〜4）
+    cone.setAttribute('position', new THREE.BufferAttribute(new Float32Array(15), 3));
+    cone.setIndex([0, 1, 2, 0, 2, 3, 0, 3, 4, 0, 4, 1]);
+    const group = new THREE.Group();
+    group.add(new THREE.Mesh(spot, fill), new THREE.LineLoop(spot, edge), new THREE.Mesh(cone, side));
+    group.visible = false;
+    group.renderOrder = 1;
+    scene.add(group);
+    return { group, spot, cone, fill, side, edge };
+  })();
+  const _cam = new THREE.Vector3();
 
   // 姿勢を値で決める（m：昇降の伸び、deg：腕の角度、tip：測定器の押し出し）
   function pose({ mid, top, deg, tip }) {
@@ -117,9 +165,64 @@ function init(root) {
     }
   }
 
-  // u（0〜1）を測定の流れの姿勢にする
+  // u（0〜1）を外観確認の流れの姿勢にする。腕はしまったまま、機体は盤を向いたまま
+  const setLook = () => {
+    const k = robot.spec;
+    const seg = (a, b) => {
+      const t = THREE.MathUtils.clamp((u - a) / (b - a), 0, 1);
+      return t * t * (3 - 2 * t);
+    };
+    const lift = seg(0, PHASES[0].until);
+    const tilt = seg(PHASES[0].until, PHASES[1].until);
+    const sweep = THREE.MathUtils.clamp((u - PHASES[1].until) / (PHASES[2].until - PHASES[1].until), 0, 1);
+    turn.rotation.y = 0;
+    pose({ mid: lift * k.lift.mid_max, top: lift * k.lift.top_max, deg: k.arm.stowed_deg, tip: 0 });
+    // 見回し：まん中 → 片側 → 反対側 → まん中
+    const yaw = Math.sin(sweep * Math.PI * 2) * LOOK_YAW;
+    const down = tilt * board.pitch;
+    setRotation(robot.camYaw, robot.base.camYaw, k.cam.yaw_axis, yaw);
+    setRotation(robot.camPitch, robot.base.camPitch, k.cam.pitch_axis, -down);
+    placeView(yaw, down, tilt);
+    liftOut.textContent = (lift * (k.lift.mid_max + k.lift.top_max)).toFixed(2);
+  };
+
+  // 映している所の目安を置く：カメラの向き（yaw・下向き down）の先の天面に枠。向けるにつれて濃くなる
+  const placeView = (yaw, down, fade) => {
+    robot.camPitch.getWorldPosition(_cam);
+    const high = _cam.y - board.top;
+    view.group.visible = fade > 0.01 && high > 0;
+    if (!view.group.visible) return;
+    const fx = -Math.sin(yaw), fz = -Math.cos(yaw);  // カメラの前（水平）
+    const rx = Math.cos(yaw), rz = -Math.sin(yaw);   // カメラの右
+    // 下を向き始めは天面の奥に当たる。奥の端からはみ出さないところで止める
+    const reach = Math.min(down > 0.001 ? high / Math.tan(down) : Infinity, (_cam.z - board.far) - SPOT.d / 2);
+    const cx = _cam.x + fx * reach, cz = _cam.z + fz * reach, y = board.top + 0.004;
+    const pts = [[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([a, b]) => [
+      cx + rx * a * SPOT.w / 2 + fx * b * SPOT.d / 2, y, cz + rz * a * SPOT.w / 2 + fz * b * SPOT.d / 2,
+    ]);
+    view.spot.attributes.position.array.set(pts.flat());
+    view.cone.attributes.position.array.set([_cam.x, _cam.y, _cam.z, ...pts.flat()]);
+    view.spot.attributes.position.needsUpdate = view.cone.attributes.position.needsUpdate = true;
+    view.spot.computeBoundingSphere();
+    view.cone.computeBoundingSphere();
+    view.fill.opacity = 0.35 * fade;
+    view.side.opacity = 0.18 * fade;
+    view.edge.opacity = fade;
+  };
+
+  // u（0〜1）を姿勢にする
   const setProgress = (value) => {
     u = THREE.MathUtils.clamp(value, 0, 1);
+    if (look) setLook();
+    else setMeasure();
+    range.value = Math.round(u * 1000);
+    phaseOut.textContent = u <= 0 ? M.rest : u >= 1 ? M.done : PHASES.find((p) => u <= p.until).label;
+    button.textContent = u >= 0.5 ? M.back : M.go;
+    requestRender();
+  };
+
+  // u（0〜1）を測定の流れの姿勢にする
+  const setMeasure = () => {
     const k = robot.spec;
     const seg = (a, b) => THREE.MathUtils.clamp((u - a) / (b - a), 0, 1);
     const yaw = seg(0, PHASES[0].until) - seg(PHASES[2].until, PHASES[3].until);
@@ -129,14 +232,8 @@ function init(root) {
     turn.rotation.y = yaw * Math.PI / 2;
     const deg = k.arm.stowed_deg + (k.arm.max_deg - k.arm.stowed_deg) * arm;
     pose({ mid: lift * k.lift.mid_max, top: lift * k.lift.top_max, deg, tip: tip * k.tip.max });
-
-    range.value = Math.round(u * 1000);
-    const phase = u <= 0 ? '格納' : u >= 1 ? '測定中' : PHASES.find((p) => u <= p.until).label;
-    phaseOut.textContent = phase;
     liftOut.textContent = (lift * (k.lift.mid_max + k.lift.top_max)).toFixed(2);
-    armOut.textContent = Math.round(deg);
-    button.textContent = u >= 0.5 ? '格納する' : '測定する';
-    requestRender();
+    if (armOut) armOut.textContent = Math.round(deg);
   };
 
   new GLTFLoader().load(MODEL_URL.href, (gltf) => {
@@ -152,6 +249,8 @@ function init(root) {
       arm: get('arm'),
       armDrum: get('arm_drum'),
       tip: get('tip'),
+      camYaw: get('cam_yaw'),
+      camPitch: get('cam_pitch'),
       tipDir: new THREE.Vector3(...spec.tip.dir).normalize(),
       morphs: [],
     };
@@ -163,6 +262,8 @@ function init(root) {
       arm: robot.arm.quaternion.clone(),
       armDrum: robot.armDrum.quaternion.clone(),
       tip: robot.tip.position.clone(),
+      camYaw: robot.camYaw?.quaternion.clone(),
+      camPitch: robot.camPitch?.quaternion.clone(),
     };
     model.traverse((o) => {
       if (o.isMesh && o.morphTargetDictionary) robot.morphs.push(o);
@@ -182,15 +283,24 @@ function init(root) {
     turn.add(gltf.scene);
 
     // 配電盤の目安：機体の中心から STAND 離れた所に盤面を置き、
-    // 測定器を押し当てたときの先端の下に天面が来るようにする（機体の前は -Z）
+    // 測定器を押し当てたときの先端の下に天面が来るようにする（機体の前は -Z）。見る・測るで同じ盤
     gltf.scene.updateMatrixWorld(true);
     const stowed = new THREE.Box3().setFromObject(model);
     const front = Math.min(-STAND, stowed.min.z - 0.05);
-    setProgress(1);
+    turn.rotation.y = 0;
+    pose({ mid: spec.lift.mid_max, top: spec.lift.top_max, deg: spec.arm.max_deg, tip: spec.tip.max });
     gltf.scene.updateMatrixWorld(true);
     const tipBox = new THREE.Box3().setFromObject(robot.tip);
     const tipZ = (tipBox.min.z + tipBox.max.z) / 2;
-    env.placeBoard(tipBox.min.y, front, tipZ);
+    board.top = tipBox.min.y;
+    env.placeBoard(board.top, front, tipZ);
+    // 外観確認：上げきったカメラが天面の中ほど（測定器を当てる所と同じ奥行き）を向く角度
+    board.far = front - Math.max(0.6, 2 * (front - tipZ));
+    if (look) {
+      pose({ mid: spec.lift.mid_max, top: spec.lift.top_max, deg: spec.arm.stowed_deg, tip: 0 });
+      robot.camPitch.getWorldPosition(_cam);
+      board.pitch = Math.atan2(_cam.y - board.top, _cam.z - tipZ);
+    }
 
     if (dateOut && spec.exported) {
       const [y, m] = spec.exported.split('-');
@@ -216,7 +326,7 @@ function init(root) {
       setProgress(to);
       return;
     }
-    anim = { to, speed: 1 / ANIM_SECONDS };
+    anim = { to, speed: 1 / M.seconds };
     requestRender();
   });
 
