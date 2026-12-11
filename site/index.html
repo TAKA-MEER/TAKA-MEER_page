@@ -60,10 +60,28 @@
         <div class="container home-hero__text">
           <h1 class="home-hero__title" id="home-title" data-reveal><span class="ln"><span>配電盤の上を、</span></span><span class="ln"><span>床に立ったまま</span></span><span class="ln"><span>確かめる。</span></span></h1>
           <p class="home-hero__sub" data-reveal-after>お立会試験を支援するロボット<br>高見舎（たかみや）</p>
+          <p class="home-hero__demo" data-reveal-after><a class="more" href="#demo">実演スケジュール</a></p>
         </div>
         <p class="home-hero__cue" aria-hidden="true">下へ送ると、カメラが上がります</p>
       </section>
     </div>
+
+    <!-- 実演スケジュール（12月12日の学内発表）。当日は site.js が、実演中の回・次の回に印をつける -->
+    <section class="section demo" id="demo" aria-labelledby="demo-title" data-demo="2026-12-12">
+      <div class="container">
+        <p class="kicker">実演スケジュール</p>
+        <h2 class="section-title" id="demo-title">実演は14:10から、<br>20分おきに5回。</h2>
+        <p class="section-lead">12月12日（土）の学内発表、14:00〜16:00 のデモ発表の時間に行います。1回10分です。</p>
+        <p class="demo__status" aria-live="polite" hidden></p>
+        <ol class="demo__list">
+          <li data-start="14:10"><span class="demo__no">1回目</span><span class="demo__time"><time datetime="2026-12-12T14:10+09:00">14:10</time><span class="demo__end">〜14:20</span></span></li>
+          <li data-start="14:30"><span class="demo__no">2回目</span><span class="demo__time"><time datetime="2026-12-12T14:30+09:00">14:30</time><span class="demo__end">〜14:40</span></span></li>
+          <li data-start="14:50"><span class="demo__no">3回目</span><span class="demo__time"><time datetime="2026-12-12T14:50+09:00">14:50</time><span class="demo__end">〜15:00</span></span></li>
+          <li data-start="15:10"><span class="demo__no">4回目</span><span class="demo__time"><time datetime="2026-12-12T15:10+09:00">15:10</time><span class="demo__end">〜15:20</span></span></li>
+          <li data-start="15:30"><span class="demo__no">5回目</span><span class="demo__time"><time datetime="2026-12-12T15:30+09:00">15:30</time><span class="demo__end">〜15:40</span></span></li>
+        </ol>
+      </div>
+    </section>
 
     <!-- ③ これまで -->
     <section class="section band" aria-labelledby="problem-title">

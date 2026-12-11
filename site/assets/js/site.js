@@ -105,3 +105,54 @@
     svg.classList.add('is-drawn');
   }
 })();
+
+// ---- 実演スケジュール（トップ）：当日は、実演中の回・次の回に印をつけ、終わった回を薄くする ----
+// 時刻は見ている端末の時計（日本時間）。URL に ?now=2026-12-12T14:35 をつけると、その時刻として表示を確かめられる
+(() => {
+  const box = document.querySelector('[data-demo]');
+  if (!box) return;
+  const [y, m, d] = box.dataset.demo.split('-').map(Number);
+  const LEN = 10; // 1回の長さ（分）
+  const slots = [...box.querySelectorAll('li[data-start]')].map((li, i) => {
+    const [h, mi] = li.dataset.start.split(':').map(Number);
+    const start = new Date(y, m - 1, d, h, mi);
+    return { li, no: i + 1, start, end: new Date(start.getTime() + LEN * 60000) };
+  });
+  const status = box.querySelector('.demo__status');
+  const test = new URLSearchParams(location.search).get('now');
+  const offset = test && !Number.isNaN(Date.parse(test)) ? Date.parse(test) - Date.now() : 0;
+  const hm = (t) => `${t.getHours()}:${String(t.getMinutes()).padStart(2, '0')}`;
+  const mark = (s, cls, label) => {
+    s.li.classList.add(cls);
+    const tag = document.createElement('span');
+    tag.className = 'demo__tag';
+    tag.textContent = label;
+    s.li.append(tag);
+  };
+  const update = () => {
+    const now = new Date(Date.now() + offset);
+    slots.forEach((s) => {
+      s.li.classList.remove('is-now', 'is-next', 'is-done');
+      s.li.querySelector('.demo__tag')?.remove();
+    });
+    let text = '';
+    if (now.getFullYear() === y && now.getMonth() === m - 1 && now.getDate() === d) {
+      slots.forEach((s) => { if (now >= s.end) s.li.classList.add('is-done'); });
+      const cur = slots.find((s) => now >= s.start && now < s.end);
+      const next = slots.find((s) => now < s.start);
+      if (cur) {
+        mark(cur, 'is-now', '実演中');
+        text = `いま、${cur.no}回目を実演しています（${hm(cur.end)}まで）。`;
+      } else if (next) {
+        mark(next, 'is-next', '次の実演');
+        text = `次の実演は ${hm(next.start)} からです。`;
+      } else {
+        text = '本日の実演は、すべて終わりました。';
+      }
+    }
+    if (status.textContent !== text) status.textContent = text;
+    status.hidden = !text;
+  };
+  update();
+  setInterval(update, 30000);
+})();

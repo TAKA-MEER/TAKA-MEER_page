@@ -1870,6 +1870,138 @@ a:hover .more::after,
   color: var(--sky);
 }
 
+/* ===== 実演スケジュール（トップ。12月12日の学内発表） =====
+   当日は site.js が、実演中の回（青い面）・次の回（青い枠）に印をつけ、終わった回を薄くする */
+.home-hero__demo {
+  margin-top: 14px;
+}
+
+.demo__status {
+  display: inline-block;
+  margin-top: 28px;
+  padding: .55em 1.1em;
+  border-radius: 14px;
+  background: var(--pale);
+  font-weight: 700;
+  line-height: 1.6;
+}
+
+.demo__status[hidden] {
+  display: none;
+}
+
+.demo__list {
+  list-style: none;
+  margin: 32px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 20px;
+  max-width: 40em;
+}
+
+.demo__list li {
+  position: relative;
+  display: grid;
+  grid-template-columns: 4em 1fr;
+  align-items: center;
+  gap: 0 16px;
+  padding: 14px 20px;
+  border: 1.5px solid var(--line);
+  border-radius: 16px;
+  transition: opacity .3s ease;
+}
+
+.demo__no {
+  font-size: .9375rem;
+  font-weight: 700;
+  color: var(--grey);
+}
+
+.demo__time {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0 6px;
+  line-height: 1.25;
+  white-space: nowrap;
+}
+
+.demo__time time {
+  font-family: var(--num);
+  font-size: clamp(1.75rem, 7vw, 2.25rem);
+  font-weight: 800;
+  color: var(--blue);
+}
+
+.demo__end {
+  font-family: var(--num);
+  font-size: 1.0625rem;
+  font-weight: 600;
+  color: var(--grey);
+}
+
+/* 印は枠の上辺に乗せる（時刻の行を狭めない） */
+.demo__tag {
+  position: absolute;
+  top: 0;
+  right: 16px;
+  transform: translateY(-50%);
+  padding: .1em .8em;
+  border-radius: 999px;
+  font-size: .875rem;
+  font-weight: 700;
+  line-height: 1.7;
+  white-space: nowrap;
+}
+
+.demo__list .is-next {
+  border: 2px solid var(--blue);
+}
+
+.demo__list .is-next .demo__tag {
+  background: var(--blue);
+  color: var(--white);
+}
+
+.demo__list .is-now {
+  border-color: var(--blue);
+  background: var(--blue);
+}
+
+.demo__list .is-now .demo__no,
+.demo__list .is-now .demo__time time,
+.demo__list .is-now .demo__end {
+  color: var(--white);
+}
+
+.demo__list .is-now .demo__tag {
+  background: var(--orange);
+  color: var(--ink);
+}
+
+.demo__list .is-done {
+  opacity: .45;
+}
+
+@media (min-width: 960px) {
+  .demo__list {
+    max-width: none;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+
+  .demo__list li {
+    grid-template-columns: 1fr;
+    align-content: start;
+    gap: 6px;
+    padding: 20px 20px 22px;
+  }
+
+  .demo__tag {
+    right: auto;
+    left: 16px;
+  }
+}
+
 /* ===== 動き（site.js） =====
    JS が無いとき・動きを減らす設定のときは、最初から最後の状態で見せる */
 .js [data-reveal] .ln {
