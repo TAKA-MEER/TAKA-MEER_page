@@ -107,15 +107,21 @@
 })();
 
 // ---- 実演スケジュール（トップ）：当日は、実演中の回・次の回に印をつけ、終わった回を薄くする ----
+// 実演のない時間（data-open〜data-close の間）は、来場者が操作して体験できる時間
 // 時刻は見ている端末の時計（日本時間）。URL に ?now=2026-12-12T14:35 をつけると、その時刻として表示を確かめられる
 (() => {
   const box = document.querySelector('[data-demo]');
   if (!box) return;
   const [y, m, d] = box.dataset.demo.split('-').map(Number);
-  const LEN = 10; // 1回の長さ（分）
+  const LEN = 5; // 1回の長さ（分）
+  const at = (hhmm) => {
+    const [h, mi] = hhmm.split(':').map(Number);
+    return new Date(y, m - 1, d, h, mi);
+  };
+  const open = at(box.dataset.open);
+  const close = at(box.dataset.close);
   const slots = [...box.querySelectorAll('li[data-start]')].map((li, i) => {
-    const [h, mi] = li.dataset.start.split(':').map(Number);
-    const start = new Date(y, m - 1, d, h, mi);
+    const start = at(li.dataset.start);
     return { li, no: i + 1, start, end: new Date(start.getTime() + LEN * 60000) };
   });
   const status = box.querySelector('.demo__status');
@@ -145,7 +151,11 @@
         text = `いま、${cur.no}回目を実演しています（${hm(cur.end)}まで）。`;
       } else if (next) {
         mark(next, 'is-next', '次の実演');
-        text = `次の実演は ${hm(next.start)} からです。`;
+        text = now >= open
+          ? `いまは、高見舎を操作して体験できる時間です。次の実演は ${hm(next.start)} からです。`
+          : `次の実演は ${hm(next.start)} からです。`;
+      } else if (now < close) {
+        text = `本日の実演は、すべて終わりました。${hm(close)}まで、高見舎を操作して体験できます。`;
       } else {
         text = '本日の実演は、すべて終わりました。';
       }
