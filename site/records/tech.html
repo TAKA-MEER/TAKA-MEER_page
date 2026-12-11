@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>資料作成の技術詳細 | 高見舎 TAKA-MEER</title>
-  <meta name="description" content="議事録システム lr-system と成績表音声入力アプリの構成、処理の流れ、検証結果。">
+  <meta name="description" content="議事録システム lr-system と成績書音声入力アプリの構成、処理の流れ、検証結果。">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;800&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
@@ -38,7 +38,7 @@
         <nav class="crumbs" aria-label="現在地"><ol><li><a href="../">概要</a></li><li><a href="./">試験を記録する</a></li><li aria-current="page">技術詳細</li></ol></nav>
         <p class="page-hero__system" lang="en">lr-system</p>
         <h1 class="page-hero__heading">資料作成の技術詳細</h1>
-        <p class="page-hero__lead">音声認識（faster-whisper）とローカル LLM（Ollama）で議事録をつくるシステムと、成績表の音声入力アプリの中身をまとめます。</p>
+        <p class="page-hero__lead">音声認識（faster-whisper）とローカル LLM（Ollama）で議事録をつくるシステムと、成績書の音声入力アプリの中身をまとめます。</p>
 
         <nav class="toc" aria-labelledby="toc-title">
           <p id="toc-title">このページの内容</p>
@@ -49,7 +49,7 @@
             <li><a href="#llm">LLM による議事録生成</a></li>
             <li><a href="#eval">検証</a></li>
             <li><a href="#limits">分かっている制限</a></li>
-            <li><a href="#sheet">成績表の音声入力アプリ</a></li>
+            <li><a href="#sheet">成績書の音声入力アプリ</a></li>
           </ol>
         </nav>
       </div>
@@ -169,7 +169,7 @@
 
     <section class="section" id="sheet">
       <div class="container prose">
-        <h2 class="section-title">成績表の音声入力アプリ</h2>
+        <h2 class="section-title">成績書の音声入力アプリ</h2>
         <p>Windows で単独に動く、オフラインのデスクトップアプリです。</p>
         <div class="table-wrap">
           <table>
