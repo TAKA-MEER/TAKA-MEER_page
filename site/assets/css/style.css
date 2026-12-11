@@ -289,6 +289,8 @@ p {
 .js .site-menu {
   display: block;
   position: fixed;
+  /* 重なり順：本文の部品（トップの3D z-index 2 など）より上、ヘッダー（50）より下 */
+  z-index: 40;
   inset: var(--header-h) 0 0;
   overflow-y: auto;
   background: var(--white);
