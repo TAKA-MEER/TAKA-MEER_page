@@ -758,6 +758,13 @@ p {
   margin-top: 12px;
 }
 
+/* 3つ並べるとき（トップの「2月に向けて」）。PC では横に3つ */
+@media (min-width: 960px) {
+  .cards--3 {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
 /* 頭の線の図（走る・記録する） */
 .page-hero__visual svg {
   display: block;
@@ -1162,6 +1169,11 @@ td.num {
   width: 100%;
   height: auto;
   border-radius: 12px;
+}
+
+/* 文字の多い線の図は、本文の幅までにする（PC で文字が大きくなりすぎないように） */
+.figure--prose {
+  max-width: 36em;
 }
 
 .figure figcaption {

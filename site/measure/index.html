@@ -70,6 +70,7 @@
             <li><a href="#flow">お立会試験中の測定の流れ</a></li>
             <li><a href="#autonomous">自律測定の流れ</a></li>
             <li><a href="#recognition">盤の位置は、吊り金具から求める</a></li>
+            <li><a href="#telescopic">2月に向けて、腕を伸び縮みさせる</a></li>
             <li><a href="#safety">製品に触れるのは測定器だけ</a></li>
           </ol>
         </nav>
@@ -223,6 +224,70 @@
       </div>
     </section>
 
+    <!-- 伸び縮みする腕（2月20日の最終発表に向けた設計。根拠は reference/measurement-overview.md の「伸び縮みする腕」） -->
+    <section class="section" id="telescopic" aria-labelledby="telescopic-title">
+      <div class="container">
+        <h2 class="section-title" id="telescopic-title">2月に向けて、<br>腕を伸び縮みさせる</h2>
+        <p class="section-lead">11月14日に、腕は伸び縮みしない形にしました。2月20日の最終発表に向けて、伸び縮みする腕をもう一度設計しています。ねらいは2つです。</p>
+        <div class="cards">
+          <article>
+            <h3>縮めたまま、小さく回れる</h3>
+            <p>今は腕を起こしたまま向きを変えるので、腕の先は機体の中心から約1.76mの円を描きます。縮めたまま向きを変えれば、その半径は約1.2mになり、機体の横に要る空きが小さくなります。盤に向いてから伸ばします。</p>
+          </article>
+          <article>
+            <h3>機体を動かさずに、届く</h3>
+            <p>今は測定器を測る点の真上に合わせるため、機体ごと前後に動きます。腕を伸ばす長さで合わせれば、前後の位置は機体を動かさずに合わせられます。</p>
+          </article>
+        </div>
+
+        <div class="prose block">
+          <h3>太さの違う2本の管を、入れ子にする</h3>
+          <p>腕は、太さの違う2本の角パイプでできています。外側の管（25mm角）を今の腕の根元に差し込んで留め、その中を細い内側の管（20mm角）が出入りします。測定器などの先端の部品は内側の管の先に付き、一緒に動きます。外側の管の両端にある小さなプーリー（滑車）にベルトを掛け、ベルトを動かして内側の管を出し入れします。</p>
+        </div>
+        <div class="figures block">
+          <div class="figure-num">
+            <p class="figure-num__label">内側の管を伸ばせる長さ</p>
+            <p class="figure-num__value"><span class="pre">最大 約</span><span data-odo>71</span><small>cm</small></p>
+            <p class="figure-num__note">伸ばしきると、今の腕より約8cm先まで届きます。</p>
+          </div>
+        </div>
+        <figure class="figure figure--prose">
+          <svg viewBox="0 0 550 245" role="img" aria-labelledby="telescopic-svg-title">
+            <title id="telescopic-svg-title">伸び縮みする腕を横から見た図。上は縮めたとき、下は伸ばしたとき。外側の管の中から内側の管が最大約71cm出て、先端の部品も一緒に動く</title>
+            <g fill="#111111" font-size="24" font-weight="700"><text x="0" y="42">縮めたとき</text><text x="0" y="166">伸ばしたとき</text></g>
+            <!-- 縮めたとき（中心 y 72）。横の位置は支点からの mm × 0.26 + 36 -->
+            <rect x="29" y="72" width="14" height="50" fill="#D9EAF5" stroke="#91BDE8" stroke-width="2"/>
+            <rect x="36" y="68" width="26" height="8" fill="#111111" fill-opacity=".55"/>
+            <rect x="67.2" y="67" width="260" height="10" fill="#0785D5"/>
+            <rect x="327.2" y="64" width="10" height="24" fill="#111111"/><rect x="329.7" y="88" width="5" height="10" fill="#111111"/>
+            <rect x="54.2" y="63" width="260" height="18" fill="#FFFFFF" fill-opacity=".7" stroke="#0785D5" stroke-width="2"/>
+            <rect x="58.6" y="66" width="251.2" height="12" rx="6" fill="none" stroke="#111111" stroke-width="1.5"/>
+            <circle cx="64.6" cy="72" r="6" fill="#FFFFFF" stroke="#111111" stroke-width="2"/><circle cx="303.8" cy="72" r="6" fill="#FFFFFF" stroke="#111111" stroke-width="2"/>
+            <circle cx="36" cy="72" r="6" fill="#111111"/>
+            <text x="184.2" y="110" text-anchor="middle" fill="#111111" font-size="24" font-weight="700">外側の管</text>
+            <!-- 伸ばしたとき（中心 y 196）。内側の管が 709mm 出る -->
+            <rect x="29" y="196" width="14" height="49" fill="#D9EAF5" stroke="#91BDE8" stroke-width="2"/>
+            <rect x="36" y="192" width="26" height="8" fill="#111111" fill-opacity=".55"/>
+            <rect x="251.5" y="191" width="260" height="10" fill="#0785D5"/>
+            <rect x="511.5" y="188" width="10" height="24" fill="#111111"/><rect x="514" y="212" width="5" height="10" fill="#111111"/>
+            <rect x="54.2" y="187" width="260" height="18" fill="#FFFFFF" fill-opacity=".7" stroke="#0785D5" stroke-width="2"/>
+            <rect x="58.6" y="190" width="251.2" height="12" rx="6" fill="none" stroke="#111111" stroke-width="1.5"/>
+            <circle cx="64.6" cy="196" r="6" fill="#FFFFFF" stroke="#111111" stroke-width="2"/><circle cx="303.8" cy="196" r="6" fill="#FFFFFF" stroke="#111111" stroke-width="2"/>
+            <circle cx="36" cy="196" r="6" fill="#111111"/>
+            <text x="381.5" y="234" text-anchor="middle" fill="#111111" font-size="24" font-weight="700">内側の管</text>
+            <!-- 伸びの寸法 -->
+            <line x1="332.2" y1="100" x2="332.2" y2="174" stroke="#91BDE8" stroke-width="2" stroke-dasharray="5 5"/>
+            <line x1="332.2" y1="166" x2="516.5" y2="166" stroke="#0785D5" stroke-width="2"/>
+            <line x1="332.2" y1="158" x2="332.2" y2="174" stroke="#0785D5" stroke-width="2"/><line x1="516.5" y1="158" x2="516.5" y2="174" stroke="#0785D5" stroke-width="2"/>
+            <text x="424.4" y="152" text-anchor="middle" fill="#0785D5" font-size="24" font-weight="700">最大 約71cm</text>
+          </svg>
+          <figcaption>腕を横から見た図（長さは実物の割合、太さは強めて描いています）。左の丸が支点で、灰色は今の腕から残す根元です。黒い輪がベルト、外側の管の両端の白い丸がプーリーです。</figcaption>
+        </figure>
+        <p class="note block prose">今は、伸び縮みする腕の1つ目の設計（CAD）ができたところです。ベルトを回すモーターの置き場所、腕を起こすロープを留める場所、伸び縮みの制御は、これから決めます。このページの3Dモデルと測定の流れは、今の伸び縮みしない腕のものです。</p>
+        <p class="block"><a class="more" href="tech.html#telescopic">腕の寸法と、決まっていないこと</a></p>
+      </div>
+    </section>
+
     <section class="section band" id="safety" aria-labelledby="safety-title">
       <div class="container">
         <h2 class="section-title" id="safety-title">製品に触れるのは測定器だけ</h2>
@@ -246,7 +311,7 @@
         <a class="deeper" href="tech.html">
           <span class="depth"><span class="lamps" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i></span>技術詳細</span>
           <strong>測定・画像認識の技術詳細へ</strong>
-          <span>システムの分担、腕の制御、自律測定の決まり、画像認識の方法と結果</span>
+          <span>システムの分担、腕の制御、自律測定の決まり、画像認識の方法と結果、伸び縮みする腕の寸法</span>
         </a>
       </div>
     </section>

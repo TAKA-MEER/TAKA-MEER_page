@@ -14,6 +14,7 @@
 |---|---|---|
 | 2026-11-07 | 発表方法の実証確認。一般の人の反応を見る | 初版を公開済みにしておく |
 | 2026-12-12 | 学内発表（本番） | 全ページを作り直した版（2026-12-10〜11。設計は [docs/superpowers/specs/2026-12-10-site-redesign-design.md](superpowers/specs/2026-12-10-site-redesign-design.md)） |
+| 2027-02-20 | 最終発表 | トップに受賞と「2月に向けて」（根拠は [reference/plan-2027-02.md](../reference/plan-2027-02.md)）、`measure/` に伸び縮みする腕を足した版（2026-12-16） |
 
 ### 背景（MIRS2602-DSGN-0001 より）
 
